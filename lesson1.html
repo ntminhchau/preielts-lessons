@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 1: Daily Life</title>
+<style>
+  * { box-sizing: border-box; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; padding: 0; background: #ffffff; color: #202124; }
+
+  /* Sticky Top Navigation */
+  .top-nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255, 255, 255, 0.98);
+    border-bottom: 1px solid #e8eaed;
+    padding: 12px 16px;
+  }
+  .nav-inner {
+    max-width: 1000px; margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center;
+  }
+  .nav-btn {
+    text-decoration: none; padding: 8px 16px; border-radius: 8px;
+    font-size: 14px; font-weight: 600; transition: all 0.18s ease;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn-outline { background: #f8f9fa; color: #1a73e8; border: 1px solid #d2e3fc; }
+  .btn-outline:hover { background: #e8f0fe; border-color: #1a73e8; }
+  .btn-solid { background: #1a73e8; color: #fff; border: 1px solid #1a73e8; }
+  .btn-solid:hover { background: #1557b0; }
+
+  /* Main Container */
+  .container { max-width: 1000px; margin: 0 auto; padding: 20px 12px 50px; }
+  .section-block { margin-bottom: 44px; scroll-margin-top: 68px; }
+  .section-header {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 20px; font-weight: 800; color: #1a73e8;
+    margin-bottom: 16px; padding-bottom: 8px;
+    border-bottom: 2px solid #e8f0fe;
+    letter-spacing: 0.3px;
+  }
+
+  /* Accordion */
+  .acc-item {
+    background: #fff; border: 1px solid #e8eaed; border-radius: 10px;
+    margin-bottom: 8px; overflow: hidden; transition: border-color 0.2s;
+  }
+  .acc-item:hover { border-color: #c2d7fa; }
+  .acc-btn {
+    width: 100%; background: #fff; border: none; padding: 14px 18px;
+    text-align: left; font-size: 15.5px; font-weight: 600; color: #202124;
+    cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+  }
+  .acc-btn:hover { background: #f8faff; }
+  .acc-btn .arrow { font-size: 12px; color: #5f6368; transition: transform 0.25s; }
+  .acc-item.open .acc-btn { background: #f1f6fe; color: #1a73e8; font-weight: 700; border-bottom: 1px solid #e8f0fe; }
+  .acc-item.open .arrow { transform: rotate(180deg); color: #1a73e8; }
+  .acc-panel { display: none; padding: 16px 20px; font-size: 15px; line-height: 1.65; color: #3c4043; background: #fff; }
+  .acc-item.open .acc-panel { display: block; }
+  .acc-panel ul { margin: 4px 0; padding-left: 20px; }
+  .acc-panel ul.no-bullet { list-style: none; padding-left: 2px; }
+  .acc-panel li { margin-bottom: 6px; }
+  .tip-box { background: #fef7e0; border-left: 4px solid #f9ab00; padding: 10px 14px; border-radius: 6px; margin-bottom: 12px; font-size: 14px; color: #4d3800; }
+  .vocab-term { font-weight: 700; color: #1a73e8; }
+  .sym-eq { color: #137333; font-weight: 700; }
+  .sym-opp { color: #c5221f; font-weight: 700; }
+
+  /* Interactive Transcripts Section */
+  .trans-card {
+    background: #fff; border-radius: 12px;
+    padding: 18px; border: 1px solid #e8eaed;
+  }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid #f1f3f4; }
+  .tab-btn {
+    background: #f1f3f4; border: none; padding: 7px 13px; border-radius: 6px;
+    font-size: 13px; font-weight: 600; color: #5f6368; cursor: pointer; transition: 0.15s;
+  }
+  .tab-btn:hover { background: #e8eaed; color: #202124; }
+  .tab-btn.active { background: #1a73e8; color: #fff; }
+
+  .audio-bar {
+    background: #f8faff; border: 1px solid #d2e3fc; border-radius: 10px;
+    padding: 10px 14px; margin-bottom: 16px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .audio-label { font-weight: 700; color: #1a73e8; font-size: 14px; }
+  audio { height: 40px; width: 100%; max-width: 100%; display: block; }
+
+  .grid-2 { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; align-items: start; }
+    .mobile-card { display: none; }
+  @media (max-width: 740px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .inspector { display: none; }
+    .mobile-card {
+      display: block;
+      background: #ffffff;
+      border: 1px solid #d2e3fc;
+      border-left: 4px solid #1a73e8;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 6px 0 10px;
+      box-shadow: 0 3px 10px rgba(26, 115, 232, 0.08);
+      text-align: left;
+    }
+  }
+
+
+  .passage-wrap { background: #fafbfc; border: 1px solid #e8eaed; border-radius: 10px; padding: 16px; }
+  .passage-hint { font-size: 12.5px; color: #5f6368; margin-bottom: 10px; display: block; font-weight: 600; }
+  .passage { font-size: 16px; line-height: 1.85; color: #202124; text-align: justify; }
+  .passage.numbered-list { text-align: left; line-height: 1.45; }
+  .sent { cursor: pointer; padding: 2px 5px; border-radius: 5px; transition: background 0.15s; }
+  .sent.line-sent { display: block; padding: 4px 8px; margin-bottom: 3px; }
+  .sent:hover { background: #e8f0fe; }
+  .sent.active { background: #1a73e8; color: #fff; }
+  .speaker { font-weight: 700; color: #1a73e8; background: #e8f0fe; padding: 1px 6px; border-radius: 4px; font-size: 14px; margin-right: 3px; }
+  .sent.active .speaker { background: rgba(255,255,255,0.22); color: #fff; }
+
+  .inspector {
+    background: #fff; border: 1px solid #d2e3fc; border-top: 4px solid #1a73e8;
+    border-radius: 10px; padding: 16px; min-height: 210px; position: sticky; top: 68px;
+  }
+  .lbl { font-size: 11.5px; font-weight: 800; color: #1a73e8; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+  .vi-txt { background: #f8faff; border-left: 3px solid #1a73e8; padding: 10px 12px; border-radius: 6px; font-size: 14.5px; color: #202124; line-height: 1.55; margin-bottom: 14px; }
+  .vocab-tag { background: #e6f4ea; color: #137333; padding: 8px 12px; border-radius: 6px; font-size: 13.5px; margin-bottom: 8px; border-left: 3px solid #1e8e3e; line-height: 1.45; }
+  .nav-row { display: flex; justify-content: space-between; margin-top: 12px; padding-top: 10px; border-top: 1px solid #f1f3f4; }
+  .mini-btn { background: #f1f3f4; border: none; padding: 6px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; color: #3c4043; cursor: pointer; }
+  .mini-btn:hover:not(:disabled) { background: #e8eaed; }
+  .mini-btn:disabled { opacity: 0.4; cursor: default; }
+
+  /* Quiz Section */
+  .quiz-box { background: #fff; width: 100%; max-width: 740px; margin: 0 auto; border-radius: 12px; padding: 22px; border: 1px solid #e8eaed; }
+  .q-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid #f1f3f4; padding-bottom: 12px; }
+  .badge { background: #1a73e8; color: #fff; padding: 5px 12px; border-radius: 6px; font-weight: 700; font-size: 13.5px; }
+  .timer { font-size: 17px; font-weight: 800; color: #d93025; background: #fce8e6; padding: 5px 12px; border-radius: 6px; min-width: 60px; text-align: center; }
+  .score { font-weight: 700; color: #1e8e3e; font-size: 14.5px; }
+  .question-text { font-size: 19px; font-weight: 700; color: #202124; margin: 14px 0 20px; line-height: 1.4; }
+  .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 550px) { .options-grid { grid-template-columns: 1fr; } }
+  .opt-btn { border: none; border-radius: 8px; padding: 14px 16px; color: #fff; font-size: 15.5px; font-weight: 600; cursor: pointer; text-align: left; transition: transform 0.1s, opacity 0.2s; display: flex; align-items: center; gap: 10px; }
+  .opt-btn:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.05); }
+  .opt-btn:disabled { cursor: default; opacity: 0.55; }
+  .c0 { background: #e21b3c; }
+  .c1 { background: #1368ce; }
+  .c2 { background: #d89e00; }
+  .c3 { background: #26890c; }
+  .opt-btn.correct { opacity: 1 !important; outline: 3px solid #137333; transform: scale(1.01); }
+  .opt-btn.wrong { opacity: 1 !important; background: #5f6368 !important; }
+  .feedback { margin-top: 16px; padding: 12px 14px; border-radius: 8px; font-size: 14.5px; line-height: 1.5; display: none; }
+  .feedback.ok { background: #e6f4ea; color: #137333; border-left: 4px solid #1e8e3e; }
+  .feedback.no { background: #fce8e6; color: #c5221f; border-left: 4px solid #d93025; }
+  .next-btn, .start-btn { margin-top: 16px; width: 100%; padding: 13px; border: none; border-radius: 8px; background: #1a73e8; color: #fff; font-size: 15.5px; font-weight: 700; cursor: pointer; }
+  .next-btn:hover, .start-btn:hover { background: #1557b0; }
+  .center-screen { text-align: center; padding: 16px 8px; }
+  .center-screen h2 { color: #1a73e8; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+
+<nav class="top-nav">
+  <div class="nav-inner">
+    <a class="nav-btn btn-outline" href="#sec-answers">📝 Giải thích đáp án</a>
+    <a class="nav-btn btn-outline" href="#sec-vocab">📚 Vocabulary List</a>
+    <a class="nav-btn btn-outline" href="#sec-transcripts">🎧 Transcripts & Audio</a>
+    <a class="nav-btn btn-solid" href="#sec-quiz">🎯 Vocabulary Quiz</a>
+  </div>
+</nav>
+
+<div class="container">
+
+  <section id="sec-answers" class="section-block">
+    <div class="section-header">📝 GIẢI THÍCH ĐÁP ÁN BÀI TẬP</div>
+    <div id="answersAccordion"></div>
+  </section>
+
+  <section id="sec-vocab" class="section-block">
+    <div class="section-header">📚 VOCABULARY LIST</div>
+    <div id="vocabAccordion"></div>
+  </section>
+
+  <section id="sec-transcripts" class="section-block">
+    <div class="section-header">🎧 TRANSCRIPTS BÀI NGHE (KÈM AUDIO & DỊCH TỪNG CÂU)</div>
+    <div class="trans-card">
+      <div class="tabs" id="tabBar"></div>
+      <div class="audio-bar">
+        <span class="audio-label" id="audioTitle">🔊 Audio: Exercise 1</span>
+        <audio id="audioPlayer" controls preload="metadata">
+          <source id="audioSource" src="" type="audio/mpeg">
+          Trình duyệt của bạn không hỗ trợ phát âm thanh.
+        </audio>
+      </div>
+      <div class="grid-2">
+        <div class="passage-wrap">
+          <span class="passage-hint">👆 Bấm vào từng câu tiếng Anh bên dưới để xem nghĩa tiếng Việt & cụm từ hay:</span>
+          <div class="passage" id="passageArea"></div>
+        </div>
+        <div class="inspector" id="inspectorArea">
+          <div style="color:#5f6368; font-size:14.5px; text-align:center; padding-top:45px; line-height:1.6;">
+            👈 Chạm vào <b>bất kỳ câu tiếng Anh nào</b> bên trái để xem bản dịch tiếng Việt và các cụm từ vựng đắt giá!
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-quiz" class="section-block">
+    <div class="section-header">🎯 VOCABULARY QUIZ</div>
+    <div class="quiz-box" id="quizApp">
+      <div class="center-screen">
+        <h2>🎯 Daily Life Vocabulary Quiz</h2>
+        <p>25 câu hỏi trắc nghiệm từ vựng Sinh hoạt hằng ngày (20 giây/câu). Sẵn sàng chưa nào?</p>
+        <button class="start-btn" onclick="startQuiz()">Bắt đầu làm bài (Start)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER NẰM LIỀN KỀ NGAY DƯỚI QUIZ -->
+  <footer style="margin-top: 32px; border-top: 1px solid #e8eaed; background: #f8faff; padding: 20px 16px; text-align: center; border-radius: 12px;">
+    <div style="display: inline-block; background: #ffffff; border: 1px solid #d2e3fc; color: #1a73e8; font-size: 14.5px; font-weight: 600; padding: 8px 18px; border-radius: 20px; margin-bottom: 10px; box-shadow: 0 2px 6px rgba(26, 115, 232, 0.06);">
+      👀 Kéo tới đây rồi thì nhớ làm nốt Vocabulary Quiz trước khi đóng tab nha!
+    </div>
+    <div style="font-size: 13.5px; color: #5f6368; font-weight: 500;">
+      <strong style="color: #1a73e8; font-weight: 700;">Pre-IELTS Corner</strong> &bull; Made by Ms. Châu with ☕ &amp; ❤️
+    </div>
+  </footer>
+
+</div>
+
+<script>
+const answersData = [{"title": "Exercise 1: Listening – Telling the Time (Hỏi & đáp giờ giấc)", "numbered": true, "tip": "Quy tắc giờ kém/hơn: <b>past</b> = giờ hơn (phút 1–30); <b>to</b> = giờ kém (phút 31–59); <b>a quarter</b> = 15 phút; <b>half past</b> = 30 phút (rưỡi).", "items": ["<b>1. 2:45</b> — <i>a quarter to three</i> (3 giờ kém 15)", "<b>2. 1:30</b> — <i>half past one</i> (1 giờ rưỡi)", "<b>3. 3:40</b> — <i>twenty to four</i> (4 giờ kém 20)", "<b>4. 9:00</b> — <i>nine o'clock</i> (9 giờ đúng)", "<b>5. 7:20</b> — <i>twenty past seven</i> (7 giờ 20)", "<b>6. 4:35</b> — <i>twenty-five to five</i> (5 giờ kém 25)", "<b>7. 5:30</b> — <i>half past five</i> (5 giờ rưỡi)", "<b>8. 10:10</b> — <i>ten past ten</i> (10 giờ 10)", "<b>9. 2:30</b> — <i>two thirty</i> (2 giờ 30)", "<b>10. 11:40</b> — <i>eleven forty</i> (11 giờ 40)", "<b>11. 18:30</b> — <i>eighteen thirty</i> (18 giờ 30)", "<b>12. 19:40</b> — <i>nineteen forty</i> (19 giờ 40)", "<b>13. 5:10</b> — <i>ten past five</i> (5 giờ 10)", "<b>14. 7:20</b> — <i>twenty past seven</i> (7 giờ 20)", "<b>15. 9:30</b> — <i>half past nine</i> (9 giờ rưỡi)", "<b>16. 8:10</b> — <i>ten past eight</i> (8 giờ 10)"]}, {"title": "Exercise 2: Listening – Tom's Daily Schedule (Lịch trình của Tom)", "numbered": false, "items": ["<b>(a) 6:00:</b> Tom thức dậy sớm vào khoảng 6 giờ sáng (<i>\"I get up early, around 6:00 a.m.\"</i>).", "<b>(b) work:</b> Từ 7:00 đến 9:00 Tom đi làm thêm dắt chó đi dạo (<i>\"Then I work from seven until nine.\"</i>).", "<b>(c) 9:30 - 4:00 (9:30 - 4:00 pm):</b> Tom đến trường lúc 9:30 và học đến 4:00 chiều (<i>\"I go to school at 9:30, and I study until 4:00 p.m.\"</i>).", "<b>(d) 5:00 - 7:00:</b> Tom làm việc tiếp từ 5:00 đến 7:00 tối (<i>\"Then I work again from five until seven.\"</i>).", "<b>(e) have supper:</b> Lúc 7:30 Tom ăn tối (<i>\"I have supper at 7:30.\"</i>).", "<b>(f) 8:00 - 9:30:</b> Bắt đầu làm bài tập lúc 8:00 và mất 1 tiếng rưỡi (<i>an hour and a half</i>) ➔ kết thúc lúc 9:30.", "<b>(g) watch TV:</b> Từ 9:30 đến 11:30 (2 tiếng đồng hồ) Tom xem TV (<i>\"then I watch TV for about two hours.\"</i>).", "<b>(h) 11:30:</b> Tom đi ngủ lúc 11:30 (<i>\"I go to bed at 11:30.\"</i>)."]}, {"title": "Exercise 3: Listening – Survey on Daily Schedules (Mike, Ellen & Susan)", "numbered": true, "tip": "Chú ý bẫy từ vựng: phân biệt giờ <b>thức dậy (get up)</b> với giờ <b>bắt đầu làm việc (start work)</b>.", "items": ["<b>1. bank manager</b> (Mike: <i>\"I'm a bank manager.\"</i>)", "<b>2. 7 (7:00 a.m.)</b> (Mike: <i>\"so I get up at 7 a.m.\"</i>)", "<b>3. 6 (6:00 p.m.)</b> (Mike: <i>\"and get home around 6 p.m.\"</i>)", "<b>4. 11 (11:00 p.m.)</b> (Mike: <i>\"I go to bed around 11.\"</i>)", "<b>5. flight attendant</b> (Ellen: <i>\"I'm a flight attendant.\"</i>)", "<b>6. 5 (5:00 a.m.)</b> (Ellen: <i>\"so I have to get up before 5 a.m.\"</i> — Bẫy: Ellen bắt đầu làm lúc 6h, nhưng dậy trước 5h sáng).", "<b>7. 9 (9:00 p.m.)</b> (Ellen: <i>\"so I don't get home until 9 o'clock at night.\"</i>)", "<b>8. 10 (10:00 p.m.)</b> (Ellen: <i>\"But I always go straight to bed around 10.\"</i>)", "<b>9. newspaper reporter</b> (Susan: <i>\"my name is Susan Miller, I'm a newspaper reporter.\"</i>)", "<b>10. 8 (8:00 a.m.)</b> (Susan: <i>\"I usually get up at 8 in the morning.\"</i>)", "<b>11. 8 (8:00 p.m.)</b> (Susan: <i>\"I get home at 8 in the evening...\"</i>)", "<b>12. 1 (1:00 a.m.)</b> (Susan: <i>\"usually about 1 o'clock in the morning.\"</i> — 1 giờ sáng)."]}, {"title": "Exercise 6: Vocabulary – Daily Routine Collocations (Cụm động từ cố định)", "numbered": true, "items": ["<b>1. take / have</b> (<i>take/have a shower</i>: đi tắm vòi sen).", "<b>2. brush</b> (<i>brush my teeth</i>: đánh răng).", "<b>3. meet</b> (<i>meet my friends</i>: gặp gỡ bạn bè).", "<b>4. catch / take</b> (<i>catch/take the bus</i>: bắt xe buýt).", "<b>5. take / have</b> (<i>take/have a break</i>: nghỉ giải lao).", "<b>6. go</b> (<i>go home</i>: về nhà — lưu ý không dùng <i>to</i> trước <i>home</i>).", "<b>7. watch</b> (<i>watch TV</i>: xem tivi).", "<b>8. do</b> (<i>do my homework</i>: làm bài tập về nhà).", "<b>9. go</b> (<i>go to bed</i>: đi ngủ).", "<b>10. fall</b> (<i>fall asleep</i>: ngủ thiếp đi)."]}, {"title": "Exercise 7: Grammar – Present Simple (Thì Hiện tại đơn)", "numbered": true, "tip": "Toàn bộ email kể về công việc hiện tại nên chia thì <b>Hiện tại đơn</b>. Các chủ ngữ số ít (<i>the shop, she</i>) phải thêm <b>-s</b> vào sau động từ.", "items": ["<b>1. work:</b> Chủ ngữ <i>I</i> ➔ động từ nguyên mẫu (<i>I work there every Saturday</i>: tôi làm việc ở đó mỗi thứ Bảy).", "<b>2. start:</b> Bắt đầu làm việc lúc 8 giờ sáng (<i>I start at 8 a.m.</i>).", "<b>3. opens:</b> Chủ ngữ <i>the shop</i> (số ít) ➔ thêm <b>s</b> (cửa hàng mở cửa lúc 9 giờ sáng).", "<b>4. fill:</b> Cụm <i>fill the shelves with...</i> (chất đầy hàng lên kệ).", "<b>5. tidy:</b> Sắp xếp gọn gàng giỏ mua sắm (<i>tidy the shopping baskets</i>).", "<b>6. clean:</b> Lau dọn sàn nhà (<i>clean the floors</i>).", "<b>7. work:</b> Làm việc ở quầy thu ngân (<i>work at the checkout</i>).", "<b>8. tells:</b> Chủ ngữ <i>She</i> (quản lý) số ít ➔ thêm <b>s</b> (cô ấy bảo tôi việc cần làm).", "<b>9. shouts:</b> Tiếp nối mệnh đề có chủ ngữ <i>She</i> ➔ vẫn chia số ít (và không bao giờ la mắng).", "<b>10. have:</b> Chủ ngữ <i>We</i> ➔ nguyên mẫu (<i>have three breaks a day</i>: có 3 lần nghỉ giải lao mỗi ngày).", "<b>11. finish:</b> Kết thúc ca làm lúc 4 giờ chiều (<i>finish at 4 p.m.</i>).", "<b>12. gets:</b> Chủ ngữ <i>the shop</i> (số ít) ➔ thêm <b>s</b> (<i>get busy</i>: trở nên đông đúc/bận rộn).", "<b>13. enjoy:</b> Chủ ngữ <i>I</i> ➔ nguyên mẫu (<i>I really enjoy it</i>: tôi thực sự thích công việc này)."]}, {"title": "Exercise 8: Listening – Short Dialogues (Nghe giờ & Bẫy thông tin)", "numbered": true, "items": ["<b>1. 5:30:</b> Buổi học kịch đầu tiên diễn ra lúc 5:30 chiều (<i>\"...the first class will be held at the auditorium at 5.30 pm.\"</i>).", "<b>2. 4:30:</b> Cửa vào xem hòa nhạc mở lúc 4:30 chiều (<i>\"...admission will start at 4.30 pm.\"</i> — Bẫy: 7:00 pm là giờ diễn, 2:00 pm là giờ hiện tại).", "<b>3. 3:30:</b> Michelle rảnh sau 3:30 chiều (<i>\"...so I'll be available after 3.30 pm.\"</i> — Bẫy: 2:00 pm là giờ nhân viên đề xuất nhưng cô từ chối).", "<b>4. 7:30:</b> Phòng gym mở cửa ngày thường lúc 7:30 sáng (<i>\"We open at 7.30 am Monday to Friday...\"</i> — Bẫy: 9:00 am là giờ cuối tuần).", "<b>5. 4:40:</b> Kỹ thuật viên sẽ ghé qua lúc 4:40 chiều (<i>\"Would you be fine if he comes by at 4.40 pm?\"</i>).", "<b>6. 6:00:</b> Anh Stonewall có thể làm việc từ 6:00 chiều trở đi (<i>\"I can work Monday to Friday from 6 pm onwards.\"</i>).", "<b>7. 5:30:</b> Người phụ nữ cần gọi lại cho cô Cooper lúc 5:30 chiều (<i>\"Would you mind calling back at around 5.30 pm?\"</i>).", "<b>8. 10:15:</b> Người phụ nữ có thể ghé xem nhà lúc 10:15 sáng (<i>\"...maybe you can pass by for a bit at around 10.15 am.\"</i> — Bẫy: 12:30 pm là giờ chủ nhà đề xuất ban đầu nhưng cô bận họp).", "<b>9. 6:30:</b> Cô ấy thường thức dậy lúc 6:30 sáng (<i>\"Some days I wake up as early as 5.30 but I usually get up at 6.30 am.\"</i> — Bẫy: 5:30 chỉ là thỉnh thoảng).", "<b>10. 8:00:</b> Nhân viên giám định sẽ tới lúc 8:00 sáng mai (<i>\"Would you be available at 8 am tomorrow?\"</i>)."]}, {"title": "Exercise 9: Listening – Lost Driver's Licence (Điền thông tin mất đồ)", "numbered": true, "items": ["<b>1. Lazenby:</b> Nhân vật đánh vần tên họ: <i>\"George Lazenby. That's L-A-Z-E-N-B-Y.\"</i>", "<b>2. Grover:</b> Địa chỉ được đánh vần: <i>\"Yes, it's 9 Grover Lane. That's G-R-O-V-E-R.\"</i>", "<b>3. 8498971PQ:</b> Số bằng lái xe: <i>\"It's 8498971PQ.\"</i>", "<b>4. plastic / red plastic:</b> Cái túi màu đỏ bằng nhựa (<i>\"I left it in a bag, a red plastic bag.\"</i> — giới hạn tối đa 2 từ).", "<b>5. 3:42:</b> Tàu khởi hành lúc 3 giờ 42 phút (<i>\"I get on the train at three forty two...\"</i>).", "<b>6. 4:20 (about 4:20):</b> Tàu đến nơi lúc 4 giờ 20 phút (<i>\"...and get off at about four twenty.\"</i>).", "<b>7. police / the police:</b> Nơi khác đã báo cáo sự việc là cảnh sát (<i>\"Have you reported this to the police? — Yes.\"</i>)."]}, {"title": "Exercise 10: Listening – Phone Message (Ghi chú cuộc gọi & Email)", "numbered": true, "items": ["<b>1. Stoole:</b> Họ được đánh vần kèm bẫy thiếu chữ E cuối: <i>\"So, it's Danielle S-T-O-O-L? — With an E after the L, that's right. S-T-O-O-L-E.\"</i>", "<b>2. Ms:</b> Danh xưng không rõ độc thân hay có gia đình nên dùng Ms (<i>\"Is she a Miss or a Mrs? — She didn't say. I suppose that makes her a Ms.\"</i>).", "<b>3. 763 Barph:</b> Số nhà và tên đường trước chữ Avenue (<i>\"Yes, it's 763 Barph Avenue.\"</i> — lưu ý chính tả B-A-R-P-H).", "<b>4. std@transco.co.uk:</b> Địa chỉ email có bẫy đuôi tên miền (<i>\"std@transco.com. — Ooops. No, it's dot co dot uk.\"</i>).", "<b>5. 0340647906:</b> Số điện thoại liền mạch (<i>\"0340 647906.\"</i>).", "<b>6. 2:00:</b> Không gọi trong khung giờ từ 12:00 đến 2:00 (<i>\"She said 'please don't call between 12:00 and 2:00'.\"</i>)."]}, {"title": "Exercise 11: Listening – Czech Language 101 (Thông tin khóa học)", "numbered": true, "items": ["<b>1. Krasensky:</b> Giáo sư đánh vần tên và cảnh báo bẫy chữ 'I' ở cuối: <i>\"K-R-A-S-E-N-S-K-Y.\"</i> (Bẫy: Professor Bulova sang tháng Giêng mới quay lại).", "<b>2. Science Building:</b> Tòa nhà mới chưa xây xong nên tạm thời học ở Science Building.", "<b>3. Biology Room:</b> Lớp thảo luận ngôn ngữ (Language seminars) học tại phòng Sinh học.", "<b>4. 9:00-10:00 (9:00 - 10:00 a.m.):</b> Giờ học từ 9 đến 10 giờ sáng (<i>\"from 9 to 10 on Mondays and Thursdays.\"</i>).", "<b>5. Thursdays:</b> Các ngày học seminar là thứ Hai và thứ Năm (<i>\"Mondays and Thursdays\"</i>).", "<b>6. Physics:</b> Bài giảng lý thuyết (Lectures) diễn ra ở giảng đường Vật lý (<i>\"Physics Lecture Theatre\"</i>).", "<b>7. Wednesdays:</b> Các ngày học lecture là thứ Tư và thứ Sáu (<i>\"on Wednesdays and Fridays\"</i>).", "<b>8. Czech Beer:</b> Câu lạc bộ bia Séc (<i>\"Czech Beer Club on Fridays at 7\"</i>).", "<b>9. Student ID:</b> Sinh viên bắt buộc mang thẻ sinh viên để vào tòa nhà (giới hạn 2 từ ➔ <i>Student ID</i>).", "<b>10. Czech dictionary:</b> Vật thứ hai phải mang theo là từ điển tiếng Séc.", "<b>11. Mobile phones:</b> Cấm sử dụng điện thoại di động trong lớp.", "<b>12. Computers:</b> Cấm sử dụng máy tính trong lớp."]}];
+
+const vocabListData = [{"title": "1. Morning & Evening Routines (Sinh hoạt sáng & tối)", "words": ["<span class='vocab-term'>wake up</span>: thức dậy (mở mắt) <span class='sym-opp'>><</span> <span class='vocab-term'>fall asleep</span>: ngủ thiếp đi.", "<span class='vocab-term'>get up</span>: ra khỏi giường <span class='sym-opp'>><</span> <span class='vocab-term'>go to bed</span>: đi ngủ.", "<span class='vocab-term'>set the alarm</span>: đặt báo thức <span class='sym-opp'>><</span> <span class='vocab-term'>turn off the alarm</span>: tắt báo thức.", "<span class='vocab-term'>take a shower / take a bath</span>: đi tắm <span class='sym-eq'>=</span> <span class='vocab-term'>have a shower / have a bath</span>.", "<span class='vocab-term'>brush teeth</span>: đánh răng.", "<span class='vocab-term'>wash face</span>: rửa mặt.", "<span class='vocab-term'>switch off the light</span>: tắt đèn <span class='sym-eq'>=</span> <span class='vocab-term'>turn off the light</span> <span class='sym-opp'>><</span> <span class='vocab-term'>switch on / turn on the light</span>: bật đèn.", "<span class='vocab-term'>go straight to bed</span>: đi thẳng lên giường ngủ luôn (không làm gì thêm).", "<span class='vocab-term'>stay up late</span>: thức khuya <span class='sym-opp'>><</span> <span class='vocab-term'>go to bed early / sleep early</span>: đi ngủ sớm."]}, {"title": "2. Meals & Leisure Activities (Ăn uống & Giải trí hằng ngày)", "words": ["<span class='vocab-term'>have breakfast / lunch / dinner</span>: ăn sáng / trưa / tối.", "<span class='vocab-term'>have supper</span>: ăn tối / ăn khuya nhẹ <span class='sym-eq'>=</span> <span class='vocab-term'>have dinner</span>.", "<span class='vocab-term'>make breakfast / lunch / dinner</span>: nấu bữa sáng / trưa / tối <span class='sym-eq'>=</span> <span class='vocab-term'>prepare a meal / cook</span>.", "<span class='vocab-term'>surf the web / internet</span>: lướt web <span class='sym-eq'>=</span> <span class='vocab-term'>go online / browse the internet</span>.", "<span class='vocab-term'>relax with friends</span>: thư giãn, tụ tập cùng bạn bè <span class='sym-eq'>=</span> <span class='vocab-term'>hang out with friends / go out with friends</span>.", "<span class='vocab-term'>keep in good shape</span>: giữ dáng, giữ sức khỏe <span class='sym-eq'>=</span> <span class='vocab-term'>stay healthy / keep fit</span>.", "<span class='vocab-term'>keep one's mind occupied</span>: giữ cho đầu óc bận rộn (tránh buồn chán).", "<span class='vocab-term'>make use of one's time</span>: tận dụng thời gian."]}, {"title": "3. Household Chores (Việc nhà)", "words": ["<span class='vocab-term'>help around the house</span>: phụ giúp việc nhà <span class='sym-eq'>=</span> <span class='vocab-term'>do housework / do household chores</span>.", "<span class='vocab-term'>do the laundry</span>: giặt quần áo <span class='sym-eq'>=</span> <span class='vocab-term'>wash clothes</span>.", "<span class='vocab-term'>tidy up</span>: dọn dẹp ngăn nắp <span class='sym-eq'>=</span> <span class='vocab-term'>put things away / clean up</span> <span class='sym-opp'>><</span> <span class='vocab-term'>leave things in a pile / make a mess</span>: để bừa bãi.", "<span class='vocab-term'>wash up</span>: rửa chén bát <span class='sym-eq'>=</span> <span class='vocab-term'>do the washing-up / clean the dishes</span>.", "<span class='vocab-term'>put the rubbish out</span>: đem rác đi đổ <span class='sym-eq'>=</span> <span class='vocab-term'>take the rubbish out to the bins</span>.", "<span class='vocab-term'>do the cleaning</span>: lau dọn nhà cửa.", "<span class='vocab-term'>break down</span>: bị hư hỏng (máy móc, xe cộ) <span class='sym-opp'>><</span> <span class='vocab-term'>work properly</span>: hoạt động tốt."]}, {"title": "4. Commuting, Work & Study (Đi lại, Công việc & Học tập)", "words": ["<span class='vocab-term'>catch the bus</span>: bắt xe buýt <span class='sym-eq'>=</span> <span class='vocab-term'>take the bus / get on the bus</span> <span class='sym-opp'>><</span> <span class='vocab-term'>get off the bus</span>: xuống xe buýt.", "<span class='vocab-term'>take a break</span>: nghỉ giải lao <span class='sym-eq'>=</span> <span class='vocab-term'>have a break / rest</span>.", "<span class='vocab-term'>a 9-to-5 office job</span>: công việc văn phòng giờ hành chính (9h sáng – 5h chiều) <span class='sym-eq'>=</span> <span class='vocab-term'>a job with a fixed regular schedule</span> <span class='sym-opp'>><</span> <span class='vocab-term'>a job with varying working hours</span>: công việc giờ giấc linh hoạt/thay đổi.", "<span class='vocab-term'>work late</span>: làm việc muộn, tăng ca <span class='sym-eq'>=</span> <span class='vocab-term'>work overtime</span>.", "<span class='vocab-term'>fill the shelves</span>: chất đầy hàng lên kệ.", "<span class='vocab-term'>work at the checkout</span>: làm việc ở quầy thu ngân.", "<span class='vocab-term'>pass by</span>: ghé qua <span class='sym-eq'>=</span> <span class='vocab-term'>stop by / drop by</span>.", "<span class='vocab-term'>pick up (someone)</span>: đón ai đó <span class='sym-opp'>><</span> <span class='vocab-term'>drop off (someone)</span>: thả/đưa ai đó tới nơi.", "<span class='vocab-term'>get home</span>: về đến nhà <span class='sym-eq'>=</span> <span class='vocab-term'>come home / arrive home</span>."]}, {"title": "5. Time Expressions & Schedule (Cụm từ chỉ thời gian & Lịch trình)", "words": ["<span class='vocab-term'>noon</span>: 12 giờ trưa <span class='sym-eq'>=</span> <span class='vocab-term'>midday</span> <span class='sym-opp'>><</span> <span class='vocab-term'>midnight</span>: 12 giờ đêm.", "<span class='vocab-term'>on weekdays</span>: vào các ngày trong tuần (thứ 2 – thứ 6) <span class='sym-opp'>><</span> <span class='vocab-term'>on/at the weekend</span>: vào cuối tuần.", "<span class='vocab-term'>from [time] onwards</span>: từ [mấy giờ] trở đi.", "<span class='vocab-term'>drag on forever</span>: kéo dài lê thê (thời gian trôi chậm)."]}];
+
+const tracks = [{"title": "Ex 1: Telling Time", "audio": "https://ntminhchau.github.io/preielts-lessons/lesson1/Exercise%201.mp3", "isNumbered": true, "sentences": [{"en": "1. A: Excuse me. Can you tell me the time, please? — B: Yes, it's a quarter to three.", "vi": "A: Xin lỗi. Bạn có thể cho tôi biết mấy giờ rồi không? — B: Vâng, bây giờ là 3 giờ kém 15 (2:45).", "vocab": ["Can you tell me the time?: Cho tôi biết mấy giờ rồi?", "a quarter to three: 3 giờ kém 15 (a quarter = 15 phút)"]}, {"en": "2. A: Do you have the right time, please? — B: I think it's half past one.", "vi": "A: Bạn có biết chính xác mấy giờ rồi không? — B: Tôi nghĩ là 1 giờ rưỡi (1:30).", "vocab": ["half past one: 1 giờ rưỡi (half = 30 phút)"]}, {"en": "3. A: Do you know what time the next train to Leeds is, please? — B: Yes, it's twenty to four.", "vi": "A: Bạn có biết chuyến tàu tiếp theo đi Leeds khởi hành lúc mấy giờ không? — B: Có, 4 giờ kém 20 (3:40).", "vocab": ["twenty to four: 4 giờ kém 20 (3:40)"]}, {"en": "4. A: When do the banks open, please? — B: At nine o'clock.", "vi": "A: Xin hỏi mấy giờ các ngân hàng mở cửa ạ? — B: Lúc 9 giờ đúng (9:00).", "vocab": ["nine o'clock: 9 giờ đúng"]}, {"en": "5. A: What time does the film finish, please? — B: Twenty past seven.", "vi": "A: Xin hỏi bộ phim kết thúc lúc mấy giờ? — B: 7 giờ 20 (7:20).", "vocab": ["twenty past seven: 7 giờ 20 (past = giờ hơn)"]}, {"en": "6. A: When did they come? — B: At twenty-five to five.", "vi": "A: Họ đã đến lúc mấy giờ? — B: Lúc 5 giờ kém 25 (4:35).", "vocab": ["twenty-five to five: 5 giờ kém 25 (4:35)"]}, {"en": "7. A: What time do you finish your work today? — B: Half past five.", "vi": "A: Hôm nay mấy giờ bạn tan làm? — B: 5 giờ rưỡi (5:30).", "vocab": ["finish work: tan làm, xong việc"]}, {"en": "8. A: Do you know when the play finishes? — B: Yes, at exactly ten past ten.", "vi": "A: Bạn có biết vở kịch kết thúc lúc mấy giờ không? — B: Có, đúng 10 giờ 10 (10:10).", "vocab": ["play (n): vở kịch", "exactly: chính xác, đúng"]}, {"en": "9. A: Excuse me, please. What time does the Glasgow train arrive? — B: 2:30 (two thirty).", "vi": "A: Xin lỗi, chuyến tàu từ Glasgow đến lúc mấy giờ ạ? — B: 2 giờ 30.", "vocab": ["arrive: đến nơi"]}, {"en": "10. A: When is the next flight to Paris? — B: 11:40 (eleven forty).", "vi": "A: Chuyến bay tiếp theo đi Paris là lúc mấy giờ? — B: 11 giờ 40.", "vocab": ["flight to [place]: chuyến bay tới..."]}, {"en": "11. A: What time does the Oxford train arrive? — B: 18:30 (eighteen thirty).", "vi": "A: Chuyến tàu Oxford đến lúc mấy giờ? — B: 18 giờ 30.", "vocab": ["18:30: cách đọc giờ 24h ở ga tàu / sân bay"]}, {"en": "12. A: When does the Tokyo flight leave? — B: 19:40 (nineteen forty).", "vi": "A: Chuyến bay đi Tokyo khởi hành lúc mấy giờ? — B: 19 giờ 40.", "vocab": ["leave: rời đi, khởi hành (= depart)"]}, {"en": "13. A: What's the next train to Liverpool? — B: 5:10 (ten past five).", "vi": "A: Chuyến tàu tiếp theo đi Liverpool là mấy giờ? — B: 5 giờ 10.", "vocab": ["ten past five: 5 giờ 10"]}, {"en": "14. A: What time does the London train arrive? — B: 7:20 (twenty past seven).", "vi": "A: Chuyến tàu London đến lúc mấy giờ? — B: 7 giờ 20.", "vocab": ["twenty past seven: 7 giờ 20"]}, {"en": "15. A: When does your mother come? — B: 9:30 (half past nine).", "vi": "A: Mẹ bạn mấy giờ tới? — B: 9 giờ rưỡi (9:30).", "vocab": ["half past nine: 9 giờ rưỡi"]}, {"en": "16. A: When does the teacher come? — B: 8:10 (ten past eight).", "vi": "A: Giáo viên mấy giờ tới? — B: 8 giờ 10.", "vocab": ["ten past eight: 8 giờ 10"]}]}, {"title": "Ex 2: Tom's Day", "audio": "https://ntminhchau.github.io/preielts-lessons/lesson1/Exercise%202.mp3", "isNumbered": true, "sentences": [{"en": "Helen: How do you spend your day, Tom?", "vi": "Helen: Một ngày của cậu trôi qua thế nào, Tom?", "vocab": ["spend one's day: dành thời gian trong ngày"]}, {"en": "Tom: Well, right now, I'm in high school, but I also have a part-time job. So I'm pretty busy. I get up early, around 6:00 a.m.", "vi": "Tom: À, hiện tại mình đang học cấp 3, nhưng mình cũng có một công việc bán thời gian nữa. Nên mình khá bận. Mình dậy sớm, tầm 6 giờ sáng.", "vocab": ["part-time job: công việc bán thời gian", "get up early: dậy sớm"]}, {"en": "Tom: Then I work from seven until nine. I go to school at 9:30, and I study until 4:00 p.m. Then I work again from five until seven.", "vi": "Tom: Sau đó mình làm việc từ 7h đến 9h. Mình đến trường lúc 9h30 và học tới 4h chiều. Rồi mình lại làm việc tiếp từ 5h đến 7h.", "vocab": ["from A until B: từ lúc A cho tới lúc B"]}, {"en": "Helen: So what do you do? — Tom: I'm a dog walker. — Helen: What? What's that?", "vi": "Helen: Vậy cậu làm nghề gì? — Tom: Mình là người dắt chó đi dạo. — Helen: Cái gì cơ? Nghề đó là sao?", "vocab": ["dog walker: người làm nghề dắt chó đi dạo thuê"]}, {"en": "Tom: A dog walker. I take people's dogs for walks. It's great, and it keeps me in good shape, too.", "vi": "Tom: Người dắt chó đi dạo ấy. Mình dắt chó của mọi người đi dạo. Công việc rất tuyệt, và nó cũng giúp mình giữ dáng khỏe mạnh nữa.", "vocab": ["take dogs for walks: dắt chó đi dạo", "keep me in good shape: giúp tôi giữ dáng / khỏe mạnh"]}, {"en": "Helen: Then, what do you do after seven? — Tom: I have supper at 7:30. I start to do my homework at 8:00.", "vi": "Helen: Vậy sau 7 giờ tối cậu làm gì? — Tom: Mình ăn tối lúc 7h30. Mình bắt đầu làm bài tập về nhà lúc 8h00.", "vocab": ["have supper: ăn tối (= have dinner)"]}, {"en": "Tom: It often takes about an hour and a half to finish the work, then I watch TV for about two hours. I go to bed at 11:30.", "vi": "Tom: Thường mất khoảng một tiếng rưỡi để làm xong bài, sau đó mình xem tivi khoảng 2 tiếng. Mình đi ngủ lúc 11h30.", "vocab": ["an hour and a half: một tiếng rưỡi (1.5 tiếng)", "go to bed: đi ngủ"]}, {"en": "Helen: Your day is hard, the same as mine is.", "vi": "Helen: Một ngày của cậu vất vả thật đấy, giống hệt ngày của mình.", "vocab": ["the same as...: giống như..."]}]}, {"title": "Ex 3: Daily Schedules", "audio": "https://ntminhchau.github.io/preielts-lessons/lesson1/Exercise%203.mp3", "isNumbered": true, "sentences": [{"en": "Susan: Hello, my name is Susan Miller, I'm a newspaper reporter. I'm taking a survey on people's daily schedules. Mike, could you tell me what your job is?", "vi": "Susan: Xin chào, tôi tên là Susan Miller, tôi là phóng viên báo chí. Tôi đang thực hiện một khảo sát về lịch trình hằng ngày của mọi người. Mike, anh có thể cho biết công việc của anh là gì không?", "vocab": ["newspaper reporter: phóng viên báo chí", "take a survey on...: thực hiện khảo sát về..."]}, {"en": "Mike: Sure. I'm a bank manager.", "vi": "Mike: Chắc chắn rồi. Tôi là quản lý ngân hàng.", "vocab": ["bank manager: quản lý / giám đốc chi nhánh ngân hàng"]}, {"en": "Susan: That's great. So what are your working hours?", "vi": "Susan: Tuyệt quá. Vậy giờ làm việc của anh thế nào?", "vocab": ["working hours: giờ làm việc"]}, {"en": "Mike: Well, it's a regular 9-to-5 office job, so I get up at 7 a.m. and get home around 6 p.m. That's OK, though I like to go out with my friends at night. I go to bed around 11.", "vi": "Mike: À, đó là công việc văn phòng giờ hành chính 9h–5h đều đặn, nên tôi dậy lúc 7h sáng và về nhà tầm 6h chiều. Mọi thứ đều ổn, dù tôi thích ra ngoài tụ tập với bạn bè vào buổi tối. Tôi đi ngủ khoảng 11h.", "vocab": ["regular 9-to-5 office job: công việc văn phòng giờ hành chính cố định", "get home: về đến nhà (không dùng 'to')"]}, {"en": "Susan: Thank you, Mike. What about you, Ellen?", "vi": "Susan: Cảm ơn anh Mike. Còn chị thì sao, Ellen?", "vocab": ["What about you?: Còn bạn thì sao?"]}, {"en": "Ellen: My job is a bit different. I'm a flight attendant. I start work at 6 in the morning, so I have to get up before 5 a.m.", "vi": "Ellen: Công việc của tôi hơi khác một chút. Tôi là tiếp viên hàng không. Tôi bắt đầu làm việc lúc 6h sáng, nên tôi phải thức dậy trước 5h sáng.", "vocab": ["flight attendant: tiếp viên hàng không"]}, {"en": "Susan: Wow, that's too early for me. I usually get up at 8 in the morning.", "vi": "Susan: Chà, giờ đó quá sớm đối với tôi. Tôi thường thức dậy lúc 8h sáng.", "vocab": ["too early: quá sớm"]}, {"en": "Ellen: Why do you get up so late?", "vi": "Ellen: Tại sao chị lại dậy muộn thế?", "vocab": ["get up late: dậy muộn"]}, {"en": "Susan: Because I go to bed very late, usually about 1 o'clock in the morning. I get home at 8 in the evening, then I often have to work late for next day's newspaper.", "vi": "Susan: Vì tôi đi ngủ rất muộn, thường khoảng 1h sáng. Tôi về nhà lúc 8h tối, sau đó tôi thường phải làm việc khuya để kịp số báo ngày hôm sau.", "vocab": ["work late: làm việc muộn / thức khuya làm việc"]}, {"en": "Ellen: I see. Well, I can't stay up that late. I often have long flights so I don't get home until 9 o'clock at night. But I always go straight to bed around 10.", "vi": "Ellen: Tôi hiểu rồi. Chà, tôi không thể thức khuya đến thế được. Tôi thường có các chuyến bay dài nên mãi tới 9h tối mới về đến nhà. Nhưng tôi luôn đi thẳng lên giường ngủ luôn vào khoảng 10h.", "vocab": ["stay up late: thức khuya", "go straight to bed: đi thẳng lên giường ngủ luôn"]}, {"en": "Susan: Thank you very much, Ellen.", "vi": "Susan: Cảm ơn chị rất nhiều, Ellen.", "vocab": ["Thank you very much: Cảm ơn rất nhiều"]}]}, {"title": "Ex 8: Short Dialogues", "audio": "https://ntminhchau.github.io/preielts-lessons/lesson1/Exercise%208.mp3", "isNumbered": true, "sentences": [{"en": "1. ASSISTANT: Hi, my name is Jan Cresiik and I'm here to inform you about the course schedules.", "vi": "Trợ lý: Chào bạn, tôi tên là Jan Cresiik và tôi có mặt ở đây để thông báo cho bạn về lịch trình các khóa học.", "vocab": ["inform sb about sth: thông báo cho ai về điều gì", "course schedule: lịch trình khóa học"]}, {"en": "STUDENT: When is the drama course starting? — ASSISTANT: It will begin as scheduled on the 30th of May.", "vi": "Sinh viên: Khi nào khóa học kịch bắt đầu vậy ạ? — Trợ lý: Khóa học sẽ bắt đầu đúng như lịch trình vào ngày 30 tháng 5.", "vocab": ["drama course: khóa học kịch nghệ", "as scheduled: đúng theo lịch trình"]}, {"en": "STUDENT: Do we go straight to the classroom? — ASSISTANT: No, the first class will be held at the auditorium at 5.30 pm.", "vi": "Sinh viên: Chúng em có đi thẳng tới phòng học không ạ? — Trợ lý: Không, buổi học đầu tiên sẽ được tổ chức tại hội trường lúc 5h30 chiều.", "vocab": ["go straight to: đi thẳng tới", "be held at: được tổ chức tại", "auditorium: giảng đường lớn / hội trường"]}, {"en": "2. MAN: Hi, what can I do for you? — WOMAN: We'd like to buy tickets for the Jonestown concert tonight, please.", "vi": "Nhân viên: Xin chào, tôi có thể giúp gì cho quý khách? — Khách nữ: Chúng tôi muốn mua vé cho buổi hòa nhạc Jonestown tối nay.", "vocab": ["What can I do for you?: Tôi có thể giúp gì cho bạn?"]}, {"en": "MAN: Ok. How many tickets do you need? — WOMAN: Two front row tickets, please. — MAN: Here you go. Are you paying in cash or by card?", "vi": "Nhân viên: Vâng. Quý khách cần bao nhiêu vé ạ? — Khách nữ: Cho tôi 2 vé hàng ghế đầu. — Nhân viên: Của chị đây. Chị thanh toán bằng tiền mặt hay bằng thẻ ạ?", "vocab": ["front row ticket: vé hàng ghế đầu", "pay in cash / by card: trả bằng tiền mặt / bằng thẻ"]}, {"en": "WOMAN: Cash. What time does the concert start? — MAN: The concert starts at 7 pm but admission will start at 4.30 pm.", "vi": "Khách nữ: Tiền mặt. Mấy giờ buổi hòa nhạc bắt đầu vậy? — Nhân viên: Buổi hòa nhạc bắt đầu lúc 7h tối nhưng cửa soát vé vào sẽ mở từ 4h30 chiều.", "vocab": ["admission: việc mở cửa cho khán giả vào"]}, {"en": "MAN: It's only 2 pm so you have enough time to get to the venue and make yourselves comfortable before show time.", "vi": "Nhân viên: Bây giờ mới 2h chiều thôi nên chị có dư thời gian để tới địa điểm tổ chức và ổn định chỗ ngồi thoải mái trước giờ diễn.", "vocab": ["venue: địa điểm tổ chức sự kiện", "make yourselves comfortable: tự nhiên / ổn định chỗ ngồi thoải mái"]}, {"en": "3. MICHELLE: Hi, there seems to be a problem with the fridge I bought from you last week and I would like a technician to come around and check it, please.", "vi": "Michelle: Xin chào, chiếc tủ lạnh tôi mua bên anh tuần trước hình như có vấn đề và tôi muốn một kỹ thuật viên ghé qua kiểm tra giúp.", "vocab": ["there seems to be a problem with...: hình như có vấn đề với...", "technician: kỹ thuật viên", "come around: ghé qua"]}, {"en": "MAN: Oh, I'm sorry to hear about that, ma'am. May I have your name, please? — MICHELLE: My name is Michelle Trager.", "vi": "Nhân viên: Ồ, rất tiếc khi nghe điều đó thưa bà. Cho tôi xin tên của bà được không ạ? — Michelle: Tên tôi là Michelle Trager.", "vocab": ["I'm sorry to hear about that: Tôi rất tiếc khi nghe tin đó"]}, {"en": "MAN: And your address, please? — MICHELLE: It's No. 17 Primrose Cottage, High Street, Cambridge.", "vi": "Nhân viên: Và xin cho biết địa chỉ của bà ạ? — Michelle: Địa chỉ là số 17 Primrose Cottage, đường High Street, Cambridge.", "vocab": ["Cottage: nhà nhỏ ở vùng quê / ngoại ô"]}, {"en": "MAN: OK, just give me a moment to check the technician's log... ah, we have a technician that will be servicing another customer near your area this afternoon, so, I can schedule you for a 2 pm visit. Is that OK?", "vi": "Nhân viên: Vâng, chờ tôi một lát để kiểm tra sổ lịch trình của kỹ thuật viên... à, chiều nay có kỹ thuật viên bảo trì cho khách khác gần khu vực của bà, nên tôi có thể xếp lịch ghé nhà bà lúc 2h chiều. Giờ đó ổn chứ ạ?", "vocab": ["give me a moment: chờ tôi một lát", "service (v): bảo trì, sửa chữa", "schedule sb for a visit: xếp lịch hẹn tới thăm/kiểm tra"]}, {"en": "MICHELLE: Oh, no, that's not a good time for me because I have to pick up my son from school and that'll take about an hour and a half, so I'll be available after 3.30 pm. Can we adjust the time, please?", "vi": "Michelle: Ồ không, giờ đó không tiện cho tôi vì tôi phải đón con trai tan học và việc đó mất khoảng một tiếng rưỡi, nên tôi sẽ rảnh sau 3h30 chiều. Mình điều chỉnh lại giờ được không?", "vocab": ["pick up my son from school: đón con trai ở trường", "available: rảnh, có mặt", "adjust the time: điều chỉnh lại giờ"]}, {"en": "MAN: I don't think that's going to be a problem. OK, Miss Trager, please expect our technician to arrive at your specified time.", "vi": "Nhân viên: Tôi nghĩ điều đó không thành vấn đề. Vâng thưa cô Trager, kỹ thuật viên của chúng tôi sẽ đến đúng khung giờ cô đã hẹn.", "vocab": ["specified time: thời gian đã chỉ định / hẹn trước"]}, {"en": "4. WOMAN: Fitness Centre Club, Bethany speaking. — MAN: Hi, Bethany. This is Jeremy Irons. I'd like to inquire about your gym membership card. I want to give it to my sister for her birthday.", "vi": "Nhân viên: Câu lạc bộ Thể hình Fitness Centre, Bethany xin nghe. — Khách nam: Chào Bethany. Tôi là Jeremy Irons. Tôi muốn hỏi thông tin về thẻ hội viên phòng gym bên bạn. Tôi muốn tặng thẻ này cho em gái nhân dịp sinh nhật.", "vocab": ["inquire about: hỏi thăm thông tin về...", "gym membership card: thẻ hội viên phòng tập gym"]}, {"en": "WOMAN: Excellent gift idea, Mr. Irons! The gym membership card has a minimum 12-month contract but you have the option to pay in either a full or on a monthly basis.", "vi": "Nhân viên: Ý tưởng quà tặng tuyệt vời đấy thưa ông Irons! Thẻ hội viên có hợp đồng tối thiểu 12 tháng nhưng ông có thể chọn thanh toán trọn gói một lần hoặc đóng theo từng tháng.", "vocab": ["minimum 12-month contract: hợp đồng tối thiểu 12 tháng", "on a monthly basis: theo định kỳ hằng tháng"]}, {"en": "WOMAN: It's 600 pounds if you pay in full at 50 pounds per month but if you want to pay monthly, it's 70 pounds per month.", "vi": "Nhân viên: Phí là 600 bảng nếu thanh toán trọn gói (tính ra 50 bảng/tháng), còn nếu muốn đóng từng tháng thì là 70 bảng/tháng.", "vocab": ["pay in full: thanh toán toàn bộ một lần"]}, {"en": "MAN: I think I'd rather pay in full, since it'll save me 240 pounds and I could get her something else with it. — WOMAN: Good thinking, sir!", "vi": "Khách nam: Tôi nghĩ tôi thà trả trọn gói luôn, vì như vậy tiết kiệm được 240 bảng và tôi có thể dùng tiền đó mua thêm món khác cho em ấy. — Nhân viên: Tính toán rất hợp lý thưa ông!", "vocab": ["would rather + V: thà / thích làm gì hơn"]}, {"en": "MAN: By the way, what time does the gym open? — WOMAN: We open at 7.30 am Monday to Friday and at 9 am on weekends.", "vi": "Khách nam: Nhân tiện, mấy giờ phòng gym mở cửa vậy? — Nhân viên: Chúng tôi mở cửa lúc 7h30 sáng từ thứ Hai đến thứ Sáu và 9h sáng vào cuối tuần.", "vocab": ["By the way: Nhân tiện đây"]}, {"en": "5. WOMAN: Hello, is this the customer service department? — MAN: Yes, Ma'am. How may I help you?", "vi": "Khách nữ: Xin chào, đây có phải phòng chăm sóc khách hàng không ạ? — Nhân viên: Vâng thưa bà. Tôi có thể giúp gì cho bà ạ?", "vocab": ["customer service department: phòng chăm sóc khách hàng"]}, {"en": "WOMAN: The dishwasher I bought from you a year ago needs repairs. — MAN: OK, Ma'am, can I have your name please? — WOMAN: I'm Julia.", "vi": "Khách nữ: Chiếc máy rửa bát tôi mua bên anh cách đây một năm đang cần sửa chữa. — Nhân viên: Vâng thưa bà, cho tôi xin tên của bà ạ? — Khách nữ: Tôi là Julia.", "vocab": ["need repairs: cần được sửa chữa"]}, {"en": "MAN: OK, Miss Julia. Our technician will be available this afternoon. Would you be fine if he comes by at 4.40 pm? — WOMAN: Yes, that would be perfect, thank you.", "vi": "Nhân viên: Vâng cô Julia. Kỹ thuật viên của chúng tôi rảnh chiều nay. Cô thấy tiện nếu anh ấy ghé qua lúc 4h40 chiều không? — Khách nữ: Vâng, giờ đó hoàn hảo, cảm ơn anh.", "vocab": ["come by: ghé qua (= pass by)"]}, {"en": "6. WOMAN: Manchester Employment Centre, how can I help you? — MAN: Hi, good afternoon. I'm new in this town and I'd like to inquire about some available part-time jobs, please.", "vi": "Nhân viên: Trung tâm Việc làm Manchester xin nghe, tôi giúp gì được cho bạn? — Khách nam: Chào buổi chiều. Tôi mới chuyển đến thị trấn này và muốn hỏi về các công việc bán thời gian đang tuyển dụng.", "vocab": ["Employment Centre: trung tâm giới thiệu việc làm", "available part-time jobs: việc làm thêm đang trống vị trí"]}, {"en": "WOMAN: OK, may I have your name, please? — MAN: It's Oliver Stonewall.", "vi": "Nhân viên: Vâng, cho tôi xin tên của bạn? — Khách nam: Tôi là Oliver Stonewall.", "vocab": []}, {"en": "WOMAN: OK, Mr. Stonewall, the only part-time job available at the moment is for an accountant at a bank. The pay is 7 pounds per hour but the working hours will vary.", "vi": "Nhân viên: Vâng anh Stonewall, công việc bán thời gian duy nhất hiện có là vị trí kế toán tại ngân hàng. Lương là 7 bảng một giờ nhưng giờ làm việc sẽ thay đổi linh hoạt.", "vocab": ["at the moment: hiện tại, lúc này", "accountant: nhân viên kế toán", "working hours will vary: giờ làm việc sẽ thay đổi"]}, {"en": "MAN: That won't do because I go to university so I need something with a fixed regular schedule.", "vi": "Khách nam: Như vậy không được rồi vì tôi đang học đại học nên tôi cần công việc có lịch trình cố định đều đặn.", "vocab": ["That won't do: Như vậy không được / không phù hợp", "fixed regular schedule: lịch trình cố định đều đặn"]}, {"en": "WOMAN: I see. Well, what time would be most convenient for you? — MAN: I can work Monday to Friday from 6 pm onwards. — WOMAN: OK, I'll take note of that and call you if anything comes up.", "vi": "Nhân viên: Tôi hiểu rồi. Vậy khung giờ nào sẽ thuận tiện nhất cho bạn? — Khách nam: Tôi có thể làm việc từ thứ Hai đến thứ Sáu từ 6h tối trở đi. — Nhân viên: Được rồi, tôi sẽ ghi chú lại và gọi cho bạn nếu có việc phù hợp xuất hiện.", "vocab": ["from 6 pm onwards: từ 6h tối trở đi", "come up: xuất hiện, nảy sinh (cơ hội / vấn đề)"]}, {"en": "7. AGENT: House Insurance Inc., how can I help you? — WOMAN: Good afternoon. My house is insured with your company and I would like to know if you can also cover the cost for the installation of a security alarm system.", "vi": "Nhân viên: Công ty Bảo hiểm Nhà ở xin nghe, tôi giúp gì được cho quý khách? — Khách nữ: Chào buổi chiều. Nhà tôi có mua bảo hiểm bên công ty anh và tôi muốn biết liệu bên anh có chi trả cả chi phí lắp đặt hệ thống chuông báo động an ninh không.", "vocab": ["be insured with: được mua bảo hiểm tại...", "cover the cost for...: chi trả chi phí cho...", "security alarm system: hệ thống báo động an ninh"]}, {"en": "AGENT: It depends on your coverage, madam. Unfortunately, I'm not well-versed on this matter. Would you mind calling back at around 5.30 pm?", "vi": "Nhân viên: Điều đó tùy thuộc vào gói bảo hiểm của bà ạ. Rất tiếc là tôi không rành lắm về vấn đề này. Bà vui lòng gọi lại vào khoảng 5h30 chiều được không ạ?", "vocab": ["depend on: phụ thuộc vào", "coverage: phạm vi / gói bảo hiểm", "well-versed on: am hiểu, thông thạo về"]}, {"en": "WOMAN: Sure, no problem. Who should I look for? — AGENT: That would be Miss Cooper. She's in a meeting at the moment; and I really don't want to make the mistake of providing you with wrong or inaccurate information.", "vi": "Khách nữ: Chắc chắn rồi, không vấn đề gì. Tôi nên hỏi gặp ai? — Nhân viên: Gặp cô Cooper ạ. Hiện tại cô ấy đang họp; và tôi thực sự không muốn mắc sai lầm khi cung cấp cho bà thông tin sai lệch.", "vocab": ["in a meeting: đang trong cuộc họp", "inaccurate: không chính xác"]}, {"en": "WOMAN: I understand, don't worry about it, I'll call back, thank you.", "vi": "Khách nữ: Tôi hiểu mà, đừng lo, tôi sẽ gọi lại sau, cảm ơn anh.", "vocab": []}, {"en": "8. LANDLORD: Yes, the current occupant will vacate the premises on April 21st but it won't be available for occupancy until 3 days later, on the 23rd.", "vi": "Chủ nhà: Vâng, người thuê hiện tại sẽ dọn đi vào ngày 21 tháng 4 nhưng căn nhà sẽ chưa sẵn sàng để dọn vào ở cho tới 3 ngày sau, tức ngày 23.", "vocab": ["current occupant: người đang cư ngụ hiện tại", "vacate the premises: dọn ra khỏi nhà / mặt bằng"]}, {"en": "WOMAN: I see, OK, that's fine, I have no problem with the move-in date but I'd still like to see the house before I move in. — LANDLORD: Of course. You can come on the 22nd at 12.30 pm.", "vi": "Khách nữ: Tôi hiểu rồi, ổn thôi, tôi không có vấn đề gì với ngày dọn vào nhưng tôi vẫn muốn xem nhà trước khi chuyển tới. — Chủ nhà: Tất nhiên rồi. Cô có thể tới vào ngày 22 lúc 12h30 trưa.", "vocab": ["move-in date: ngày chuyển vào ở"]}, {"en": "WOMAN: Oh, I'm afraid that it won't be possible because I'll be in a very important meeting at that time. Can I come earlier, please? Like at 9 or 10 in the morning?", "vi": "Khách nữ: Ôi, tôi e là giờ đó không được rồi vì lúc đó tôi bận một cuộc họp rất quan trọng. Tôi tới sớm hơn được không ạ? Chẳng hạn tầm 9h hoặc 10h sáng?", "vocab": ["I'm afraid that...: Tôi e là... (cách từ chối lịch sự)"]}, {"en": "LANDLORD: Let me see... Well, I'll have people cleaning and doing repairs at that time but maybe you can pass by for a bit at around 10.15 am. How about that? — WOMAN: Yes, that would be perfect, thank you very much!", "vi": "Chủ nhà: Để tôi xem nào... À, lúc đó sẽ có thợ dọn dẹp và sửa chữa nhưng có lẽ cô ghé qua một chút vào khoảng 10h15 sáng nhé. Được không? — Khách nữ: Vâng, giờ đó hoàn hảo ạ, cảm ơn ông rất nhiều!", "vocab": ["pass by for a bit: ghé qua một lát"]}, {"en": "9. WOMAN: Well, it can be sad and boring sometimes but I try to make use of my time to avoid being depressed. — MAN: I understand what you mean and I think you're doing an excellent job keeping your mind occupied.", "vi": "Nữ: À, đôi khi cũng hơi buồn và chán nhưng tôi cố gắng tận dụng thời gian của mình để tránh bị trầm cảm. — Nam: Tôi hiểu ý chị và tôi nghĩ chị đang làm rất tốt việc giữ cho đầu óc luôn bận rộn.", "vocab": ["make use of my time: tận dụng thời gian của mình", "keep your mind occupied: giữ cho đầu óc bận rộn"]}, {"en": "WOMAN: Yes, but there are times when the day is just too long, you know what I mean? — MAN: Oh, yes, and it seems like it would drag on forever.", "vi": "Nữ: Vâng, nhưng có những lúc một ngày trôi qua quá dài, anh hiểu ý tôi chứ? — Nam: Ồ có chứ, và cảm giác như nó cứ kéo dài lê thê mãi không dứt.", "vocab": ["drag on forever: kéo dài lê thê mãi"]}, {"en": "WOMAN: Especially when you're used to waking up early. Some days I wake up as early as 5.30 but I usually get up at 6.30 am.", "vi": "Nữ: Nhất là khi bạn đã quen với việc dậy sớm. Có những ngày tôi tỉnh giấc sớm từ 5h30 nhưng thường thì tôi ra khỏi giường lúc 6h30 sáng.", "vocab": ["be used to + V-ing: quen với việc làm gì", "wake up (tỉnh giấc) >< get up (ra khỏi giường)"]}, {"en": "10. AGENT: Global Insurance Company, how can I help you? — MAN: Yes, I'm calling to inquire about a coverage. My son saw that we had a broken window at the back of the house and I was wondering if my home insurance would cover the cost for repairs.", "vi": "Nhân viên: Công ty Bảo hiểm Toàn cầu xin nghe, tôi giúp gì được cho ông? — Khách nam: Vâng, tôi gọi để hỏi về gói bảo hiểm. Con trai tôi thấy có một ô cửa sổ bị vỡ ở phía sau nhà và tôi tự hỏi liệu bảo hiểm nhà của tôi có chi trả phí sửa chữa không.", "vocab": ["home insurance: bảo hiểm nhà ở", "cover the cost for repairs: chi trả chi phí sửa chữa"]}, {"en": "AGENT: Well, sir, it depends on your coverage. May I have your name, please? — MAN: It's Will Carruthers.", "vi": "Nhân viên: Dạ thưa ông, điều đó tùy thuộc vào gói bảo hiểm của ông ạ. Cho tôi xin tên ông được không? — Khách nam: Tôi là Will Carruthers.", "vocab": []}, {"en": "AGENT: Here's what we'll do, sir, someone from our company will visit your place to survey the damage and see what can be done about it. Would you be available at 8 am tomorrow?", "vi": "Nhân viên: Chúng tôi sẽ xử lý thế này thưa ông, nhân viên bên công ty sẽ tới nhà ông để khảo sát thiệt hại và xem có thể khắc phục thế nào. Ông có rảnh lúc 8h sáng mai không ạ?", "vocab": ["survey the damage: khảo sát mức độ thiệt hại"]}, {"en": "MAN: Yes, I will. — AGENT: OK, Mr. Carruthers. We'll give you a call when they're on their way.", "vi": "Khách nam: Vâng, tôi có mặt. — Nhân viên: Rõ rồi thưa ông Carruthers. Chúng tôi sẽ gọi cho ông khi nhân viên đang trên đường tới.", "vocab": ["on their way: đang trên đường tới"]}]}, {"title": "Ex 9: Lost Licence", "audio": "https://ntminhchau.github.io/preielts-lessons/lesson1/Exercise%209.mp3", "isNumbered": true, "sentences": [{"en": "Clerk: Can I help you, sir? — George: Yes, I've been a bit careless and left my driver's licence on a train.", "vi": "Nhân viên: Tôi giúp gì được cho ông? — George: Vâng, tôi hơi bất cẩn nên đã để quên bằng lái xe trên tàu hỏa.", "vocab": ["careless: bất cẩn, sơ ý", "driver's licence: bằng lái xe"]}, {"en": "Clerk: What's your name, please? — George: George Lazenby. That's L-A-Z-E-N-B-Y.", "vi": "Nhân viên: Xin hỏi tên ông là gì? — George: George Lazenby. Đánh vần là L-A-Z-E-N-B-Y.", "vocab": ["That's + spelling: đánh vần tên riêng"]}, {"en": "Clerk: Can I have your address, please, Mr. Lazenby? — George: Yes, it's 9 Grover Lane. That's G-R-O-V-E-R.", "vi": "Nhân viên: Xin cho biết địa chỉ của ông? — George: Vâng, số 9 đường Grover Lane. Đánh vần G-R-O-V-E-R.", "vocab": ["Lane: ngõ / đường nhỏ"]}, {"en": "Clerk: Do you know the licence number? — George: Yes, my wife had the number, luckily. It's 8498971PQ. I left it in a bag, a red plastic bag.", "vi": "Nhân viên: Ông có nhớ số bằng lái không? — George: May mắn là vợ tôi có lưu số. Nó là 8498971PQ. Tôi để nó trong một cái túi, một chiếc túi nhựa màu đỏ.", "vocab": ["red plastic bag: túi nhựa màu đỏ"]}, {"en": "Clerk: The chances are it's been handed in at a station. Was there any shop name or other writing on the bag? — George: Hmm, I can't remember. I just know it was a red plastic bag.", "vi": "Nhân viên: Nhiều khả năng nó đã được nộp lại ở nhà ga. Trên túi có tên cửa hàng hay chữ viết gì khác không? — George: Ừm, tôi không nhớ. Tôi chỉ biết đó là túi nhựa đỏ.", "vocab": ["The chances are...: Nhiều khả năng là...", "hand in: nộp lại đồ nhặt được"]}, {"en": "Clerk: Which train did you leave it on? What time did you get on the train? — George: I went from Chigley to Camberwick Green. I get on the train at three forty two and get off at about four twenty.", "vi": "Nhân viên: Ông để quên trên chuyến tàu nào và lên tàu lúc mấy giờ? — George: Tôi đi từ Chigley tới Camberwick Green. Tôi lên tàu lúc 3h42 và xuống tàu lúc khoảng 4h20.", "vocab": ["get on the train: lên tàu >< get off the train: xuống tàu"]}, {"en": "Clerk: OK. Have you reported this to the police? — George: Yes. I phoned them as soon as I realised I'd lost it, and they recommended I got in touch with you.", "vi": "Nhân viên: Rõ rồi. Ông đã báo việc này cho cảnh sát chưa? — George: Rồi. Tôi gọi cho họ ngay khi nhận ra mình làm mất, và họ khuyên tôi liên hệ với bên anh.", "vocab": ["report sth to the police: trình báo việc gì với cảnh sát", "get in touch with: liên hệ với (= contact)"]}]}, {"title": "Ex 10: Phone Message", "audio": "https://ntminhchau.github.io/preielts-lessons/lesson1/Exercise%2010.mp3", "isNumbered": true, "sentences": [{"en": "Vic: Hi, Bob. I'm not going to make it to the office today. We're stuck out here in a traffic jam, and I'm going to miss the plane back.", "vi": "Vic: Chào Bob. Hôm nay tôi không tới văn phòng được rồi. Chúng tôi đang kẹt cứng ngoài đường vì tắc xe và sắp lỡ chuyến bay về mất rồi.", "vocab": ["make it (to somewhere): tới được đúng hẹn", "be stuck in a traffic jam: bị kẹt xe"]}, {"en": "Bob: Oh, Vic, there is one thing. Someone called about that meeting next month in Norway. — Vic: Oh, is that Danielle something or other?", "vi": "Bob: À Vic, có một việc. Có người gọi hỏi về cuộc họp tháng tới ở Na Uy. — Vic: Ồ, có phải cô Danielle gì đó không?", "vocab": ["something or other: cái gì đó (không nhớ rõ họ)"]}, {"en": "Bob: Erm, Danielle Stoole. Have you got a pen handy? I'll give you all the details... — Vic: So, it's Danielle S-T-O-O-L? — Bob: With an E after the L, that's right. S-T-O-O-L-E.", "vi": "Bob: Ừm, Danielle Stoole. Cậu có sẵn bút ở đó không? Tôi đọc chi tiết cho... — Vic: S-T-O-O-L hả? — Bob: Có thêm chữ E sau chữ L, đúng rồi. S-T-O-O-L-E.", "vocab": ["have a pen handy: có sẵn cây bút trong tầm tay"]}, {"en": "Vic: Is she a Miss or a Mrs? — Bob: She didn't say. I suppose that makes her a Ms.", "vi": "Vic: Cô ấy là Miss (chưa chồng) hay Mrs (có chồng)? — Bob: Cô ấy không nói. Tôi đoán nên gọi là Ms.", "vocab": ["Ms: danh xưng dùng chung cho phụ nữ (không phân biệt tình trạng hôn nhân)"]}, {"en": "Vic: Did she give the address of the office? — Bob: Yes, it's 763 Barph Avenue.", "vi": "Vic: Cô ấy có để lại địa chỉ văn phòng không? — Bob: Có, số 763 đại lộ Barph.", "vocab": ["Avenue: đại lộ"]}, {"en": "Bob: Well, she said you should e-mail her the details of the conference stand. She's Danielle Stoole, so it's std@transco.co.uk. — Vic: std@transco.com. — Bob: Ooops. No, it's dot co dot uk.", "vi": "Bob: Cô ấy bảo cậu nên gửi email chi tiết gian hàng hội thảo. Email là std@transco.co.uk. — Vic: std@transco.com à. — Bob: Ối không, là chấm co chấm uk (.co.uk).", "vocab": ["conference stand: gian hàng tại hội nghị", "dot (.): dấu chấm trong địa chỉ email/web"]}, {"en": "Vic: Phone number? I'll give her a call. — Bob: 0340 647906. She said 'please don't call between 12:00 and 2:00'.", "vi": "Vic: Số điện thoại? Tôi sẽ gọi cho cô ấy. — Bob: 0340 647906. Cô ấy dặn 'vui lòng đừng gọi trong khoảng từ 12h00 đến 2h00'.", "vocab": ["between 12:00 and 2:00: trong khoảng từ 12h đến 2h"]}]}, {"title": "Ex 11: Course Info", "audio": "https://ntminhchau.github.io/preielts-lessons/lesson1/Exercise%2011.mp3", "isNumbered": false, "sentences": [{"en": "Hello there, everyone.", "vi": "Xin chào tất cả mọi người.", "vocab": []}, {"en": "Can you hear me at the back?", "vi": "Các bạn ngồi ở phía cuối có nghe rõ tôi nói không?", "vocab": ["at the back: ở phía cuối / hàng ghế sau"]}, {"en": "Just joking.", "vi": "Đùa chút thôi.", "vocab": []}, {"en": "Actually, 24 students is a record for us, so I'm delighted you're taking an interest in my native tongue.", "vi": "Thực ra 24 sinh viên là một kỷ lục đối với khoa chúng tôi, nên tôi rất vui mừng vì các bạn quan tâm đến tiếng mẹ đẻ của tôi.", "vocab": ["delighted: rất vui mừng, hài lòng", "take an interest in: quan tâm, hứng thú với", "native tongue: tiếng mẹ đẻ (= mother tongue)"]}, {"en": "Rather immodestly, we like to think that Czech Language 101 is the best-taught course on campus, but that's probably what all the other departments think about their courses.", "vi": "Hơi thiếu khiêm tốn một chút, chúng tôi tự tin cho rằng môn Tiếng Séc 101 là khóa học được giảng dạy tốt nhất trong trường, nhưng có lẽ tất cả các khoa khác cũng nghĩ vậy về khóa học của họ.", "vocab": ["immodestly: thiếu khiêm tốn", "on campus: trong khuôn viên trường đại học", "department: khoa (trong trường đại học)"]}, {"en": "Anyway, I am extremely pleased to see you here, and I'm sure we'll get to know each other pretty well over the next 9 months, or 3 years, if you really like it.", "vi": "Dù sao đi nữa, tôi cực kỳ vui mừng được gặp các bạn ở đây, và tôi chắc rằng chúng ta sẽ hiểu nhau khá rõ trong suốt 9 tháng tới, hoặc 3 năm nếu các bạn thực sự yêu thích môn này.", "vocab": ["get to know each other: làm quen, tìm hiểu lẫn nhau"]}, {"en": "Last year, three quarters of our first-year students elected to continue studying the language, and we think that three out of every four students is a compliment to the friendliness of the Slav Language Department.", "vi": "Năm ngoái, ba phần tư sinh viên năm nhất của chúng tôi đã chọn tiếp tục học ngôn ngữ này, và chúng tôi nghĩ rằng tỷ lệ cứ 4 sinh viên thì có 3 người học tiếp chính là một lời khen ngợi dành cho sự thân thiện của Khoa Ngôn ngữ Slav.", "vocab": ["three quarters: ba phần tư (3/4 = 75%)", "elect to + V: lựa chọn, quyết định làm gì", "compliment: lời khen ngợi"]}, {"en": "I'm Professor Krasensky, and I teach all the language units in the Czech Department, although Professor Bulova will be returning next January.", "vi": "Tôi là Giáo sư Krasensky, và tôi phụ trách giảng dạy tất cả các học phần ngôn ngữ tại Khoa Tiếng Séc, mặc dù Giáo sư Bulova sẽ quay trở lại vào tháng Giêng tới.", "vocab": ["language units: các học phần ngôn ngữ"]}, {"en": "However, until then, your favourite Czech name will be mine, which is spelt as follows: K-R-A-S-E-N-S-K-Y.", "vi": "Tuy nhiên, cho đến lúc đó, cái tên tiếng Séc yêu thích của các bạn sẽ là tên tôi, được đánh vần như sau: K-R-A-S-E-N-S-K-Y.", "vocab": ["until then: cho đến lúc đó", "spelt as follows: được đánh vần như sau"]}, {"en": "If you spell Krasensky any other way, especially with an 'I' at the end, you will not be doing very well on the course!", "vi": "Nếu các bạn viết sai tên Krasensky theo bất kỳ cách nào khác, đặc biệt là dùng chữ 'I' ở cuối, các bạn sẽ không đạt kết quả tốt trong khóa học này đâu nhé!", "vocab": []}, {"en": "Anyway, if you look out of this window, you'll see over there, next to the English Literature Building a new building going up, the Centre for Modern European Languages, of which we shall occupy 6 rooms.", "vi": "Dù sao đi nữa, nếu các bạn nhìn ra ngoài cửa sổ này, các bạn sẽ thấy ở đằng kia, ngay cạnh Tòa nhà Văn học Anh có một tòa nhà mới đang được xây lên, đó là Trung tâm Ngôn ngữ Châu Âu Hiện đại, nơi khoa chúng ta sẽ sử dụng 6 phòng.", "vocab": ["go up: được xây dựng lên", "occupy: sử dụng, chiếm giữ (không gian, phòng ốc)"]}, {"en": "However, until the Centre for Modern European Languages is ready, and because life is never simple, we'll be using the Science Building.", "vi": "Tuy nhiên, trong lúc chờ Trung tâm Ngôn ngữ Châu Âu Hiện đại hoàn thiện, và vì cuộc sống chẳng bao giờ đơn giản cả, chúng ta sẽ tạm sử dụng Tòa nhà Khoa học.", "vocab": []}, {"en": "Language seminars will be in the Biology Room, from 9 to 10 on Mondays and Thursdays.", "vi": "Các buổi thảo luận ngôn ngữ (seminars) sẽ diễn ra tại Phòng Sinh học, từ 9h đến 10h vào các ngày thứ Hai và thứ Năm.", "vocab": ["seminar: buổi học thảo luận nhóm nhỏ"]}, {"en": "That's 9 to 10 in the morning, ladies and gentlemen, so take it easy on Sunday and Wednesday evenings, please.", "vi": "Là 9h đến 10h sáng đấy thưa các quý vị, vì vậy tối Chủ Nhật và tối thứ Tư vui lòng nghỉ ngơi điều độ nhé.", "vocab": ["take it easy: thư giãn, nghỉ ngơi điều độ (đừng thức khuya)"]}, {"en": "The Biology Room is pretty easy to find.", "vi": "Phòng Sinh học khá dễ tìm thôi.", "vocab": []}, {"en": "Just ask at reception.", "vi": "Cứ hỏi ở quầy lễ tân là được.", "vocab": ["reception: quầy lễ tân"]}, {"en": "Lectures, also by me, I'm afraid, will take place in the Physics Lecture Theatre, on Wednesdays and Fridays, at the more civilised time of 5 to 6.", "vi": "Các bài giảng lý thuyết (lectures), e rằng cũng do tôi dạy luôn, sẽ diễn ra tại Giảng đường Vật lý vào thứ Tư và thứ Sáu, vào khung giờ dễ chịu hơn là 5h đến 6h chiều.", "vocab": ["lecture: bài giảng lý thuyết trên giảng đường lớn", "take place: diễn ra", "civilised time: khung giờ hợp lý, dễ chịu"]}, {"en": "That does not mean that we start at 5 minutes to 6!", "vi": "Điều đó không có nghĩa là chúng ta bắt đầu lúc 6 giờ kém 5 phút đâu nhé!", "vocab": []}, {"en": "We finish at 6, after an hour of fascinating intellectual stimulation.", "vi": "Chúng ta kết thúc lúc 6h, sau một tiếng đồng hồ kích thích tư duy đầy thú vị.", "vocab": ["fascinating: hấp dẫn, lôi cuốn", "intellectual stimulation: sự kích thích tư duy / trí tuệ"]}, {"en": "Fortunately, if you get thirsty in the Physics Lecture Theatre, there's the Czech Beer Club on Fridays at 7.", "vi": "May mắn thay, nếu các bạn thấy khát nước trong Giảng đường Vật lý, thì có Câu lạc bộ Bia Séc vào lúc 7h tối thứ Sáu.", "vocab": []}, {"en": "If you don't like Czech beer, then you should learn, too.", "vi": "Nếu bạn không thích bia Séc, thì bạn cũng nên tập uống cho quen đi nhé.", "vocab": []}, {"en": "Two other important points.", "vi": "Có hai điểm quan trọng khác.", "vocab": []}, {"en": "To get into the Science Building, you must prove that you are a student here, so bring your student identity card for all seminars and lectures.", "vi": "Để vào được Tòa nhà Khoa học, các bạn phải chứng minh mình là sinh viên ở đây, vì vậy hãy mang theo thẻ sinh viên cho tất cả các buổi thảo luận và bài giảng.", "vocab": ["prove: chứng minh", "student identity card (Student ID): thẻ sinh viên"]}, {"en": "I would also like you to bring a good Czech dictionary.", "vi": "Tôi cũng muốn các bạn mang theo một cuốn từ điển tiếng Séc thật tốt.", "vocab": []}, {"en": "When I say 'dictionary', I mean a book, not a little computer programmed by someone in China or Malaysia, where they are experts in Czech, of course.", "vi": "Khi tôi nói 'từ điển', ý tôi là một cuốn sách giấy, chứ không phải một chiếc máy tính nhỏ được lập trình bởi ai đó ở Trung Quốc hay Malaysia, những nơi tất nhiên họ là chuyên gia về tiếng Séc rồi.", "vocab": ["programmed: được lập trình"]}, {"en": "I'm not against technology per se, but things that beep and whirr and distract attention in class are not welcome in my sessions.", "vi": "Bản thân tôi không phản đối công nghệ, nhưng những thứ kêu bíp bíp, rè rè và làm mất tập trung trong lớp thì không được hoan nghênh trong các tiết học của tôi.", "vocab": ["per se: bản thân nó (xét riêng về mặt đó)", "distract attention: làm xao nhãng sự chú ý"]}, {"en": "Please do not use mobile phones or computers in lectures or seminars.", "vi": "Vui lòng không sử dụng điện thoại di động hay máy tính trong các giờ giảng hoặc thảo luận.", "vocab": []}, {"en": "If you are expecting an urgent call, give the person the number of the reception desk, but make sure you switch off your mobiles and computers for all my seminars and lectures.", "vi": "Nếu các bạn đang chờ một cuộc gọi khẩn cấp, hãy đưa cho người gọi số điện thoại của quầy lễ tân, nhưng nhớ tắt nguồn điện thoại và máy tính trong tất cả các buổi thảo luận và bài giảng của tôi.", "vocab": ["urgent call: cuộc gọi khẩn cấp", "switch off: tắt nguồn / tắt thiết bị"]}, {"en": "Also, you may think your computer can translate everything, but your head, with a decent dictionary to help, is better and quicker.", "vi": "Ngoài ra, các bạn có thể nghĩ máy tính dịch được mọi thứ, nhưng bộ não của bạn, với sự trợ giúp của một cuốn từ điển tử tế, sẽ dịch hay hơn và nhanh hơn.", "vocab": ["decent: tử tế, đàng hoàng, chất lượng tốt"]}, {"en": "If your computers can do it already, then you wouldn't have universities, which would be a pity, because I rather like my job.", "vi": "Nếu máy tính của các bạn đã làm được hết rồi, thì sẽ chẳng cần đến các trường đại học nữa, điều đó sẽ thật đáng tiếc, vì tôi khá là yêu thích công việc của mình.", "vocab": ["which would be a pity: điều đó sẽ thật đáng tiếc"]}]}];
+
+const rawQuestions = [{"q": "You open your eyes at 6:00 a.m., then get out of bed at 6:15. First you ___, then you ___.", "opts": ["wake up / get up", "get up / wake up", "fall asleep / get up", "wake up / go to bed"], "a": 0, "exp": "wake up = tỉnh giấc (mở mắt), sau đó mới get up = bước ra khỏi giường."}, {"q": "I was so tired last night that I ___ as soon as my head hit the pillow.", "opts": ["fell asleep", "woke up", "got up", "stayed up"], "a": 0, "exp": "fall asleep (quá khứ: fell asleep) = ngủ thiếp đi."}, {"q": "Don't forget to ___ the alarm before sleeping, or you'll miss the morning bus!", "opts": ["set", "turn off", "switch off", "drop off"], "a": 0, "exp": "set the alarm = đặt báo thức >< turn off the alarm = tắt báo thức."}, {"q": "When you leave the room, please ___ the light to save electricity.", "opts": ["switch off", "switch on", "set", "fill"], "a": 0, "exp": "switch off / turn off the light = tắt đèn."}, {"q": "Ellen has an early flight tomorrow, so she won't ___ tonight.", "opts": ["stay up late", "go straight to bed", "get up early", "fall asleep"], "a": 0, "exp": "stay up late = thức khuya."}, {"q": "What is a synonym for 'have supper'?", "opts": ["have dinner", "have breakfast", "have lunch", "prepare lunch"], "a": 0, "exp": "have supper = have dinner (ăn tối / ăn nhẹ buổi tối)."}, {"q": "Exercise and walking the dog every day help Tom ___.", "opts": ["keep in good shape", "make a mess", "break down", "drag on forever"], "a": 0, "exp": "keep in good shape = stay healthy / keep fit (giữ dáng, giữ sức khỏe)."}, {"q": "What is the opposite (antonym) of 'tidy up'?", "opts": ["leave things in a pile", "put things away", "clean up", "do the cleaning"], "a": 0, "exp": "tidy up = dọn dẹp ngăn nắp >< leave things in a pile = vứt đồ thành đống bừa bãi."}, {"q": "Our dishwasher ___, so my dad has to do the washing-up by hand.", "opts": ["broke down", "worked properly", "tidied up", "passed by"], "a": 0, "exp": "break down (quá khứ: broke down) = bị hư hỏng (máy móc, xe cộ)."}, {"q": "After dinner, my brother's chore is to ___ to the bins outside.", "opts": ["put the rubbish out", "do the laundry", "wash up", "fill the shelves"], "a": 0, "exp": "put the rubbish out = take the rubbish out to the bins (đem rác đi đổ)."}, {"q": "Collocation: Which verb goes with 'the laundry' and 'the cleaning'?", "opts": ["do", "make", "take", "have"], "a": 0, "exp": "Cụm cố định: do the laundry (giặt đồ), do the cleaning (lau dọn)."}, {"q": "'Do the washing-up' means the same as:", "opts": ["clean the dishes", "wash clothes", "take out the trash", "sweep the floor"], "a": 0, "exp": "do the washing-up = wash up = clean the dishes (rửa chén bát)."}, {"q": "Hurry up! If we don't run, we won't ___ the 7:30 bus to college.", "opts": ["catch", "get off", "drop off", "pass by"], "a": 0, "exp": "catch the bus = take the bus (bắt xe buýt)."}, {"q": "We study all morning, and at 12:00 ___ we stop for lunch.", "opts": ["noon", "midnight", "weekend", "onwards"], "a": 0, "exp": "noon = midday (12 giờ trưa) >< midnight (12 giờ đêm)."}, {"q": "Mike works from 9 a.m. to 5 p.m. every day. He has a ___.", "opts": ["9-to-5 office job", "varying schedule", "part-time night job", "weekend shift"], "a": 0, "exp": "a 9-to-5 office job = công việc văn phòng giờ hành chính cố định."}, {"q": "Susan has to ___ until midnight to finish articles for tomorrow's newspaper.", "opts": ["work late", "take a break", "go straight to bed", "get home early"], "a": 0, "exp": "work late = làm việc muộn, tăng ca."}, {"q": "In the supermarket, Sarah's job is to ___ with food products.", "opts": ["fill the shelves", "work at the checkout", "do the laundry", "wash up"], "a": 0, "exp": "fill the shelves = chất đầy hàng hóa lên kệ."}, {"q": "Can you ___ for a few minutes around 10:15 a.m. to see the house?", "opts": ["pass by", "pick up", "break down", "stay up"], "a": 0, "exp": "pass by = stop by / drop by (ghé qua)."}, {"q": "Michelle can't meet at 2 p.m. because she has to ___ her son from school.", "opts": ["pick up", "drop off", "put away", "switch off"], "a": 0, "exp": "pick up (someone) = đón ai đó >< drop off = thả/đưa tới nơi."}, {"q": "Grammar trap: Which sentence is CORRECT?", "opts": ["I get home at 6.", "I get to home at 6.", "I go to home at 6.", "I arrive at home at 6."], "a": 0, "exp": "Trước 'home' KHÔNG dùng giới từ 'to' hay 'at' (go home / get home / arrive home)."}, {"q": "Odd one out: Which activity is NOT a household chore?", "opts": ["surf the web", "do the laundry", "wash up", "put the rubbish out"], "a": 0, "exp": "surf the web (lướt web) là hoạt động giải trí, 3 cái còn lại là việc nhà."}, {"q": "Odd one out: Which phrase does NOT mean 'relax with friends'?", "opts": ["work overtime", "hang out with friends", "go out with friends", "spend time with friends"], "a": 0, "exp": "work overtime = làm tăng ca, trái nghĩa với thư giãn cùng bạn bè."}, {"q": "I can work Monday to Friday from 6 p.m. ___ (starting at 6 p.m. and after).", "opts": ["onwards", "midnight", "noon", "weekdays"], "a": 0, "exp": "from [time] onwards = từ [mấy giờ] trở đi."}, {"q": "When you have nothing to do, the day seems to ___.", "opts": ["drag on forever", "keep in good shape", "go straight to bed", "work properly"], "a": 0, "exp": "drag on forever = kéo dài lê thê (cảm giác thời gian trôi chậm)."}, {"q": "What is the opposite of 'on weekdays'?", "opts": ["at the weekend", "at noon", "from 6 pm onwards", "in the morning"], "a": 0, "exp": "on weekdays (các ngày trong tuần T2-T6) >< at/on the weekend (cuối tuần)."}];
+
+function renderAccordions() {
+  document.getElementById("answersAccordion").innerHTML = answersData.map((sec, idx) => `
+    <div class="acc-item" id="ans-${idx}">
+      <button class="acc-btn" onclick="toggleAcc('ans-${idx}')">
+        <span>${sec.title}</span>
+        <span class="arrow">▼</span>
+      </button>
+      <div class="acc-panel">
+        ${sec.tip ? `<div class="tip-box">💡 ${sec.tip}</div>` : ""}
+        <ul class="${sec.numbered ? 'no-bullet' : ''}">${sec.items.map(it => `<li>${it}</li>`).join("")}</ul>
+      </div>
+    </div>
+  `).join("");
+
+  document.getElementById("vocabAccordion").innerHTML = vocabListData.map((grp, idx) => `
+    <div class="acc-item ${idx === 0 ? 'open' : ''}" id="voc-${idx}">
+      <button class="acc-btn" onclick="toggleAcc('voc-${idx}')">
+        <span>${grp.title}</span>
+        <span class="arrow">▼</span>
+      </button>
+      <div class="acc-panel">
+        <ul>${grp.words.map(w => `<li>${w}</li>`).join("")}</ul>
+      </div>
+    </div>
+  `).join("");
+}
+
+function toggleAcc(id) {
+  document.getElementById(id).classList.toggle("open");
+}
+
+let curTrack = 0;
+
+function loadTrack(tIdx) {
+  curTrack = tIdx;
+  const track = tracks[tIdx];
+
+  document.getElementById("tabBar").innerHTML = tracks.map((t, i) =>
+    `<button class="tab-btn ${i === tIdx ? 'active' : ''}" onclick="loadTrack(${i})">${t.title}</button>`
+  ).join("");
+
+  document.getElementById("audioTitle").innerText = "🔊 Audio: " + track.title;
+  const player = document.getElementById("audioPlayer");
+  const source = document.getElementById("audioSource");
+  source.src = track.audio;
+  player.load();
+
+  const formatDialogue = (txt) => {
+    // Replace " — Speaker:" with "<br><span class='speaker'>Speaker:</span>"
+    let out = txt.replace(/\s*—\s*([A-Za-zÀ-ỹ0-9_ .-]{1,25}:)/g, '<br><span class="speaker">$1</span>');
+    // Highlight speaker at the start of a line (optional prefix like "1. [Tapescript 1] ")
+    out = out.replace(/^((?:\d+\.\s*)?)([A-Za-zÀ-ỹ0-9_ .-]{1,25}:)/, '$1<span class="speaker">$2</span>');
+    return out;
+  };
+
+  const passageEl = document.getElementById("passageArea");
+  if (track.isNumbered) {
+    passageEl.className = "passage numbered-list";
+    passageEl.innerHTML = track.sentences.map((s, i) =>
+      `<div class="sent line-sent" id="s-${i}" onclick="showDetail(${i})">${formatDialogue(s.en)}</div>`
+    ).join("");
+  } else {
+    passageEl.className = "passage";
+    passageEl.innerHTML = track.sentences.map((s, i) =>
+      `<span class="sent" id="s-${i}" onclick="showDetail(${i})">${formatDialogue(s.en)}</span>`
+    ).join(" ");
+  }
+
+  document.getElementById("inspectorArea").innerHTML = `
+    <div style="color:#5f6368; font-size:14.5px; text-align:center; padding-top:45px; line-height:1.6;">
+      👈 Chạm vào <b>bất kỳ câu tiếng Anh nào</b> bên trái để xem bản dịch tiếng Việt và các cụm từ vựng đắt giá!
+    </div>
+  `;
+}
+
+function closeMobileCard() {
+  const oldCard = document.getElementById("mobileInlineCard");
+  if (oldCard) oldCard.remove();
+  document.querySelectorAll(".sent").forEach(el => el.classList.remove("active"));
+}
+
+function showDetail(sIdx) {
+  document.querySelectorAll(".sent").forEach((el, i) => el.classList.toggle("active", i === sIdx));
+  const track = tracks[curTrack];
+  const item = track.sentences[sIdx];
+  const hasVocab = item.vocab && item.vocab.length > 0;
+  const vSection = hasVocab
+    ? `<div class="lbl">📚 Cụm từ & Từ vựng cần nắm</div>` + item.vocab.map(v => {
+        const parts = v.split(":");
+        return `<div class="vocab-tag">✨ <b>${parts[0]}:</b>${parts.slice(1).join(":")}</div>`;
+      }).join("")
+    : "";
+
+  const formattedVi = item.vi
+    .replace(/\s*—\s*([A-Za-zÀ-ỹ0-9_ .-]{1,25}:)/g, '<br><span class="speaker">$1</span>')
+    .replace(/^((?:\d+\.\s*)?)([A-Za-zÀ-ỹ0-9_ .-]{1,25}:)/, '$1<span class="speaker">$2</span>');
+
+  const innerContent = `
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+      <div class="lbl" style="margin-bottom:0;">🇻🇳 Nghĩa tiếng Việt (Câu ${sIdx + 1}/${track.sentences.length})</div>
+      <button class="mini-btn" style="padding:2px 8px;" onclick="closeMobileCard()">✕</button>
+    </div>
+    <div class="vi-txt">${formattedVi}</div>
+    ${vSection}
+    <div class="nav-row">
+      <button class="mini-btn" onclick="showDetail(${sIdx - 1})" ${sIdx === 0 ? "disabled" : ""}>⬅ Câu trước</button>
+      <button class="mini-btn" onclick="showDetail(${sIdx + 1})" ${sIdx === track.sentences.length - 1 ? "disabled" : ""}>Câu sau ➔</button>
+    </div>
+  `;
+
+  // Cập nhật cột bên phải cho máy tính
+  document.getElementById("inspectorArea").innerHTML = innerContent;
+
+  // Chèn thẻ dịch ngay bên dưới câu vừa bấm cho điện thoại
+  const oldCard = document.getElementById("mobileInlineCard");
+  if (oldCard) oldCard.remove();
+  const activeSent = document.getElementById(`s-${sIdx}`);
+  if (activeSent) {
+    const mCard = document.createElement("div");
+    mCard.id = "mobileInlineCard";
+    mCard.className = "mobile-card";
+    mCard.innerHTML = innerContent;
+    activeSent.insertAdjacentElement("afterend", mCard);
+  }
+}
+
+
+let questions = [], qIdx = 0, score = 0, timer, timeLeft = 20;
+const shapes = ["▲", "◆", "●", "■"];
+
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function startQuiz() {
+  questions = shuffle([...rawQuestions]).map(item => {
+    const mapped = item.opts.map((text, i) => ({ text, isCorrect: i === item.a }));
+    return { q: item.q, opts: shuffle(mapped), exp: item.exp };
+  });
+  qIdx = 0; score = 0;
+  renderQuestion();
+}
+
+function renderQuestion() {
+  clearInterval(timer);
+  timeLeft = 20;
+  const qObj = questions[qIdx];
+  document.getElementById("quizApp").innerHTML = `
+    <div class="q-header">
+      <span class="badge">Câu ${qIdx + 1} / ${questions.length}</span>
+      <span class="score">Điểm: ${score}</span>
+      <span class="timer" id="timer">${timeLeft}s</span>
+    </div>
+    <div class="question-text">${qObj.q}</div>
+    <div class="options-grid">
+      ${qObj.opts.map((o, i) => `
+        <button class="opt-btn c${i}" id="btn-${i}" onclick="selectAns(${i})">
+          <span>${shapes[i]}</span> <span>${o.text}</span>
+        </button>
+      `).join("")}
+    </div>
+    <div class="feedback" id="fb"></div>
+    <button class="next-btn" id="next-btn" style="display:none" onclick="nextQ()">
+      ${qIdx < questions.length - 1 ? "Câu tiếp theo ➔" : "Xem kết quả 🏆"}
+    </button>
+  `;
+  timer = setInterval(() => {
+    timeLeft--;
+    const tEl = document.getElementById("timer");
+    if (tEl) tEl.innerText = timeLeft + "s";
+    if (timeLeft <= 0) {
+      clearInterval(timer);
+      selectAns(-1);
+    }
+  }, 1000);
+}
+
+function selectAns(choice) {
+  clearInterval(timer);
+  const qObj = questions[qIdx];
+  const fb = document.getElementById("fb");
+  let isRight = false;
+
+  qObj.opts.forEach((o, i) => {
+    const btn = document.getElementById(`btn-${i}`);
+    btn.disabled = true;
+    if (o.isCorrect) {
+      btn.classList.add("correct");
+      if (i === choice) isRight = true;
+    } else if (i === choice) {
+      btn.classList.add("wrong");
+    }
+  });
+
+  if (isRight) {
+    score += 100;
+    fb.className = "feedback ok";
+    fb.innerHTML = `<b>✅ Chính xác!</b> ${qObj.exp}`;
+  } else if (choice === -1) {
+    fb.className = "feedback no";
+    fb.innerHTML = `<b>⏰ Hết giờ rồi!</b> ${qObj.exp}`;
+  } else {
+    fb.className = "feedback no";
+    fb.innerHTML = `<b>❌ Chưa đúng!</b> ${qObj.exp}`;
+  }
+  fb.style.display = "block";
+  document.getElementById("next-btn").style.display = "block";
+}
+
+function nextQ() {
+  qIdx++;
+  if (qIdx < questions.length) renderQuestion();
+  else showResult();
+}
+
+function showResult() {
+  const total = questions.length * 100;
+  const pct = Math.round((score / total) * 100);
+  document.getElementById("quizApp").innerHTML = `
+    <div class="center-screen">
+      <h2>🎉 Hoàn thành bài luyện tập!</h2>
+      <p style="font-size:22px; font-weight:800; color:#1e8e3e;">Điểm của bạn: ${score} / ${total} (${pct}%)</p>
+      <p>${pct >= 80 ? "Quá đỉnh! Bạn đã thuộc làu từ vựng Daily Life rồi đó!" : "Cố gắng ôn lại các câu sai và thử lại lần nữa nhé!"}</p>
+      <button class="start-btn" onclick="startQuiz()">🔄 Chơi lại (Đảo câu hỏi mới)</button>
+    </div>
+  `;
+}
+
+renderAccordions();
+loadTrack(0);
+</script>
+</body>
+</html>
