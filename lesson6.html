@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>6 - Articles | Pre-IELTS Corner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #a61c00;
+      --primary-dark: #7d1500;
+      --primary-light: #c83316;
+      --primary-soft: #fdf0ed;
+      --primary-border: #f0c9c0;
+      --primary-border-strong: #dfa093;
+      --bg: #fbf8f7;
+      --card: #ffffff;
+      --tint: #fff9f8;
+      --text: #202124;
+      --muted: #5f6368;
+      --border: #dadce0;
+      --border-soft: #eee4e2;
+      --green: #137333;
+      --green-bg: #e6f4ea;
+      --red: #c5221f;
+      --red-bg: #fce8e6;
+      --amber: #b06000;
+      --amber-bg: #fef7e0;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(166, 28, 0, 0.07);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header cho Full Page Embed (Tông đỏ Grammar) */
+    .page-header {
+      background: linear-gradient(135deg, #7d1500 0%, #a61c00 60%, #c83316 100%);
+      color: #ffffff;
+      padding: 26px 20px 24px;
+      text-align: center;
+      box-shadow: 0 3px 14px rgba(166, 28, 0, 0.16);
+    }
+    .page-header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    .lesson-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .page-header h1 {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.3;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Sticky Top Navigation (4 buttons gọn nhẹ) */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 10px 14px;
+      box-shadow: 0 2px 8px rgba(166, 28, 0, 0.05);
+    }
+    .nav-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+    .nav-btn {
+      text-decoration: none;
+      font-size: 13.8px;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 18px 14px 32px;
+    }
+
+    /* Section Card */
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 66px;
+    }
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .sec-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sec-sub {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Summary Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--primary-border);
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+    table.grammar-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      font-size: 13.8px;
+    }
+    table.grammar-table thead th {
+      background: var(--primary);
+      color: #fff;
+      text-align: left;
+      padding: 11px 12px;
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+    table.grammar-table tbody td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: top;
+    }
+    table.grammar-table tbody tr:nth-child(even) { background: var(--tint); }
+    table.grammar-table tbody tr:last-child td { border-bottom: none; }
+    .t-name {
+      font-weight: 700;
+      color: var(--primary-dark);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .sig-tag {
+      display: inline-block;
+      background: #f3efee;
+      color: #3c4043;
+      font-size: 12.2px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin: 2px 3px 2px 0;
+    }
+
+    /* Quick Comparison Tips Grid */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .tip-card {
+      background: var(--tint);
+      border: 1px solid var(--primary-border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13.8px;
+    }
+    .tip-card b.tip-title {
+      display: block;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+      font-size: 14px;
+    }
+
+    /* Accordion Answer Keys */
+    .part-divider {
+      font-size: 13.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      padding: 7px 12px;
+      border-radius: 8px;
+      margin: 16px 0 10px;
+    }
+    .part-divider:first-of-type { margin-top: 4px; }
+
+    details.acc {
+      border: 1px solid var(--border-soft);
+      border-radius: 11px;
+      margin-bottom: 10px;
+      background: #fff;
+      overflow: hidden;
+      transition: border-color 0.15s;
+    }
+    details.acc[open] {
+      border-color: var(--primary-border-strong);
+      box-shadow: 0 3px 12px rgba(166, 28, 0, 0.07);
+    }
+    details.acc summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 13px 16px;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #fffcfb;
+    }
+    details.acc summary::-webkit-details-marker { display: none; }
+    details.acc summary::after {
+      content: "▾";
+      font-size: 16px;
+      color: var(--primary);
+      transition: transform 0.2s;
+    }
+    details.acc[open] summary::after { transform: rotate(180deg); }
+    details.acc summary:hover { background: var(--primary-soft); }
+
+    .acc-body {
+      padding: 14px 16px 16px;
+      border-top: 1px solid var(--border-soft);
+      font-size: 14.3px;
+    }
+    .rule-note {
+      background: #fffdf5;
+      border: 1px solid #f6d57a;
+      border-left: 4px solid #f9ab00;
+      padding: 9px 12px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      font-size: 13.8px;
+      color: #5f4200;
+    }
+    .ans-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .ans-item {
+      padding: 9px 12px;
+      background: var(--tint);
+      border: 1px solid #f6ded9;
+      border-radius: 9px;
+    }
+    .ans-line { margin-bottom: 3px; }
+    .ans-key {
+      display: inline-block;
+      background: var(--green-bg);
+      color: var(--green);
+      font-weight: 700;
+      padding: 1px 8px;
+      border-radius: 6px;
+    }
+    .ans-key.ok-tag {
+      background: #e8f0fe;
+      color: #1557b0;
+    }
+    .ans-exp {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .inline-warn {
+      margin-top: 6px;
+      background: var(--amber-bg);
+      border: 1px solid #f6d57a;
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 13.2px;
+      color: #5f4200;
+    }
+
+    /* Common Mistakes Cards */
+    .mistake-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .mistake-card {
+      border: 1px solid var(--primary-border);
+      border-left: 4px solid var(--primary);
+      border-radius: 11px;
+      padding: 13px 15px;
+      background: var(--tint);
+    }
+    .mistake-title {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+    .mistake-desc {
+      font-size: 14px;
+      color: #3c4043;
+      margin-bottom: 8px;
+    }
+    .compare-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13.6px;
+    }
+    .badge-err {
+      background: var(--red-bg);
+      color: var(--red);
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-weight: 600;
+    }
+    .badge-ok {
+      background: var(--green-bg);
+      color: var(--green);
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-weight: 600;
+    }
+
+    /* Buttons */
+    .mini-btn {
+      border: 1px solid var(--primary-border);
+      background: #fff;
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 12.8px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .mini-btn:hover { background: var(--primary-soft); }
+
+    @media (max-width: 740px) {
+      .tips-grid { grid-template-columns: 1fr; }
+      .section-card { padding: 16px; }
+      .page-header h1 { font-size: 22px; }
+    }
+
+    /* Quiz Section */
+    .quiz-box {
+      max-width: 680px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid var(--primary-border);
+      border-radius: 14px;
+      padding: 22px 20px;
+      text-align: center;
+    }
+    .start-btn {
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 13px 20px;
+      font-family: inherit;
+      font-size: 15.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .start-btn:hover { background: var(--primary-dark); }
+
+    .quiz-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .progress-bar {
+      height: 7px;
+      background: #f1e6e4;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.25s;
+    }
+    .quiz-q {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 14px;
+      text-align: left;
+    }
+    .quiz-opts {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      text-align: left;
+    }
+    .q-opt {
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s;
+    }
+    .q-opt:hover:not(:disabled) { border-color: var(--primary); background: var(--tint); }
+    .q-opt.correct { border-color: var(--green); background: var(--green-bg); color: var(--green); font-weight: 700; }
+    .q-opt.wrong { border-color: var(--red); background: var(--red-bg); color: var(--red); }
+    .quiz-fb {
+      margin-top: 12px;
+      padding: 10px 13px;
+      border-radius: 9px;
+      font-size: 13.8px;
+      text-align: left;
+      display: none;
+    }
+    .quiz-fb.show { display: block; }
+    .quiz-fb.ok { background: var(--green-bg); color: #0d5324; border-left: 4px solid var(--green); }
+    .quiz-fb.err { background: var(--red-bg); color: #8c1d18; border-left: 4px solid var(--red); }
+
+    /* Footer */
+    footer {
+      margin-top: 28px;
+      border-top: 1px solid var(--border-soft);
+      background: var(--tint);
+      padding: 20px 16px;
+      text-align: center;
+      border-radius: var(--radius);
+    }
+    .footer-pill {
+      display: inline-block;
+      background: #ffffff;
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 18px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 6px rgba(166, 28, 0, 0.06);
+    }
+    .footer-sign { font-size: 13.5px; color: #5f6368; font-weight: 500; }
+    .footer-sign strong { color: var(--primary); font-weight: 700; }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER TRANG (CHO FULL PAGE EMBED) -->
+  <header class="page-header">
+    <div class="page-header-inner">
+      <div class="lesson-pill">Grammar · Pre-IELTS</div>
+      <h1>6 - Articles</h1>
+    </div>
+  </header>
+
+  <!-- STICKY NAVIGATION -->
+  <nav class="sticky-nav">
+    <div class="nav-inner">
+      <div class="nav-links">
+        <a class="nav-btn" href="#sec-summary" onclick="openSummary()">📊 Bảng tóm tắt</a>
+        <a class="nav-btn" href="#sec-answers">✅ Giải thích đáp án</a>
+        <a class="nav-btn" href="#sec-traps">⚠️ 5 Lỗi sai cần tránh</a>
+        <a class="nav-btn" href="#sec-quiz">🎯 Grammar Quiz</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- SECTION 1: SUMMARY TABLE -->
+    <section class="section-card" id="sec-summary">
+      <div class="sec-head">
+        <h2 class="sec-title">📊 1. Tóm tắt Danh từ đếm được/không đếm được &amp; Mạo từ</h2>
+        <button type="button" class="mini-btn" id="btnToggleSummary" onclick="toggleSummary()">Mở bảng ▾</button>
+      </div>
+      <p class="sec-sub">Ôn nhanh cách chia động từ, lượng từ đi kèm và quy tắc dùng <b>a / an / the / không mạo từ</b> (vuốt ngang bảng nếu xem trên điện thoại).</p>
+
+      <details class="acc" id="summaryAcc">
+        <summary>📋 Xem bảng tóm tắt lý thuyết &amp; các trường hợp đặc biệt</summary>
+        <div class="acc-body">
+          <div class="table-wrap">
+            <table class="grammar-table">
+              <thead>
+                <tr>
+                  <th style="width:22%;">Mạo từ / Nhóm từ</th>
+                  <th style="width:38%;">Cách dùng chính</th>
+                  <th style="width:40%;">Ví dụ &amp; Lưu ý nhanh</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="t-name">a / an<br/>(Mạo từ bất định)</span></td>
+                  <td>
+                    • Đi với <b>danh từ đếm được số ít</b>, nhắc tới lần đầu hoặc chưa xác định.<br/>
+                    • <b>an</b> dùng trước <b>âm nguyên âm</b> (u, e, o, a, i); <b>a</b> dùng trước <b>âm phụ âm</b>.
+                  </td>
+                  <td>
+                    • <i>a new coat, a toothbrush, a bank</i><br/>
+                    • <i>an expensive dress, an insurance company</i><br/>
+                    • <b>Lưu ý âm đọc:</b> <i>a uniform</i> (/j/), <i>an hour</i> (âm câm h).
+                  </td>
+                </tr>
+                <tr>
+                  <td><span class="t-name">the<br/>(Mạo từ xác định)</span></td>
+                  <td>
+                    • Dùng cho danh từ (số ít, số nhiều hoặc không đếm được) đã <b>xác định rõ</b>, được nhắc lại lần 2, hoặc là duy nhất.
+                  </td>
+                  <td>
+                    • <i>I've got a flute... I can play <b>the</b> flute.</i><br/>
+                    • <i><b>the</b> weather here, <b>the</b> injured part</i><br/>
+                    • Duy nhất: <i><b>the</b> sun, <b>the</b> moon, <b>the</b> sea, <b>the</b> Earth</i>.
+                  </td>
+                </tr>
+                <tr>
+                  <td><span class="t-name">No article (Ø)<br/>(Không dùng mạo từ)</span></td>
+                  <td>
+                    • Đi với <b>danh từ số nhiều</b> và <b>danh từ không đếm được</b> mang nghĩa <b>khái quát, nói chung</b>.
+                  </td>
+                  <td>
+                    • <i>I like <b>cats</b> more than <b>dogs</b>.</i><br/>
+                    • <i>Children need <b>milk</b>. / Fresh <b>fruit</b> is good for you.</i>
+                  </td>
+                </tr>
+                <tr>
+                  <td><span class="t-name">Từ chỉ lượng<br/>(Quantifiers)</span></td>
+                  <td>
+                    • <b>Đếm được:</b> <span class="sig-tag">a / an</span> <span class="sig-tag">many</span> <span class="sig-tag">a few</span> <span class="sig-tag">few</span><br/>
+                    • <b>Không đếm được:</b> <span class="sig-tag">a little</span> <span class="sig-tag">little</span> <span class="sig-tag">much</span> <span class="sig-tag">a piece of</span><br/>
+                    • <b>Dùng cho cả 2:</b> <span class="sig-tag">some</span> <span class="sig-tag">any</span> <span class="sig-tag">a lot of</span> <span class="sig-tag">the</span>
+                  </td>
+                  <td>
+                    • Danh từ không đếm được luôn chia động từ <b>số ít</b>: <i>The news <b>was</b> a shock. / Fruit <b>is</b> cheap.</i><br/>
+                    • <i>Clothes</i> luôn chia số nhiều: <i>The clothes <b>are</b> cheap.</i>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="tips-grid">
+            <div class="tip-card">
+              <b class="tip-title">🌍 Places (Địa điểm)</b>
+              • <b>Có "the":</b> biển/đại dương (<i>the Atlantic</i>), sông (<i>the Amazon</i>), quốc gia số nhiều/liên bang (<i>the UK, the US</i>), nơi giải trí công cộng (<i>the cinema, the theatre</i>).<br/>
+              • <b>Không "the":</b> thành phố (<i>Moscow</i>), đa số quốc gia (<i>France</i>), châu lục (<i>Europe</i>), tên đường (<i>Baker Street</i>), hành tinh (<i>Mars</i>).
+            </div>
+            <div class="tip-card">
+              <b class="tip-title">🎸 Activities &amp; Jobs (Hoạt động &amp; Nghề nghiệp)</b>
+              • <b>a/an:</b> nghề nghiệp (<i>work as a teacher, be a doctor</i>).<br/>
+              • <b>the:</b> nhạc cụ (<i>play the piano/guitar</i>), <i>on the radio</i>.<br/>
+              • <b>Không mạo từ:</b> thể thao (<i>play tennis/football</i>), bữa ăn (<i>have breakfast/lunch</i>), <i>go to work/school, at home, in bed, watch TV</i>, môn học (<i>maths</i>).
+            </div>
+            <div class="tip-card">
+              <b class="tip-title">⏰ Time &amp; People (Thời gian &amp; Con người)</b>
+              • <b>Có "the":</b> <i>in the morning/afternoon/evening, on the 20th March, in the 1950s</i>; chức danh/nhóm người (<i>the King, the police, the English</i>).<br/>
+              • <b>Không "the":</b> thứ (<i>Thursday</i>), tháng (<i>May</i>), năm (<i>2009</i>), <i>at night</i>; ngôn ngữ (<i>speak English/Chinese</i>).
+            </div>
+            <div class="tip-card">
+              <b class="tip-title">🔢 Danh từ + Số đếm &amp; Danh từ 2 nghĩa</b>
+              • <b>Noun + số ➔ KHÔNG "the":</b> <i>question 3, Gate 24, room 101, page 10, size 10</i>.<br/>
+              • <b>Danh từ 2 nghĩa:</b> <i>noise / a noise</i> (tiếng ồn / một tiếng động), <i>light / a light</i> (ánh sáng / ngọn đèn), <i>room / a room</i> (chỗ trống / căn phòng), <i>glass / a glass</i> (thủy tinh / cái ly).
+            </div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- SECTION 2: DETAILED ANSWER KEYS -->
+    <section class="section-card" id="sec-answers">
+      <div class="sec-head">
+        <h2 class="sec-title">✅ 2. Giải thích đáp án bài tập</h2>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="mini-btn" onclick="toggleAllAcc(true)">Mở tất cả</button>
+          <button class="mini-btn" onclick="toggleAllAcc(false)">Thu gọn tất cả</button>
+        </div>
+      </div>
+      <p class="sec-sub">Bấm vào từng bài tập bên dưới để xem đáp án, giải thích chi tiết và các lưu ý tránh bẫy cho từng câu.</p>
+
+      <!-- PART 1 -->
+      <div class="part-divider">📂 Phần 1: Countable &amp; Uncountable Nouns</div>
+
+      <details class="acc" open>
+        <summary>Exercise 1 — Thêm "a / an" hoặc "OK"</summary>
+        <div class="acc-body">
+          <div class="rule-note">💡 <b>Mẹo làm bài:</b> Danh từ <b>đếm được số ít</b> chưa xác định ➔ bắt buộc thêm <b>a / an</b>. Danh từ <b>không đếm được</b> mang nghĩa chung chung ➔ giữ nguyên <b>OK</b> (không thêm a/an).</div>
+          <ul class="ans-list">
+            <li class="ans-item"><div class="ans-line"><b>Câu 1:</b> Joe goes everywhere by bike. He doesn't have <span class="ans-key">a car</span>.</div><div class="ans-exp">➔ <i>Car</i> là danh từ đếm được số ít, chưa xác định ➔ Phải dùng <b>a</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>Câu 2:</b> Helen was listening to music when I arrived. ➔ <span class="ans-key ok-tag">OK</span></div><div class="ans-exp">➔ <i>Music</i> là danh từ không đếm được, mang nghĩa chung chung ➔ Không dùng mạo từ.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>Câu 3:</b> We went to <span class="ans-key">a very nice restaurant</span> last weekend.</div><div class="ans-exp">➔ <i>Restaurant</i> đếm được số ít, chưa xác định ➔ Dùng <b>a</b> đứng trước cụm tính từ (<i>very</i> bắt đầu bằng phụ âm /v/).</div></li>
+            <li class="ans-item"><div class="ans-line"><b>Câu 4:</b> I brush my teeth with toothpaste. ➔ <span class="ans-key ok-tag">OK</span></div><div class="ans-exp">➔ <i>Toothpaste</i> (kem đánh răng) là danh từ không đếm được ➔ Không dùng mạo từ.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>Câu 5:</b> I use <span class="ans-key">a toothbrush</span> to brush my teeth.</div><div class="ans-exp">➔ <i>Toothbrush</i> (bàn chải đánh răng) là danh từ đếm được số ít ➔ Dùng <b>a</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>Câu 6:</b> Can you tell me if there's <span class="ans-key">a bank</span> near here?</div><div class="ans-exp">➔ <i>Bank</i> là danh từ đếm được số ít, hỏi một ngân hàng bất kỳ ➔ Dùng <b>a</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>Câu 7:</b> My brother works for <span class="ans-key">an insurance company</span>.</div><div class="ans-exp">➔ <i>Insurance company</i> đếm được số ít, bắt đầu bằng nguyên âm "I" (/ɪ/) ➔ Dùng <b>an</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>Câu 8:</b> I don't like violence. ➔ <span class="ans-key ok-tag">OK</span></div><div class="ans-exp">➔ <i>Violence</i> (bạo lực) là danh từ trừu tượng, không đếm được ➔ Không dùng mạo từ.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>Câu 9:</b> When we were in Rome, we stayed in <span class="ans-key">a big hotel</span>.</div><div class="ans-exp">➔ <i>Hotel</i> là danh từ đếm được số ít ➔ Dùng <b>a</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>Câu 10:</b> If you have <span class="ans-key">a problem</span>, I'll try and help you.</div><div class="ans-exp">➔ <i>Problem</i> là danh từ đếm được số ít ➔ Dùng <b>a</b>.</div></li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>Exercise 2 — Điền từ và chuyển sang số nhiều (nếu cần)</summary>
+        <div class="acc-body">
+          <ul class="ans-list">
+            <li class="ans-item"><div class="ans-line"><b>1.</b> <span class="ans-key">pictures</span> — I had a camera with me, but I didn't take any <b>pictures</b>.</div><div class="ans-exp">➔ <i>Any</i> đi với câu phủ định (<i>didn't take</i>), sau nó là danh từ đếm được số nhiều ➔ <i>take any pictures</i>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>2.</b> <span class="ans-key">days</span> — There are seven <b>days</b> in a week.</div><div class="ans-exp">➔ Có số đếm <i>seven</i> ➔ Danh từ số nhiều <b>days</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>3.</b> <span class="ans-key">meat</span> — A vegetarian is a person who doesn't eat <b>meat</b>.</div><div class="ans-exp">➔ <i>Meat</i> (thịt) là danh từ không đếm được ➔ Giữ nguyên.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>4.</b> <span class="ans-key">a queue</span> — Outside the cinema there was <b>a queue</b> of people waiting to see the film.</div><div class="ans-exp">➔ Cụm từ <i>a queue of people</i> (một hàng người). <i>Queue</i> đếm được số ít nên thêm <b>a</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>5.</b> <span class="ans-key">jokes</span> — I'm not good at telling <b>jokes</b>.</div><div class="ans-exp">➔ Kể chuyện cười chung chung ➔ Dùng danh từ số nhiều <i>tell jokes</i>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>6.</b> <span class="ans-key">friends</span> — Last night I went out with some <b>friends</b>.</div><div class="ans-exp">➔ Sau <i>some</i> là danh từ đếm được số nhiều ➔ <i>some friends</i>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>7.</b> <span class="ans-key">people</span> — There were very few <b>people</b> in town today.</div><div class="ans-exp">➔ <i>Very few</i> (rất ít) đi với danh từ đếm được số nhiều ➔ <i>few people</i> (số nhiều bất quy tắc của <i>person</i>).</div></li>
+            <li class="ans-item"><div class="ans-line"><b>8.</b> <span class="ans-key">air</span> — I'm going out for a walk. I need some fresh <b>air</b>.</div><div class="ans-exp">➔ Không khí trong lành <i>fresh air</i> không đếm được ➔ Giữ nguyên (tuyệt đối không dùng <i>a fresh air</i>).</div></li>
+            <li class="ans-item"><div class="ans-line"><b>9.</b> <span class="ans-key">patience</span> — Paul always wants things quickly. He doesn't have much <b>patience</b>.</div><div class="ans-exp">➔ <i>Much</i> (nhiều) đi với danh từ không đếm được ➔ <i>much patience</i> (sự kiên nhẫn).</div></li>
+            <li class="ans-item"><div class="ans-line"><b>10.</b> <span class="ans-key">an umbrella</span> — I think it's going to rain. Do you have <b>an umbrella</b>?</div><div class="ans-exp">➔ Hỏi mượn một chiếc ô bất kỳ, bắt đầu bằng nguyên âm "U" (/ʌ/) ➔ <b>an umbrella</b>.</div></li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>Exercise 3 — Open-air markets (Điền 1 từ vào chỗ trống)</summary>
+        <div class="acc-body">
+          <ul class="ans-list">
+            <li class="ans-item"><div class="ans-line"><b>(1)</b> <span class="ans-key">little</span></div><div class="ans-exp">➔ Cụm <i>a little money</i> (một ít tiền). <i>Money</i> không đếm được nên dùng <b>a little</b> (không dùng <i>a money</i>).</div></li>
+            <li class="ans-item"><div class="ans-line"><b>(2)</b> <span class="ans-key">are</span></div><div class="ans-exp">➔ <i>Clothes</i> (quần áo) luôn ở dạng số nhiều và đi với động từ số nhiều ➔ <b>are</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>(3)</b> <span class="ans-key">is</span></div><div class="ans-exp">➔ <i>Fruit</i> (trái cây nói chung) là danh từ không đếm được ➔ Động từ số ít <b>is</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>(4)</b> <span class="ans-key">has</span></div><div class="ans-exp">➔ <i>Food</i> (thức ăn) là danh từ không đếm được + phân từ <i>travelled</i> ➔ Trợ động từ số ít <b>has</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>(5)</b> <span class="ans-key">are</span></div><div class="ans-exp">➔ <i>Vegetables</i> (rau củ) là danh từ đếm được số nhiều (có -s) ➔ Động từ số nhiều <b>are</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>(6)</b> <span class="ans-key">few</span></div><div class="ans-exp">➔ Chỉ còn lại "một vài" mớ rau (thay thế cho <i>vegetables</i> đếm được số nhiều) ➔ dùng cụm <i>a <b>few</b></i>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>(7)</b> <span class="ans-key">any</span></div><div class="ans-exp">➔ Câu hỏi nghi vấn (<i>find out if there are...</i>) đi với danh từ số nhiều <i>open-air markets</i> ➔ Dùng <b>any</b>.</div></li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- PART 2 -->
+      <div class="part-divider">📂 Phần 2: Articles (a / an / the / Ø)</div>
+
+      <details class="acc">
+        <summary>Exercise 4 — Điền a / an / the (Dialogue: Martha &amp; Jake)</summary>
+        <div class="acc-body">
+          <ul class="ans-list">
+            <li class="ans-item"><div class="ans-line"><b>(1)</b> <span class="ans-key">the</span> city centre</div><div class="ans-exp">➔ Cụm từ cố định chỉ khu vực trung tâm duy nhất của thành phố (<i>the city centre</i>).</div></li>
+            <li class="ans-item"><div class="ans-line"><b>(2)</b> <span class="ans-key">the</span> name / <b>(3)</b> <span class="ans-key">the</span> school</div><div class="ans-exp">➔ Tên của ngôi trường mà Martha vừa nhắc tới (<i>The name of the school</i>), cả 2 danh từ đều đã xác định.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>(4)</b> <span class="ans-key">a</span> private school</div><div class="ans-exp">➔ Nhắc đến lần đầu tiên (một ngôi trường tư thục).</div></li>
+            <li class="ans-item"><div class="ans-line"><b>(5)</b> <span class="ans-key">a</span> girl</div><div class="ans-exp">➔ Một cô gái (người nghe chưa biết là ai ➔ chưa xác định).</div></li>
+            <li class="ans-item"><div class="ans-line"><b>(6)</b> <span class="ans-key">an</span> Alice Smith</div><div class="ans-exp">➔ Có "một người tên là Alice Smith" trong lớp tôi (<i>Alice</i> bắt đầu bằng nguyên âm A).</div></li>
+            <li class="ans-item"><div class="ans-line"><b>(7)</b> <span class="ans-key">the</span> same one</div><div class="ans-exp">➔ Cụm từ cố định <b>the same</b> (cùng là một người).</div></li>
+            <li class="ans-item"><div class="ans-line"><b>(8)</b> <span class="ans-key">a</span> nice smile</div><div class="ans-exp">➔ Một nụ cười đẹp (cụm danh từ đếm được số ít).</div></li>
+            <li class="ans-item"><div class="ans-line"><b>(9)</b> <span class="ans-key">a</span> maths teacher</div><div class="ans-exp">➔ Chỉ nghề nghiệp (một giáo viên môn Toán) ➔ bắt buộc dùng <b>a/an</b>.</div></li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>Exercise 6 — Điền a / an / some / the (Câu 6–9 trong handout)</summary>
+        <div class="acc-body">
+          <div class="rule-note">💡 <b>Quy tắc nhắc lại &amp; Nhạc cụ:</b> Nhắc lần đầu dùng <b>a / an</b> (số ít) hoặc <b>some</b> (số nhiều); nhắc lại lần 2 dùng <b>the</b>. Chơi nhạc cụ luôn dùng <b>play + the + tên nhạc cụ</b>.</div>
+          <ul class="ans-list">
+            <li class="ans-item">
+              <div class="ans-line"><b>Câu 1 (6):</b> I've got <span class="ans-key">a</span> flute and <span class="ans-key">a</span> saxophone. I can play <span class="ans-key">the</span> flute, but I can't play <span class="ans-key">the</span> saxophone.</div>
+              <div class="ans-exp">➔ Vế 1 giới thiệu lần đầu (<i>a flute, a saxophone</i>); vế 2 vừa là nhắc lại vừa đi với động từ chơi nhạc cụ (<i>play the flute / the saxophone</i>).</div>
+              <div class="inline-warn">⚠️ <b>Lưu ý:</b> Chơi nhạc cụ BẮT BUỘC có <b>the</b> (<i>play the flute</i>), ngược lại chơi thể thao KHÔNG có <b>the</b> (<i>play tennis</i>).</div>
+            </li>
+            <li class="ans-item">
+              <div class="ans-line"><b>Câu 2 (7):</b> I've got <span class="ans-key">some</span> rabbits and <span class="ans-key">a</span> goldfish. <span class="ans-key">The</span> rabbits' names are Floppy, Blackie and Fred. <span class="ans-key">The</span> fish's name is Goldie.</div>
+              <div class="ans-exp">➔ <i>Rabbits</i> số nhiều lần đầu dùng <b>some</b>; <i>goldfish</i> số ít lần đầu dùng <b>a</b>; câu sau nhắc lại đều dùng <b>The</b>.</div>
+            </li>
+            <li class="ans-item">
+              <div class="ans-line"><b>Câu 3 (8):</b> At home we've got <span class="ans-key">an</span> old piano and <span class="ans-key">some</span> drums. <span class="ans-key">The</span> piano is in the living room and <span class="ans-key">the</span> drums are in my brother's bedroom.</div>
+              <div class="ans-exp">➔ <i>Old piano</i> bắt đầu bằng nguyên âm "O" ➔ <b>an</b>; <i>drums</i> số nhiều ➔ <b>some</b>; nhắc lại lần 2 ➔ <b>The / the</b>.</div>
+            </li>
+            <li class="ans-item">
+              <div class="ans-line"><b>Câu 4 (9):</b> We've got <span class="ans-key">some</span> computers and <span class="ans-key">an</span> interactive whiteboard in the classroom. <span class="ans-key">The</span> computers are old, but <span class="ans-key">the</span> interactive whiteboard is new.</div>
+              <div class="ans-exp">➔ <i>Computers</i> số nhiều ➔ <b>some</b>; <i>interactive whiteboard</i> bắt đầu bằng nguyên âm "I" ➔ <b>an</b>; nhắc lại lần 2 ➔ <b>The / the</b>.</div>
+            </li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>Exercise 7 — Choose the correct answer (Nghĩa chung chung vs. Xác định cụ thể)</summary>
+        <div class="acc-body">
+          <div class="rule-note">💡 <b>Mẹo phân biệt nhanh:</b> Nói về cả loài / khái niệm <b>chung chung</b> (số nhiều hoặc không đếm được) ➔ <b>không dùng "the"</b>. Nói về đối tượng <b>cụ thể, giới hạn trong một phạm vi</b> (<i>trên cái cây kia, trong bức ảnh này, bạn làm hôm qua...</i>) ➔ dùng <b>"the"</b>.</div>
+          <ul class="ans-list">
+            <li class="ans-item">
+              <div class="ans-line"><b>1a.</b> <span class="ans-key">Apples</span> are good for you. &nbsp;|&nbsp; <b>1b.</b> Look at <span class="ans-key">the apples</span> on that tree. They're very big.</div>
+              <div class="ans-exp">➔ <b>1a:</b> Táo nói chung (tốt cho sức khỏe) ➔ không dùng <i>the</i>. <b>1b:</b> Những quả táo xác định <i>ở trên cái cây kia</i> (<i>on that tree</i>) ➔ dùng <b>the apples</b>.</div>
+            </li>
+            <li class="ans-item">
+              <div class="ans-line"><b>2a.</b> Who are <span class="ans-key">the people</span> in this picture? &nbsp;|&nbsp; <b>2b.</b> It annoys me when <span class="ans-key">people</span> throw rubbish on the ground.</div>
+              <div class="ans-exp">➔ <b>2a:</b> Những người cụ thể <i>trong bức ảnh này</i> (<i>in this picture</i>) ➔ <b>the people</b>. <b>2b:</b> Con người/mọi người nói chung ➔ <b>people</b>.</div>
+            </li>
+            <li class="ans-item">
+              <div class="ans-line"><b>3a.</b> My memory isn't good. I'm not good at remembering <span class="ans-key">names</span>. &nbsp;|&nbsp; <b>3b.</b> What were <span class="ans-key">the names</span> of those people we met last night?</div>
+              <div class="ans-exp">➔ <b>3a:</b> Tên gọi nói chung ➔ <b>names</b>. <b>3b:</b> Tên của <i>những người cụ thể chúng ta gặp tối qua</i> ➔ <b>the names</b>.</div>
+            </li>
+            <li class="ans-item">
+              <div class="ans-line"><b>4a.</b> <span class="ans-key">The First World War</span> began in 1914 and ended in 1918. &nbsp;|&nbsp; <b>4b.</b> A pacifist is somebody who is against <span class="ans-key">war</span>.</div>
+              <div class="ans-exp">➔ <b>4a:</b> Tên cuộc chiến tranh lịch sử cụ thể, duy nhất (Thế chiến thứ nhất) ➔ <b>The First World War</b>. <b>4b:</b> Chiến tranh nói chung (khái niệm trừu tượng) ➔ <b>war</b>.</div>
+            </li>
+            <li class="ans-item">
+              <div class="ans-line"><b>5a.</b> He's lazy. He doesn't like <span class="ans-key">hard work</span>. &nbsp;|&nbsp; <b>5b.</b> Did you finish <span class="ans-key">the work</span> you were doing yesterday?</div>
+              <div class="ans-exp">➔ <b>5a:</b> Công việc vất vả nói chung (<i>work</i> không đếm được) ➔ <b>hard work</b>. <b>5b:</b> Phần công việc xác định <i>mà bạn làm hôm qua</i> ➔ <b>the work</b>.</div>
+            </li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>Exercise 8 — Điền từ trong hộp và thêm "the" nếu cần</summary>
+        <div class="acc-body">
+          <ul class="ans-list">
+            <li class="ans-item"><div class="ans-line"><b>1.</b> <span class="ans-key">lunch</span> — I'm hungry. It's time for <b>lunch</b>.</div><div class="ans-exp">➔ Các bữa ăn trong ngày (<i>breakfast, lunch, dinner</i>) không dùng "the".</div></li>
+            <li class="ans-item"><div class="ans-line"><b>2.</b> <span class="ans-key">the sea</span> — There was no wind, so <b>the sea</b> was very calm.</div><div class="ans-exp">➔ Danh từ chỉ thực thể tự nhiên duy nhất (biển) ➔ <b>the sea</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>3.</b> <span class="ans-key">question 3</span> — Most of the questions in the test were OK, but I couldn't answer <b>question 3</b>.</div><div class="ans-exp">➔ Cấu trúc <b>Danh từ + Số đếm</b> đóng vai trò như tên riêng ➔ KHÔNG dùng "the" (tránh viết nhầm <i>the question 3</i>).</div></li>
+            <li class="ans-item"><div class="ans-line"><b>4.</b> <span class="ans-key">the cinema</span> — 'I'm going to <b>the cinema</b> tonight.' 'Are you? What are you going to see?'</div><div class="ans-exp">➔ Địa điểm công cộng giải trí luôn đi kèm "the" (<i>go to the cinema / the theatre</i>).</div></li>
+            <li class="ans-item"><div class="ans-line"><b>5.</b> <span class="ans-key">the question</span> — I'm sorry, but could you repeat <b>the question</b>, please?</div><div class="ans-exp">➔ Câu hỏi vừa được đặt ra, đã xác định giữa hai người nói ➔ <b>the question</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>6.</b> <span class="ans-key">breakfast</span> — I didn't have <b>breakfast</b> this morning because I was in a hurry.</div><div class="ans-exp">➔ Bữa ăn trong ngày ➔ không dùng mạo từ (không viết <i>a breakfast</i>).</div></li>
+            <li class="ans-item"><div class="ans-line"><b>7.</b> <span class="ans-key">Gate 24</span> — Flight AB123 to Rome is now boarding at <b>Gate 24</b>.</div><div class="ans-exp">➔ <b>Danh từ + Số đếm</b> (Cổng số 24) ➔ không dùng "the".</div></li>
+            <li class="ans-item"><div class="ans-line"><b>8.</b> <span class="ans-key">the gate</span> — I forgot to shut <b>the gate</b>. Can you shut it for me?</div><div class="ans-exp">➔ Chiếc cổng xác định của ngôi nhà mà cả hai người đều biết ➔ <b>the gate</b>.</div></li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>Exercise 9 — Điền "the" hoặc không điền (no article)</summary>
+        <div class="acc-body">
+          <ul class="ans-list">
+            <li class="ans-item"><div class="ans-line"><b>1.</b> <span class="ans-key ok-tag">(no)</span> milk</div><div class="ans-exp">➔ Trẻ em cần sữa nói chung (danh từ không đếm được mang nghĩa khái quát) ➔ Không điền.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>2.</b> <span class="ans-key">the</span> weather</div><div class="ans-exp">➔ Thời tiết xác định rõ phạm vi <i>"ở đây" (here)</i> ➔ <b>the weather</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>3.</b> <span class="ans-key ok-tag">(no)</span> nice hotels</div><div class="ans-exp">➔ Khách sạn đẹp nói chung (danh từ số nhiều khái quát) ➔ Không điền.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>4.</b> <span class="ans-key ok-tag">(no)</span> table tennis</div><div class="ans-exp">➔ Tên môn thể thao không dùng mạo từ ➔ Không điền.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>5.</b> <span class="ans-key">the</span> snow</div><div class="ans-exp">➔ Tuyết đang rơi ngay lúc đó ngoài trời (đã xác định) ➔ <b>the snow</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>6.</b> <span class="ans-key ok-tag">(no)</span> computers</div><div class="ans-exp">➔ Máy tính nói chung (danh từ số nhiều khái quát) ➔ Không điền.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>7.</b> <span class="ans-key ok-tag">(no)</span> science fiction films</div><div class="ans-exp">➔ Thể loại phim khoa học viễn tưởng nói chung ➔ Không điền.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>8.</b> <span class="ans-key">the</span> music</div><div class="ans-exp">➔ Bản nhạc cụ thể mà những vũ công này đang nhảy (đã xác định) ➔ <b>the music</b>.</div></li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>Exercise 10 — Điền a / an / the / no article</summary>
+        <div class="acc-body">
+          <ul class="ans-list">
+            <li class="ans-item"><div class="ans-line"><b>Câu 1:</b> There's <span class="ans-key">a</span> zoo and <span class="ans-key">a</span> wildlife park near my home, but <span class="ans-key">the</span> wildlife park isn't open in the winter.</div><div class="ans-exp">➔ Nhắc lần 1 dùng <b>a</b>; nhắc lại lần 2 dùng <b>the</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>Câu 2:</b> Don't use <span class="ans-key">the</span> DVD player, it's broken.</div><div class="ans-exp">➔ Chiếc đầu đĩa cụ thể trong nhà mà cả người nói và người nghe đều biết ➔ <b>the</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>Câu 3:</b> Can you pass me my sunglasses, please? They're on <span class="ans-key">the</span> table.</div><div class="ans-exp">➔ Chiếc bàn cụ thể trong phòng ➔ <b>the</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>Câu 4:</b> I've got <span class="ans-key">a</span> computer and <span class="ans-key">a</span> laptop, but I have to share <span class="ans-key">the</span> laptop with my brother.</div><div class="ans-exp">➔ Nhắc lần 1 dùng <b>a</b>; nhắc lại chiếc laptop đó ở vế sau dùng <b>the</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>Câu 5:</b> My sister is at <span class="ans-key ok-tag">(no)</span> home. She's playing <span class="ans-key">the</span> guitar.</div><div class="ans-exp">➔ Cụm cố định: <i>at home</i> (không dùng <i>the</i>); chơi nhạc cụ: <i>play <b>the</b> guitar</i> (bắt buộc có <i>the</i>).</div></li>
+            <li class="ans-item"><div class="ans-line"><b>Câu 6:</b> My dad is <span class="ans-key">a</span> teacher and my mom is <span class="ans-key">a</span> doctor.</div><div class="ans-exp">➔ Chỉ nghề nghiệp ➔ luôn dùng <b>a / an</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>Câu 7:</b> There's <span class="ans-key">a</span> CD player in my room so I can lie in <span class="ans-key ok-tag">(no)</span> bed and listen to <span class="ans-key ok-tag">(no)</span> music.</div><div class="ans-exp">➔ Giới thiệu lần 1 (<i>a CD player</i>); cụm cố định <i>in bed</i> (không mạo từ); <i>music</i> không đếm được nói chung (không mạo từ).</div></li>
+            <li class="ans-item"><div class="ans-line"><b>Câu 8:</b> Do you want to go to <span class="ans-key">the</span> cinema this evening, or watch <span class="ans-key ok-tag">(no)</span> TV at <span class="ans-key ok-tag">(no)</span> home?</div><div class="ans-exp">➔ Địa điểm giải trí <i>go to <b>the</b> cinema</i>; cụm cố định <i>watch TV</i> và <i>at home</i> (không mạo từ).</div></li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>Exercise 11 — Reading Passage: "No Gain Without Pain"</summary>
+        <div class="acc-body">
+          <ul class="ans-list">
+            <li class="ans-item"><div class="ans-line"><b>(a)</b> <span class="ans-key">the</span> body's way</div><div class="ans-exp">➔ Cách thức xác định của "cơ thể" (<i>the body's way of telling us...</i>).</div></li>
+            <li class="ans-item"><div class="ans-line"><b>(b)</b> <span class="ans-key ok-tag">(no)</span> scientists</div><div class="ans-exp">➔ Các nhà khoa học nói chung (danh từ số nhiều mang nghĩa khái quát).</div></li>
+            <li class="ans-item"><div class="ans-line"><b>(c)</b> <span class="ans-key ok-tag">(no)</span> pain</div><div class="ans-exp">➔ Cảm giác đau nói chung (danh từ không đếm được).</div></li>
+            <li class="ans-item"><div class="ans-line"><b>(d)</b> <span class="ans-key ok-tag">(no)</span> different biological factors</div><div class="ans-exp">➔ Các yếu tố sinh học khác nhau nói chung (số nhiều).</div></li>
+            <li class="ans-item"><div class="ans-line"><b>(e)</b> <span class="ans-key">a</span> very rare condition</div><div class="ans-exp">➔ "Một" căn bệnh/tình trạng rất hiếm gặp (đếm được số ít, nhắc lần đầu).</div></li>
+            <li class="ans-item"><div class="ans-line"><b>(f)</b> <span class="ans-key">a</span> young child</div><div class="ans-exp">➔ "Một" đứa trẻ nhỏ (kể một trường hợp cụ thể lần đầu).</div></li>
+            <li class="ans-item"><div class="ans-line"><b>(g)</b> <span class="ans-key">a</span> chemical</div><div class="ans-exp">➔ "Một" chất hóa học (đếm được số ít, nhắc lần đầu).</div></li>
+            <li class="ans-item"><div class="ans-line"><b>(h)</b> <span class="ans-key ok-tag">(no)</span> pain &nbsp;|&nbsp; <b>(i)</b> <span class="ans-key ok-tag">(no)</span> pain</div><div class="ans-exp">➔ Cơn đau nói chung (danh từ không đếm được khái quát).</div></li>
+            <li class="ans-item"><div class="ans-line"><b>(j)</b> <span class="ans-key ok-tag">(no)</span> fire &nbsp;|&nbsp; <b>(k)</b> <span class="ans-key ok-tag">(no)</span> boiling water</div><div class="ans-exp">➔ Lửa nói chung và nước sôi nói chung (danh từ không đếm được khái quát).</div></li>
+            <li class="ans-item"><div class="ans-line"><b>(l)</b> <span class="ans-key">the</span> injured part</div><div class="ans-exp">➔ Phần cơ thể "bị thương" của cơ thể chúng ta (đã xác định rõ).</div></li>
+            <li class="ans-item"><div class="ans-line"><b>(m)</b> <span class="ans-key">an</span> injured ankle</div><div class="ans-exp">➔ "Một" cái mắt cá chân bị thương (đếm được số ít, bắt đầu bằng nguyên âm "I").</div></li>
+            <li class="ans-item"><div class="ans-line"><b>(n)</b> <span class="ans-key ok-tag">(no)</span> normal children</div><div class="ans-exp">➔ Những đứa trẻ bình thường nói chung (danh từ số nhiều khái quát).</div></li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <!-- SECTION 3: 5 COMMON MISTAKES -->
+    <section class="section-card" id="sec-traps">
+      <div class="sec-head">
+        <h2 class="sec-title">⚠️ 3. 5 Lỗi sai kinh điển cần tránh</h2>
+      </div>
+      <p class="sec-sub">Rà nhanh 5 lỗi người học hay mắc nhất khi làm bài tập mạo từ trước khi bước vào phần Quiz bên dưới nhé!</p>
+
+      <div class="mistake-list">
+        <div class="mistake-card">
+          <div class="mistake-title">Lỗi 1: Dùng "a / an" với Danh từ KHÔNG đếm được</div>
+          <div class="mistake-desc">Do dịch từng chữ từ tiếng Việt sang (<i>một tin tức, một lời khuyên, một ít tiền</i>) nên dễ viết nhầm <i>a/an</i> trước danh từ không đếm được — trong khi <i>a/an</i> có nghĩa là "một".</div>
+          <div class="compare-row">
+            <span class="badge-err">❌ a news / an advice / a money / a fresh air</span>
+            <span class="badge-ok">✅ a piece of news / some advice / a little money / fresh air</span>
+          </div>
+        </div>
+
+        <div class="mistake-card">
+          <div class="mistake-title">Lỗi 2: Thêm "the" vô tội vạ khi nói về sở thích hoặc sự vật chung chung</div>
+          <div class="mistake-desc">Khi nói về một loài, một nhóm sự vật hay khái niệm mang tính khái quát nói chung (<i>General meaning</i>), tuyệt đối không thêm "the".</div>
+          <div class="compare-row">
+            <span class="badge-err">❌ I like the apples. / The children need the milk.</span>
+            <span class="badge-ok">✅ I like apples. / Children need milk.</span>
+          </div>
+        </div>
+
+        <div class="mistake-card">
+          <div class="mistake-title">Lỗi 3: Quên "the" với nhạc cụ nhưng lại thêm "the" với môn thể thao</div>
+          <div class="mistake-desc">Hai quy tắc này hay bị dùng ngược nhau: chơi nhạc cụ bắt buộc có <b>the</b>, còn chơi thể thao thì KHÔNG dùng <b>the</b>.</div>
+          <div class="compare-row">
+            <span class="badge-err">❌ I play piano. / I play the football.</span>
+            <span class="badge-ok">✅ I play the piano. / I play football.</span>
+          </div>
+        </div>
+
+        <div class="mistake-card">
+          <div class="mistake-title">Lỗi 4: Dùng "the" trước Danh từ đi kèm Số đếm</div>
+          <div class="mistake-desc">Khi một danh từ đi liền với con số để chỉ đích danh (số cổng, số phòng, số câu hỏi...), nó đóng vai trò như một tên riêng nên không dùng "the".</div>
+          <div class="compare-row">
+            <span class="badge-err">❌ Go to the Gate 24 / answer the question 3 / in the room 101</span>
+            <span class="badge-ok">✅ Go to Gate 24 / answer question 3 / in room 101</span>
+          </div>
+        </div>
+
+        <div class="mistake-card">
+          <div class="mistake-title">Lỗi 5: Điền sai mạo từ trong các cụm từ cố định (Collocations)</div>
+          <div class="mistake-desc">Cần ghi nhớ trọn cụm cố định thay vì tự ghép mạo từ theo suy luận.</div>
+          <div class="compare-row">
+            <span class="badge-err">❌ have a breakfast / go to the bed / at the home / go to cinema</span>
+            <span class="badge-ok">✅ have breakfast / go to bed / at home / go to the cinema</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: INTERACTIVE GRAMMAR QUIZ (20 CÂU MỚI) -->
+    <section class="section-card" id="sec-quiz">
+      <div class="sec-head">
+        <h2 class="sec-title">🎯 4. Grammar Review Quiz (20 câu)</h2>
+      </div>
+      <div class="quiz-box" id="quizBox">
+        <h3 style="margin:0 0 6px; color:var(--primary); font-size:19px;">🎯 Articles &amp; Countable/Uncountable Nouns Quiz</h3>
+        <p style="margin:0 0 18px; color:#5f6368; font-size:14.2px;">20 câu trắc nghiệm mới hoàn toàn giúp bạn kiểm tra phản xạ dùng <b>a / an / the / Ø</b> và lượng từ. Sẵn sàng chưa nào?</p>
+        <button class="start-btn" onclick="startQuiz()">Bắt đầu làm bài (Start)</button>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-pill">👀 Kéo tới đây rồi thì nhớ làm nốt Grammar Quiz trước khi đóng tab nha!</div>
+      <div class="footer-sign">
+        <strong>Pre-IELTS Corner</strong> &bull; Made by Ms. Châu with 🧋 &amp; ❤️
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    function toggleSummary() {
+      const el = document.getElementById("summaryAcc");
+      el.open = !el.open;
+    }
+
+    function openSummary() {
+      const el = document.getElementById("summaryAcc");
+      if (el) el.open = true;
+    }
+
+    document.getElementById("summaryAcc").addEventListener("toggle", function () {
+      const btn = document.getElementById("btnToggleSummary");
+      if (btn) btn.textContent = this.open ? "Thu gọn ▴" : "Mở bảng ▾";
+    });
+
+    function toggleAllAcc(openState) {
+      document.querySelectorAll("#sec-answers details.acc").forEach(d => d.open = openState);
+    }
+
+    // =========================================================================
+    // INTERACTIVE GRAMMAR QUIZ (20 CÂU MỚI — KHÔNG TRÙNG CÂU TRONG HANDOUT)
+    // =========================================================================
+    const quizData = [
+      {
+        q: "My cousin is studying engineering at ______ university in Melbourne.",
+        opts: ["an", "a", "the", "Ø (không mạo từ)"],
+        ans: 1,
+        exp: "Chữ <i>university</i> bắt đầu bằng chữ 'u' nhưng phát âm là phụ âm <b>/juː/</b> (giống <i>uniform</i>) ➔ dùng <b>a university</b>."
+      },
+      {
+        q: "Thank you for giving me ______ when I was worried about the interview.",
+        opts: ["an useful advice", "a useful advice", "some useful advice", "many useful advices"],
+        ans: 2,
+        exp: "<b>Advice</b> (lời khuyên) là danh từ <b>không đếm được</b> nên không thêm <i>a/an</i> và không thêm <i>-s</i> ➔ dùng <b>some useful advice</b>."
+      },
+      {
+        q: "We waited for nearly ______ hour before the train finally arrived.",
+        opts: ["a", "an", "the", "Ø (không mạo từ)"],
+        ans: 1,
+        exp: "Chữ 'h' trong <i>hour</i> là âm câm, từ bắt đầu bằng nguyên âm <b>/aʊ/</b> ➔ dùng <b>an hour</b>."
+      },
+      {
+        q: "Can you move your backpack? There isn't enough ______ for three people on this bench.",
+        opts: ["a room", "rooms", "room", "the room"],
+        ans: 2,
+        exp: "<b>Room</b> khi mang nghĩa <i>chỗ trống / không gian</i> (= space) là danh từ không đếm được ➔ dùng <b>room</b> (còn <i>a room</i> mới là một căn phòng)."
+      },
+      {
+        q: "In our family, my younger sister plays ______ violin and my brother plays ______ badminton.",
+        opts: ["Ø / the", "the / Ø", "the / the", "a / a"],
+        ans: 1,
+        exp: "Chơi nhạc cụ bắt buộc dùng <b>the</b> (<i>play <b>the</b> violin</i>), còn chơi môn thể thao thì KHÔNG dùng mạo từ (<i>play badminton</i>)."
+      },
+      {
+        q: "Passengers for Flight VN214 to Da Nang should proceed to ______ immediately.",
+        opts: ["the Gate 12", "a Gate 12", "Gate 12", "an Gate 12"],
+        ans: 2,
+        exp: "Cấu trúc <b>Danh từ + Số đếm</b> (<i>Gate 12, Room 305, Question 4</i>) đóng vai trò như tên riêng ➔ KHÔNG dùng <i>the</i>."
+      },
+      {
+        q: "______ are very intelligent sea animals that communicate using clicks and whistles.",
+        opts: ["The dolphins", "A dolphin", "Dolphins", "An dolphin"],
+        ans: 2,
+        exp: "Nói về cả loài cá heo nói chung (nghĩa khái quát, số nhiều) ➔ không dùng mạo từ: <b>Dolphins</b>."
+      },
+      {
+        q: "Look at ______ swimming near our boat! Let's take a photo of them.",
+        opts: ["dolphins", "the dolphins", "a dolphin", "dolphin"],
+        ans: 1,
+        exp: "Ở đây nhắc đến những con cá heo <b>cụ thể</b> đang bơi ngay cạnh thuyền của chúng ta ➔ dùng <b>the dolphins</b>."
+      },
+      {
+        q: "I didn't have time to eat ______ breakfast before rushing to the office this morning.",
+        opts: ["a", "an", "the", "Ø (không mạo từ)"],
+        ans: 3,
+        exp: "Các bữa ăn trong ngày (<i>have breakfast / lunch / dinner</i>) không dùng mạo từ ➔ chọn <b>Ø</b>."
+      },
+      {
+        q: "Could you bring me ______ cold water from the fridge, please?",
+        opts: ["glass of", "a glass of", "a water of", "many"],
+        ans: 1,
+        exp: "<i>Water</i> không đếm được, nhưng khi đong bằng ly thì <b>a glass</b> đếm được số ít ➔ <b>a glass of cold water</b>."
+      },
+      {
+        q: "Our neighbours bought ______ new sofa and ______ armchairs for their living room.",
+        opts: ["a / some", "some / a", "a / an", "Ø / a"],
+        ans: 0,
+        exp: "<i>Sofa</i> đếm được số ít ➔ <b>a</b>; <i>armchairs</i> đếm được số nhiều ➔ <b>some</b>."
+      },
+      {
+        q: "I ordered a sandwich and a cup of tea, but ______ tea was too sweet for me.",
+        opts: ["a", "Ø (không mạo từ)", "the", "some"],
+        ans: 2,
+        exp: "Ly trà đã được giới thiệu ở vế đầu (<i>a cup of tea</i>) nên khi nhắc lại lần 2 đã xác định ➔ dùng <b>the tea</b>."
+      },
+      {
+        q: "Why don't we go to ______ theatre this Saturday to watch a comedy show?",
+        opts: ["Ø (không mạo từ)", "a", "the", "an"],
+        ans: 2,
+        exp: "Các địa điểm giải trí công cộng (<i>the cinema, the theatre</i>) luôn đi kèm mạo từ <b>the</b>."
+      },
+      {
+        q: "My grandfather usually reads the newspaper in ______ morning and watches TV at ______ night.",
+        opts: ["the / the", "Ø / the", "the / Ø", "Ø / Ø"],
+        ans: 2,
+        exp: "Cụm thời gian cố định: <i>in <b>the</b> morning/afternoon/evening</i> (có <i>the</i>) nhưng <i>at night</i> (không có <i>the</i>)."
+      },
+      {
+        q: "The airport was almost empty — there were only ______ travellers waiting at the check-in desk.",
+        opts: ["a little", "much", "a few", "little"],
+        ans: 2,
+        exp: "<i>Travellers</i> là danh từ đếm được số nhiều ➔ dùng <b>a few</b> (một vài), không dùng <i>a little / much</i>."
+      },
+      {
+        q: "Be careful when you walk into the kitchen! Somebody dropped a jar and there is ______ on the floor.",
+        opts: ["a broken glass", "broken glass", "many broken glasses", "a glass"],
+        ans: 1,
+        exp: "<b>Glass</b> khi chỉ chất liệu <i>thủy tinh</i> (mảnh vỡ thủy tinh) là danh từ không đếm được ➔ dùng <b>broken glass</b>."
+      },
+      {
+        q: "Her older brother works as ______ architect for a design studio in District 1.",
+        opts: ["a", "an", "the", "Ø (không mạo từ)"],
+        ans: 1,
+        exp: "Chỉ nghề nghiệp của một người luôn dùng <i>a/an</i>; <i>architect</i> bắt đầu bằng nguyên âm /ɑː/ ➔ <b>an architect</b>."
+      },
+      {
+        q: "Even though it is 10 p.m., my little sister is still at ______ studying for her final exams.",
+        opts: ["the university", "a university", "university", "an university"],
+        ans: 2,
+        exp: "Cụm cố định chỉ việc đang đi học: <i>at school / at university / at home</i> (không dùng mạo từ)."
+      },
+      {
+        q: "The good news about the scholarship ______ everyone in our class very happy yesterday.",
+        opts: ["were", "made", "are", "have"],
+        ans: 1,
+        exp: "<i>News</i> tận cùng bằng -s nhưng là danh từ <b>không đếm được</b> nên luôn chia động từ số ít (loại <i>were, are, have</i>) ➔ <b>made</b>."
+      },
+      {
+        q: "______ is the largest ocean on Earth, covering more than 30 percent of the planet's surface.",
+        opts: ["Pacific Ocean", "A Pacific Ocean", "The Pacific Ocean", "An Pacific Ocean"],
+        ans: 2,
+        exp: "Tên các đại dương và biển luôn bắt buộc dùng mạo từ <b>The</b> ➔ <b>The Pacific Ocean</b>."
+      }
+    ];
+
+    let qIdx = 0, score = 0;
+
+    function startQuiz() {
+      qIdx = 0;
+      score = 0;
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const item = quizData[qIdx];
+      const pct = Math.round((qIdx / quizData.length) * 100);
+      document.getElementById("quizBox").innerHTML = `
+        <div class="quiz-top">
+          <span>Câu ${qIdx + 1} / ${quizData.length}</span>
+          <span>Điểm: ${score}</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+        <div class="quiz-q">${item.q}</div>
+        <div class="quiz-opts">
+          ${item.opts.map((o, i) => `<button class="q-opt" id="opt-${i}" onclick="pickAnswer(${i})"><b>${String.fromCharCode(65+i)}.</b> ${o}</button>`).join("")}
+        </div>
+        <div class="quiz-fb" id="quizFb"></div>
+        <div style="margin-top:14px; text-align:right; display:none;" id="nextWrap">
+          <button class="start-btn" style="width:auto; padding:10px 22px;" onclick="nextQuestion()">${qIdx === quizData.length - 1 ? "Xem kết quả 🎉" : "Câu tiếp theo ➔"}</button>
+        </div>
+      `;
+    }
+
+    function pickAnswer(choice) {
+      const item = quizData[qIdx];
+      document.querySelectorAll(".q-opt").forEach(b => b.disabled = true);
+      const fb = document.getElementById("quizFb");
+
+      if (choice === item.ans) {
+        score++;
+        document.getElementById(`opt-${choice}`).classList.add("correct");
+        fb.className = "quiz-fb show ok";
+        fb.innerHTML = `✅ <b>Chính xác!</b> ${item.exp}`;
+      } else {
+        document.getElementById(`opt-${choice}`).classList.add("wrong");
+        document.getElementById(`opt-${item.ans}`).classList.add("correct");
+        fb.className = "quiz-fb show err";
+        fb.innerHTML = `❌ <b>Chưa đúng!</b> ${item.exp}`;
+      }
+      document.getElementById("nextWrap").style.display = "block";
+    }
+
+    function nextQuestion() {
+      qIdx++;
+      if (qIdx < quizData.length) {
+        renderQuizQuestion();
+      } else {
+        const pct = Math.round((score / quizData.length) * 100);
+        const msg = pct >= 85 ? "🌟 Quá đỉnh! Bạn nắm cực chắc quy tắc dùng a / an / the và danh từ đếm được rồi đó!"
+                  : pct >= 60 ? "👍 Khá tốt rồi! Xem lại mục 5 Lỗi sai cần tránh cho mấy câu vừa nhầm nhé!"
+                  : "💪 Đừng lo, lướt lại bảng tóm tắt ở mục 1 rồi thử lại một lượt nữa nha!";
+        document.getElementById("quizBox").innerHTML = `
+          <h3 style="margin:0 0 8px; color:var(--primary); font-size:21px;">🎉 Hoàn thành Grammar Quiz!</h3>
+          <div style="font-size:34px; font-weight:700; color:var(--primary); margin:8px 0;">${score} / ${quizData.length} (${pct}%)</div>
+          <p style="margin:0 0 18px; color:#5f6368; font-size:14.5px;">${msg}</p>
+          <button class="start-btn" onclick="startQuiz()">🔄 Làm lại Quiz</button>
+        `;
+      }
+    }
+  </script>
+</body>
+</html>
