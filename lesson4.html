@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4 - Tenses | Pre-IELTS Corner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #a61c00;
+      --primary-dark: #7d1500;
+      --primary-light: #c83316;
+      --primary-soft: #fdf0ed;
+      --primary-border: #f0c9c0;
+      --primary-border-strong: #dfa093;
+      --bg: #fbf8f7;
+      --card: #ffffff;
+      --tint: #fff9f8;
+      --text: #202124;
+      --muted: #5f6368;
+      --border: #dadce0;
+      --border-soft: #eee4e2;
+      --green: #137333;
+      --green-bg: #e6f4ea;
+      --red: #c5221f;
+      --red-bg: #fce8e6;
+      --amber: #b06000;
+      --amber-bg: #fef7e0;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(166, 28, 0, 0.07);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header cho Full Page Embed (Tông đỏ Grammar) */
+    .page-header {
+      background: linear-gradient(135deg, #7d1500 0%, #a61c00 60%, #c83316 100%);
+      color: #ffffff;
+      padding: 26px 20px 24px;
+      text-align: center;
+      box-shadow: 0 3px 14px rgba(166, 28, 0, 0.16);
+    }
+    .page-header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    .lesson-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .page-header h1 {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.3;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Sticky Top Navigation (4 buttons gọn nhẹ) */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 10px 14px;
+      box-shadow: 0 2px 8px rgba(166, 28, 0, 0.05);
+    }
+    .nav-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+    .nav-btn {
+      text-decoration: none;
+      font-size: 13.8px;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 18px 14px 32px;
+    }
+
+    /* Section Card */
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 66px;
+    }
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .sec-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sec-sub {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Summary Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--primary-border);
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+    table.tense-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+      font-size: 13.8px;
+    }
+    table.tense-table thead th {
+      background: var(--primary);
+      color: #fff;
+      text-align: left;
+      padding: 11px 12px;
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+    table.tense-table tbody td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: top;
+    }
+    table.tense-table tbody tr:nth-child(even) { background: var(--tint); }
+    table.tense-table tbody tr:last-child td { border-bottom: none; }
+    .t-name {
+      font-weight: 700;
+      color: var(--primary-dark);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .formula-pill {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      line-height: 1.45;
+      margin-bottom: 2px;
+    }
+    .sig-tag {
+      display: inline-block;
+      background: #f3efee;
+      color: #3c4043;
+      font-size: 12.2px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin: 2px 3px 2px 0;
+    }
+
+    /* Quick Comparison Tips Grid */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .tip-card {
+      background: var(--tint);
+      border: 1px solid var(--primary-border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13.8px;
+    }
+    .tip-card b.tip-title {
+      display: block;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+      font-size: 14px;
+    }
+
+    /* Accordion Answer Keys */
+    .part-divider {
+      font-size: 13.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      padding: 7px 12px;
+      border-radius: 8px;
+      margin: 16px 0 10px;
+    }
+    .part-divider:first-of-type { margin-top: 4px; }
+
+    details.acc {
+      border: 1px solid var(--border-soft);
+      border-radius: 11px;
+      margin-bottom: 10px;
+      background: #fff;
+      overflow: hidden;
+      transition: border-color 0.15s;
+    }
+    details.acc[open] {
+      border-color: var(--primary-border-strong);
+      box-shadow: 0 3px 12px rgba(166, 28, 0, 0.07);
+    }
+    details.acc summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 13px 16px;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #fffcfb;
+    }
+    details.acc summary::-webkit-details-marker { display: none; }
+    details.acc summary::after {
+      content: "▾";
+      font-size: 16px;
+      color: var(--primary);
+      transition: transform 0.2s;
+    }
+    details.acc[open] summary::after { transform: rotate(180deg); }
+    details.acc summary:hover { background: var(--primary-soft); }
+
+    .acc-body {
+      padding: 14px 16px 16px;
+      border-top: 1px solid var(--border-soft);
+      font-size: 14.3px;
+    }
+    .rule-note {
+      background: #fffdf5;
+      border: 1px solid #f6d57a;
+      border-left: 4px solid #f9ab00;
+      padding: 9px 12px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      font-size: 13.8px;
+      color: #5f4200;
+    }
+    .ans-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .ans-item {
+      padding: 9px 12px;
+      background: var(--tint);
+      border: 1px solid #f6ded9;
+      border-radius: 9px;
+    }
+    .ans-line { margin-bottom: 3px; }
+    .ans-key {
+      display: inline-block;
+      background: var(--green-bg);
+      color: var(--green);
+      font-weight: 700;
+      padding: 1px 8px;
+      border-radius: 6px;
+    }
+    .ans-exp {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Buttons */
+    .mini-btn {
+      border: 1px solid var(--primary-border);
+      background: #fff;
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 12.8px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .mini-btn:hover { background: var(--primary-soft); }
+    .mini-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    /* Interactive Transcript & Audio */
+    .track-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .track-tab {
+      border: 1.5px solid var(--primary-border);
+      background: #fff;
+      color: var(--primary);
+      font-family: inherit;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .track-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .audio-bar {
+      background: var(--tint);
+      border: 1px solid var(--primary-border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .audio-meta {
+      font-size: 13.8px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    audio {
+      height: 40px;
+      width: 100%;
+      max-width: 100%;
+      display: block;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .transcript-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 460px;
+      overflow-y: auto;
+      padding-right: 6px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--primary-border-strong) transparent;
+    }
+    .transcript-list::-webkit-scrollbar { width: 6px; }
+    .transcript-list::-webkit-scrollbar-track { background: transparent; }
+    .transcript-list::-webkit-scrollbar-thumb {
+      background: var(--primary-border-strong);
+      border-radius: 999px;
+    }
+    .sent {
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-soft);
+      background: #fff;
+      cursor: pointer;
+      font-size: 14.5px;
+      transition: all 0.15s;
+      line-height: 1.55;
+    }
+    .sent:hover { border-color: var(--primary-border-strong); background: var(--tint); }
+    .sent.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 2px 8px rgba(166, 28, 0, 0.12);
+    }
+    .speaker {
+      display: inline-block;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: rgba(166, 28, 0, 0.1);
+      padding: 0 6px;
+      border-radius: 5px;
+      margin-right: 4px;
+    }
+
+    .inspector {
+      position: sticky;
+      top: 64px;
+      background: var(--tint);
+      border: 1px solid var(--primary-border);
+      border-radius: 12px;
+      padding: 15px;
+      min-height: 220px;
+      max-height: 460px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--primary-border-strong) transparent;
+    }
+    .lbl {
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+    .vi-txt {
+      font-size: 14.5px;
+      color: var(--text);
+      margin-bottom: 12px;
+      line-height: 1.6;
+    }
+    .vocab-tag {
+      background: #fff;
+      border: 1px solid var(--primary-border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 13.3px;
+      margin-bottom: 6px;
+      line-height: 1.45;
+    }
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--primary-border-strong);
+    }
+
+    .mobile-card { display: none; }
+    @media (max-width: 740px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .transcript-list { max-height: none; overflow-y: visible; padding-right: 0; }
+      .inspector { display: none; }
+      .tips-grid { grid-template-columns: 1fr; }
+      .section-card { padding: 16px; }
+      .page-header h1 { font-size: 22px; }
+      .mobile-card {
+        display: block;
+        background: #ffffff;
+        border: 1px solid var(--primary-border);
+        border-left: 4px solid var(--primary);
+        border-radius: 8px;
+        padding: 12px 14px;
+        margin: 4px 0 8px;
+        box-shadow: 0 3px 10px rgba(166, 28, 0, 0.09);
+        text-align: left;
+      }
+    }
+
+    /* Quiz Section */
+    .quiz-box {
+      max-width: 680px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid var(--primary-border);
+      border-radius: 14px;
+      padding: 22px 20px;
+      text-align: center;
+    }
+    .start-btn {
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 13px 20px;
+      font-family: inherit;
+      font-size: 15.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .start-btn:hover { background: var(--primary-dark); }
+
+    .quiz-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .progress-bar {
+      height: 7px;
+      background: #f1e6e4;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.25s;
+    }
+    .quiz-q {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 14px;
+      text-align: left;
+    }
+    .quiz-opts {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      text-align: left;
+    }
+    .q-opt {
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s;
+    }
+    .q-opt:hover:not(:disabled) { border-color: var(--primary); background: var(--tint); }
+    .q-opt.correct { border-color: var(--green); background: var(--green-bg); color: var(--green); font-weight: 700; }
+    .q-opt.wrong { border-color: var(--red); background: var(--red-bg); color: var(--red); }
+    .quiz-fb {
+      margin-top: 12px;
+      padding: 10px 13px;
+      border-radius: 9px;
+      font-size: 13.8px;
+      text-align: left;
+      display: none;
+    }
+    .quiz-fb.show { display: block; }
+    .quiz-fb.ok { background: var(--green-bg); color: #0d5324; border-left: 4px solid var(--green); }
+    .quiz-fb.err { background: var(--red-bg); color: #8c1d18; border-left: 4px solid var(--red); }
+
+    /* Footer */
+    footer {
+      margin-top: 28px;
+      border-top: 1px solid var(--border-soft);
+      background: var(--tint);
+      padding: 20px 16px;
+      text-align: center;
+      border-radius: var(--radius);
+    }
+    .footer-pill {
+      display: inline-block;
+      background: #ffffff;
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 18px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 6px rgba(166, 28, 0, 0.06);
+    }
+    .footer-sign { font-size: 13.5px; color: #5f6368; font-weight: 500; }
+    .footer-sign strong { color: var(--primary); font-weight: 700; }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER TRANG (CHO FULL PAGE EMBED) -->
+  <header class="page-header">
+    <div class="page-header-inner">
+      <div class="lesson-pill">Grammar · Pre-IELTS</div>
+      <h1>4 - Tenses</h1>
+    </div>
+  </header>
+
+  <!-- STICKY NAVIGATION -->
+  <nav class="sticky-nav">
+    <div class="nav-inner">
+      <div class="nav-links">
+        <a class="nav-btn" href="#sec-summary" onclick="openSummary()">📊 Bảng 5 thì</a>
+        <a class="nav-btn" href="#sec-answers">✅ Giải thích đáp án</a>
+        <a class="nav-btn" href="#sec-transcript">🎧 Transcript &amp; Audio</a>
+        <a class="nav-btn" href="#sec-quiz">🎯 Grammar Quiz</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- SECTION 1: SUMMARY TABLE -->
+    <section class="section-card" id="sec-summary">
+      <div class="sec-head">
+        <h2 class="sec-title">📊 1. Bảng tổng hợp 5 thì + Used to &amp; Be going to</h2>
+        <button type="button" class="mini-btn" id="btnToggleSummary" onclick="toggleSummary()">Mở bảng ▾</button>
+      </div>
+      <p class="sec-sub">Bảng tóm tắt ngắn gọn để phân biệt công thức, cách dùng và dấu hiệu nhận biết (vuốt ngang bảng nếu đang xem trên điện thoại).</p>
+
+      <details class="acc" id="summaryAcc">
+        <summary>📋 Xem bảng so sánh 5 thì, Used to, Be going to &amp; 4 mẹo phân biệt nhanh</summary>
+        <div class="acc-body">
+      <div class="table-wrap">
+        <table class="tense-table">
+          <thead>
+            <tr>
+              <th style="width:21%;">Thì / Cấu trúc</th>
+              <th style="width:32%;">Cách sử dụng chính</th>
+              <th style="width:25%;">Cụm trạng từ / Dấu hiệu</th>
+              <th style="width:22%;">Ví dụ ngắn</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <span class="t-name">1. Present Simple<br/>(Hiện tại đơn)</span>
+                <span class="formula-pill">S + V1 / V-s/es</span><br/>
+                <span class="formula-pill">don't / doesn't + V1</span>
+              </td>
+              <td>
+                • Thói quen, hoạt động lặp đi lặp lại.<br/>
+                • Sự thật hiển nhiên, nghề nghiệp, tình trạng lâu dài.<br/>
+                • Động từ trạng thái (<i>like, love, want, prefer, know, belong</i>).
+              </td>
+              <td>
+                <span class="sig-tag">every day/week</span>
+                <span class="sig-tag">on Mondays</span>
+                <span class="sig-tag">always</span>
+                <span class="sig-tag">usually / normally</span>
+                <span class="sig-tag">often</span>
+                <span class="sig-tag">sometimes</span>
+                <span class="sig-tag">rarely / seldom</span>
+                <span class="sig-tag">never</span>
+              </td>
+              <td><i>She <b>prefers</b> books.</i><br/><i>I <b>don't usually buy</b> gifts.</i></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="t-name">2. Present Continuous<br/>(Hiện tại tiếp diễn)</span>
+                <span class="formula-pill">S + am/is/are + V-ing</span>
+              </td>
+              <td>
+                • Hành động <b>đang xảy ra</b> ngay lúc nói.<br/>
+                • Tình huống tạm thời / đang diễn ra giai đoạn hiện tại.<br/>
+                • Kế hoạch <b>cố định</b> trong tương lai gần.
+              </td>
+              <td>
+                <span class="sig-tag">now</span>
+                <span class="sig-tag">at the moment</span>
+                <span class="sig-tag">at present</span>
+                <span class="sig-tag">currently</span>
+                <span class="sig-tag">today / tonight</span>
+                <span class="sig-tag">this week/month</span>
+                <span class="sig-tag">tomorrow night (kế hoạch)</span>
+              </td>
+              <td><i>She <b>is reading</b> Twilight at the moment.</i><br/><i>I<b>'m going</b> to her party tomorrow.</i></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="t-name">3. Past Simple<br/>(Quá khứ đơn)</span>
+                <span class="formula-pill">S + V-ed / V2</span><br/>
+                <span class="formula-pill">didn't + V1 | was/were</span>
+              </td>
+              <td>
+                • Hành động đã xảy ra và <b>kết thúc hoàn toàn</b> trong quá khứ (thường có mốc thời gian cụ thể).<br/>
+                • Chuỗi hành động nối tiếp trong quá khứ.<br/>
+                • Thói quen trong quá khứ.
+              </td>
+              <td>
+                <span class="sig-tag">yesterday</span>
+                <span class="sig-tag">... ago</span>
+                <span class="sig-tag">last night/week/year</span>
+                <span class="sig-tag">in 2020</span>
+                <span class="sig-tag">when I was a kid</span>
+                <span class="sig-tag">What time / When...?</span>
+              </td>
+              <td><i>We <b>didn't have</b> a holiday last year.</i><br/><i>He <b>got</b> home, <b>turned</b> off the light and <b>went</b> to bed.</i></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="t-name">4. Past Continuous<br/>(Quá khứ tiếp diễn)</span>
+                <span class="formula-pill">S + was/were + V-ing</span>
+              </td>
+              <td>
+                • Hành động <b>đang diễn ra</b> tại một giờ/thời điểm xác định trong quá khứ.<br/>
+                • Hành động nền đang diễn ra thì hành động ngắn (Past Simple) xen vào.<br/>
+                • Hai hành động diễn ra <b>song song</b> cùng lúc.
+              </td>
+              <td>
+                <span class="sig-tag">at 8 p.m. yesterday</span>
+                <span class="sig-tag">at this time last Friday</span>
+                <span class="sig-tag">from... to... yesterday</span>
+                <span class="sig-tag">while</span>
+                <span class="sig-tag">when / as</span>
+              </td>
+              <td><i>I <b>was driving</b> when I saw the accident.</i><br/><i>Dad <b>was reading</b> while we <b>were playing</b> chess.</i></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="t-name">5. Present Perfect<br/>(Hiện tại hoàn thành)</span>
+                <span class="formula-pill">S + have/has + V3/ed</span>
+              </td>
+              <td>
+                • Bắt đầu trong quá khứ và <b>vẫn đúng đến hiện tại</b>.<br/>
+                • Đã xảy ra trong quá khứ nhưng <b>không nêu rõ lúc nào</b> (trải nghiệm sống).<br/>
+                • Nhấn mạnh <b>kết quả ở hiện tại</b>.
+              </td>
+              <td>
+                <span class="sig-tag">just / already / yet</span>
+                <span class="sig-tag">ever / never</span>
+                <span class="sig-tag">... before</span>
+                <span class="sig-tag">up to now</span>
+                <span class="sig-tag">for + khoảng t.gian</span>
+                <span class="sig-tag">since + mốc t.gian</span>
+                <span class="sig-tag">It's the first time...</span>
+              </td>
+              <td><i>I<b>'ve lost</b> my key. (Now I can't find it.)</i><br/><i><b>Have</b> you <b>ever met</b> a famous person?</i></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="t-name">6. Used to<br/>(Đã từng)</span>
+                <span class="formula-pill">S + used to + V1</span><br/>
+                <span class="formula-pill">didn't use to + V1</span><br/>
+                <span class="formula-pill">Did + S + use to + V1?</span>
+              </td>
+              <td>
+                • Thói quen, nghề nghiệp hoặc tình trạng <b>từng có trong quá khứ nhưng hiện tại KHÔNG CÒN NỮA</b>.<br/>
+                • Không dùng cho việc chỉ xảy ra đúng 1 lần.
+              </td>
+              <td>
+                <span class="sig-tag">when I was a child/kid</span>
+                <span class="sig-tag">10 years ago</span>
+                <span class="sig-tag">..., but now ...</span>
+                <span class="sig-tag">... not ... any more</span>
+              </td>
+              <td><i>Jack <b>used to be</b> lazy, but he <b>isn't</b> now.</i><br/><i><b>Did</b> you <b>use to go</b> sailing?</i></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="t-name">7. Be going to<br/>(Sẽ / Dự định)</span>
+                <span class="formula-pill">S + am/is/are + going to + V1</span>
+              </td>
+              <td>
+                • <b>Kế hoạch, dự định</b> cá nhân đã nghĩ trước cho tương lai gần.<br/>
+                • <b>Dự đoán có cơ sở/bằng chứng</b> rõ ràng ở hiện tại.<br/>
+                • Với động từ <i>go</i> có thể rút gọn: <i>going (to go) cycling</i>.
+              </td>
+              <td>
+                <span class="sig-tag">this afternoon/evening</span>
+                <span class="sig-tag">tonight / tomorrow</span>
+                <span class="sig-tag">this weekend</span>
+                <span class="sig-tag">next week/month/year</span>
+                <span class="sig-tag">in a few days</span>
+                <span class="sig-tag">Look at...! (dự đoán)</span>
+              </td>
+              <td><i>We <b>are going to do</b> yoga after school.</i><br/><i>Look at those clouds! It<b>'s going to rain</b>.</i></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="tips-grid">
+        <div class="tip-card">
+          <b class="tip-title">⚡ Phân biệt Past Simple vs. Present Perfect</b>
+          Hễ thấy <b>mốc thời gian quá khứ đã chốt</b> (<i>yesterday, last night, 2 years ago, at 2 o'clock, What time...?</i>) ➔ <b>bắt buộc Past Simple</b>. Còn không nói khi nào, chỉ quan tâm <b>trải nghiệm / kết quả hiện tại</b> ➔ <b>Present Perfect</b>.
+        </div>
+        <div class="tip-card">
+          <b class="tip-title">⚡ Phân biệt Past Simple vs. Past Continuous</b>
+          Hành động <b>dài / đang diễn ra tại giờ cụ thể</b> (<i>at 7 p.m. yesterday, while...</i>) ➔ <b>Past Continuous</b>. Hành động <b>ngắn cắt ngang</b> (sau <i>when</i>) hoặc <b>nối tiếp nhau</b> ➔ <b>Past Simple</b>.
+        </div>
+        <div class="tip-card">
+          <b class="tip-title">⚡ Bẫy "Did" với "Was / Were"</b>
+          Câu có <b>động từ thường nguyên mẫu (V1)</b> ➔ mượn <b>Did / Didn't</b> (<i>Did you go?</i>). Câu có <b>tính từ, nơi chốn, hoặc V-ing</b> ➔ dùng <b>Was / Were</b> (<i>Was Amy at work? / Was he watching TV?</i>).
+        </div>
+        <div class="tip-card">
+          <b class="tip-title">⚡ Lưu ý vàng của Used to &amp; Be going to</b>
+          Sau <b>didn't / Did</b> thì <i>used to</i> phải <b>bỏ -d</b> thành <b>use to</b>. Với <b>be going to</b>, tuyệt đối không quên động từ <b>am/is/are</b> phía trước và luôn giữ <b>V1 nguyên mẫu</b> phía sau!
+        </div>
+      </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- SECTION 2: DETAILED ANSWER KEYS -->
+    <section class="section-card" id="sec-answers">
+      <div class="sec-head">
+        <h2 class="sec-title">✅ 2. Giải thích đáp án chi tiết</h2>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="mini-btn" onclick="toggleAllAcc(true)">Mở tất cả</button>
+          <button class="mini-btn" onclick="toggleAllAcc(false)">Thu gọn tất cả</button>
+        </div>
+      </div>
+      <p class="sec-sub">Bấm vào từng bài tập bên dưới để xem đáp án và giải thích lý do chọn thì cho từng câu.</p>
+
+      <!-- PART 1 -->
+      <div class="part-divider">📂 Handout 1: Grammar Tenses (Part 1)</div>
+
+      <details class="acc" open>
+        <summary>Exercise 4 — Present Simple vs. Present Continuous (Dialogue)</summary>
+        <div class="acc-body">
+          <div class="rule-note">💡 <b>Mẹo làm bài:</b> Kiểm tra xem câu đang tả hành động <i>ngay lúc nói / kế hoạch cố định</i> (Present Continuous) hay <i>thói quen / động từ trạng thái want, like, prefer</i> (Present Simple).</div>
+          <ul class="ans-list">
+            <li class="ans-item">
+              <div class="ans-line"><b>1.</b> What <span class="ans-key">are you doing</span>?</div>
+              <div class="ans-exp">➔ Hỏi hành động đang diễn ra ngay tại lúc gặp nhau nói chuyện ➔ <b>Present Continuous</b> (<code>Wh- + are + S + V-ing</code>).</div>
+            </li>
+            <li class="ans-item">
+              <div class="ans-line"><b>2.</b> I <span class="ans-key">am looking</span> (<i>hoặc</i> 'm looking) for a present for Laura.</div>
+              <div class="ans-exp">➔ Diễn tả việc Rose đang làm ngay lúc này (đang tìm mua quà) ➔ <b>Present Continuous</b>.</div>
+            </li>
+            <li class="ans-item">
+              <div class="ans-line"><b>3.</b> I <span class="ans-key">am going</span> (<i>hoặc</i> 'm going) to her party tomorrow night.</div>
+              <div class="ans-exp">➔ Có thời gian tương lai đã có lịch hẹn chắc chắn (<b>tomorrow night</b>) ➔ dùng <b>Present Continuous</b> cho kế hoạch cố định.</div>
+            </li>
+            <li class="ans-item">
+              <div class="ans-line"><b>4.</b> But I <span class="ans-key">do not</span> (<i>hoặc</i> don't) usually <span class="ans-key">buy</span> her a birthday present.</div>
+              <div class="ans-exp">➔ Có trạng từ tần suất <b>usually</b> chỉ thói quen ➔ <b>Present Simple</b> phủ định. Chú ý đặt <i>usually</i> giữa <code>don't</code> và động từ chính <code>buy</code>.</div>
+            </li>
+            <li class="ans-item">
+              <div class="ans-line"><b>5.</b> I <span class="ans-key">want</span> to get her something.</div>
+              <div class="ans-exp">➔ <b>want</b> là động từ chỉ trạng thái/mong muốn (<i>stative verb</i>), không chia dạng V-ing ➔ <b>Present Simple</b>.</div>
+            </li>
+            <li class="ans-item">
+              <div class="ans-line"><b>6.</b> <span class="ans-key">Does she like</span> DVDs?</div>
+              <div class="ans-exp">➔ <b>like</b> là động từ chỉ sở thích (<i>stative verb</i>), chủ ngữ ngôi thứ 3 số ít <code>she</code> ➔ mượn trợ động từ <b>Does</b> + động từ nguyên mẫu <code>like</code>.</div>
+            </li>
+            <li class="ans-item">
+              <div class="ans-line"><b>7.</b> She <span class="ans-key">prefers</span> books, I think.</div>
+              <div class="ans-exp">➔ <b>prefer</b> là động từ chỉ sở thích, không chia tiếp diễn; chủ ngữ <code>She</code> ➔ thêm <b>-s</b> thành <code>prefers</code>.</div>
+            </li>
+            <li class="ans-item">
+              <div class="ans-line"><b>8.</b> She <span class="ans-key">is reading</span> (<i>hoặc</i> 's reading) the Twilight novels at the moment.</div>
+              <div class="ans-exp">➔ Có dấu hiệu <b>at the moment</b> (đang đọc dở trong giai đoạn hiện tại) ➔ <b>Present Continuous</b>.</div>
+            </li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>★ Simple Past — Joyce's Diary (Weekly Planner)</summary>
+        <div class="acc-body">
+          <div class="rule-note">💡 <b>Quy tắc thêm -ed:</b> Toàn bộ lịch trình là <b>from last week</b> (đã kết thúc tuần trước) nên chia <b>Past Simple</b>. Đuôi <code>-e</code> chỉ thêm <code>-d</code>; phụ âm + <code>-y</code> đổi thành <code>-ied</code>; nguyên âm + <code>-y</code> giữ nguyên <code>-yed</code>.</div>
+          <ul class="ans-list">
+            <li class="ans-item"><div class="ans-line"><b>Ví dụ (Mon):</b> On Monday evening, Joyce <span class="ans-key">watched</span> a movie on TV.</div><div class="ans-exp">➔ <i>watch</i> + <code>-ed</code> ➔ <b>watched</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>1 (Tue morning):</b> On Tuesday morning, she <span class="ans-key">played</span> squash.</div><div class="ans-exp">➔ Trước <code>-y</code> là nguyên âm <code>a</code> nên giữ nguyên <code>y</code>, thêm <code>-ed</code> ➔ <b>played</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>2 (Tue afternoon):</b> On Tuesday afternoon, she <span class="ans-key">phoned</span> her boss.</div><div class="ans-exp">➔ <i>phone</i> tận cùng bằng <code>-e</code> nên chỉ thêm <code>-d</code> ➔ <b>phoned</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>3 (Wed):</b> On Wednesday, she <span class="ans-key">tried</span> sushi at a Japanese restaurant.</div><div class="ans-exp">➔ <i>try</i> tận cùng bằng phụ âm <code>r</code> + <code>y</code> ➔ đổi <code>y</code> thành <code>i</code> rồi thêm <code>-ed</code> ➔ <b>tried</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>4 (Thu morning):</b> On Thursday morning, she <span class="ans-key">cleaned</span> the bathroom.</div><div class="ans-exp">➔ <i>clean</i> + <code>-ed</code> ➔ <b>cleaned</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>5 (Thu night):</b> On Thursday night, she <span class="ans-key">visited</span> Aziz in hospital.</div><div class="ans-exp">➔ <i>visit</i> nhấn âm 1 (<code>/ˈvɪz.ɪt/</code>) nên không gấp đôi chữ <code>t</code> ➔ <b>visited</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>6 (Fri):</b> On Friday, she <span class="ans-key">invited</span> friends to her birthday party.</div><div class="ans-exp">➔ <i>invite</i> tận cùng bằng <code>-e</code> ➔ thêm <code>-d</code> ➔ <b>invited</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>7 (Sat):</b> On Saturday, she <span class="ans-key">walked</span> in the park.</div><div class="ans-exp">➔ <i>walk</i> + <code>-ed</code> ➔ <b>walked</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>8 (Sun):</b> On Sunday, she <span class="ans-key">cooked</span> dinner for her parents.</div><div class="ans-exp">➔ <i>cook</i> + <code>-ed</code> ➔ <b>cooked</b>.</div></li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>Exercise 6 — Fill in the blanks with Did / Was / Were</summary>
+        <div class="acc-body">
+          <div class="rule-note">💡 <b>Mẹo chọn trong 3 giây:</b> Nhìn ngay phía sau chủ ngữ — thấy <b>V1 nguyên mẫu</b> (<i>go, buy, do, eat, help</i>) ➔ điền <b>Did</b>. Thấy <b>V-ing / tính từ / nơi chốn</b> ➔ điền <b>Was</b> (số ít) hoặc <b>Were</b> (số nhiều).</div>
+          <ul class="ans-list">
+            <li class="ans-item"><div class="ans-line"><b>1.</b> <span class="ans-key">Was</span> Amy at work at 8 p.m. yesterday?</div><div class="ans-exp">➔ Không có động từ thường, chỉ có nơi chốn (<code>at work</code>), chủ ngữ số ít <code>Amy</code> ➔ <b>Was</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>2.</b> <span class="ans-key">Did</span> you go to Nha Trang last summer?</div><div class="ans-exp">➔ Có động từ thường nguyên mẫu <code>go</code> ➔ mượn trợ động từ <b>Did</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>3.</b> Where <span class="ans-key">did</span> she buy that T-shirt?</div><div class="ans-exp">➔ Có động từ thường nguyên mẫu <code>buy</code> ➔ mượn <b>did</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>4.</b> <span class="ans-key">Was</span> your father watching TV with you?</div><div class="ans-exp">➔ Có <b>V-ing</b> (<code>watching</code>) + chủ ngữ số ít <code>your father</code> ➔ câu hỏi Past Continuous dùng <b>Was</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>5.</b> The students <span class="ans-key">did</span> not do their assignments last week.</div><div class="ans-exp">➔ Có động từ thường nguyên mẫu <code>do</code> ở câu phủ định quá khứ ➔ <b>did</b> (<code>did not do</code>).</div></li>
+            <li class="ans-item"><div class="ans-line"><b>6.</b> We <span class="ans-key">were</span> in the library when he came.</div><div class="ans-exp">➔ Theo sau là nơi chốn (<code>in the library</code>), chủ ngữ số nhiều <code>We</code> ➔ <b>were</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>7.</b> Mandy <span class="ans-key">did</span> not eat breakfast this morning.</div><div class="ans-exp">➔ Có động từ thường nguyên mẫu <code>eat</code> ➔ phủ định quá khứ dùng <b>did</b> (<code>did not eat</code>).</div></li>
+            <li class="ans-item"><div class="ans-line"><b>8.</b> My dog <span class="ans-key">was</span> in the garden. He <span class="ans-key">was</span> playing with his tennis ball.</div><div class="ans-exp">➔ Vế 1 có nơi chốn (<code>in the garden</code>), số ít <code>My dog</code> ➔ <b>was</b>. Vế 2 có <b>V-ing</b> (<code>playing</code>), chủ ngữ <code>He</code> ➔ <b>was</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>9.</b> Who <span class="ans-key">did</span> you help on your way to school yesterday?</div><div class="ans-exp">➔ Có động từ thường nguyên mẫu <code>help</code> + <code>yesterday</code> ➔ mượn <b>did</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>10.</b> What <span class="ans-key">was</span> the weather like yesterday? It <span class="ans-key">was</span> stormy.</div><div class="ans-exp">➔ Cụm hỏi thời tiết <code>What + be + the weather like?</code> (<code>the weather</code> số ít ➔ <b>was</b>); vế sau có tính từ <code>stormy</code> + <code>It</code> ➔ <b>was</b>.</div></li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>Exercise 7 — Past Simple vs. Past Continuous (Multiple Choice)</summary>
+        <div class="acc-body">
+          <ul class="ans-list">
+            <li class="ans-item"><div class="ans-line"><b>1.</b> We <span class="ans-key">were sitting</span> for an exam in my class at 8 o'clock yesterday.</div><div class="ans-exp">➔ Có giờ cụ thể trong quá khứ (<b>at 8 o'clock yesterday</b>) ➔ hành động đang diễn ra tại thời điểm đó ➔ <b>Past Continuous</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>2.</b> Our father <span class="ans-key">was reading</span> a novel while we <span class="ans-key">were playing</span> chess.</div><div class="ans-exp">➔ Liên từ <b>while</b> nối 2 hành động kéo dài xảy ra <b>song song cùng lúc</b> ➔ cả 2 vế chia <b>Past Continuous</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>3.</b> My brother <span class="ans-key">didn't</span> get up early this morning, so he <span class="ans-key">was</span> late for school.</div><div class="ans-exp">➔ Vế 1 có V1 <code>get up</code> ➔ dùng <b>didn't</b> (không dùng <i>wasn't</i>). Vế 2 có tính từ <code>late</code> ➔ dùng to be quá khứ <b>was</b> (không dùng <i>being</i> đứng một mình).</div></li>
+            <li class="ans-item"><div class="ans-line"><b>4.</b> At this time last Friday, we <span class="ans-key">were going</span> shopping in the mall.</div><div class="ans-exp">➔ Dấu hiệu kinh điển <b>At this time last Friday</b> (đúng giờ này thứ Sáu tuần trước) ➔ <b>Past Continuous</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>5.</b> Were you waiting for the bus <span class="ans-key">when</span> I saw you yesterday?</div><div class="ans-exp">➔ Theo sau là hành động ngắn xen ngang chia Past Simple (<code>I saw you</code>) ➔ dùng <b>when</b> (<i>while</i> đi với Past Continuous).</div></li>
+            <li class="ans-item"><div class="ans-line"><b>6.</b> We <span class="ans-key">held</span> a big party for Jane last night to congratulate her on winning the first prize.</div><div class="ans-exp">➔ Kể sự việc đã diễn ra và kết thúc vào <b>last night</b> (không nêu giờ cụ thể) ➔ <b>Past Simple</b>. (Hơn nữa <code>We</code> không đi với <i>was</i>).</div></li>
+            <li class="ans-item"><div class="ans-line"><b>7.</b> We <span class="ans-key">went</span> fishing every day when we were small.</div><div class="ans-exp">➔ Thói quen lặp lại trong quá khứ (<b>every day when we were small</b>) ➔ <b>Past Simple</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>8.</b> He <span class="ans-key">got</span> home late, then <span class="ans-key">turned</span> off the light and <span class="ans-key">went</span> to bed.</div><div class="ans-exp">➔ Chuỗi 3 hành động xảy ra <b>nối tiếp nhau</b> (về nhà ➔ tắt đèn ➔ đi ngủ) ➔ cả 3 đều chia <b>Past Simple</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>9.</b> Henry <span class="ans-key">was sweeping</span> the floor at 7 p.m. yesterday.</div><div class="ans-exp">➔ Có giờ cụ thể trong quá khứ (<b>at 7 p.m. yesterday</b>) ➔ <b>Past Continuous</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>10.</b> Ben often <span class="ans-key">drank</span> a cup of warm milk before going to bed when he was a boy.</div><div class="ans-exp">➔ Có trạng từ tần suất <b>often</b> + <b>when he was a boy</b> diễn tả thói quen quá khứ ➔ <b>Past Simple</b>.</div></li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>Exercise 10 — Present Perfect vs. Past Simple (Error Correction)</summary>
+        <div class="acc-body">
+          <div class="rule-note">💡 <b>Nguyên tắc bất di bất dịch:</b> Present Perfect <b>KHÔNG BAO GIỜ</b> đi cùng mốc thời gian quá khứ đã chốt (<i>yesterday, at 2 o'clock, two years ago, last night, What time...?</i>).</div>
+          <ul class="ans-list">
+            <li class="ans-item"><div class="ans-line"><b>1.</b> I've lost my key. I can't find it. ➔ <span class="ans-key">OK</span></div><div class="ans-exp">➔ Không nói rõ mất khi nào, chỉ nhấn mạnh kết quả hiện tại (bây giờ không tìm thấy) ➔ <b>Present Perfect</b> đúng.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>2.</b> Have you seen Kate yesterday? ➔ <span class="ans-key">Did you see</span></div><div class="ans-exp">➔ Có <b>yesterday</b> (quá khứ đã chấm dứt) ➔ phải sửa sang <b>Past Simple</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>3.</b> I've finished my work at 2 o'clock. ➔ <span class="ans-key">finished</span> (<i>hoặc</i> I finished)</div><div class="ans-exp">➔ Có thời điểm cụ thể trong quá khứ (<b>at 2 o'clock</b>) ➔ phải dùng <b>Past Simple</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>4.</b> I'm ready now. I've finished my work. ➔ <span class="ans-key">OK</span></div><div class="ans-exp">➔ Không nêu mốc giờ, nhấn mạnh kết quả hiện tại (<code>I'm ready now</code>) ➔ <b>Present Perfect</b> đúng.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>5.</b> What time have you finished your work? ➔ <span class="ans-key">did you finish</span></div><div class="ans-exp">➔ Câu hỏi <b>What time...?</b> luôn hỏi về mốc thời gian cụ thể đã qua ➔ bắt buộc dùng <b>Past Simple</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>6.</b> Sue isn't here. She's gone out. ➔ <span class="ans-key">OK</span></div><div class="ans-exp">➔ Diễn tả việc vừa xảy ra để lại kết quả hiện tại (<code>Sue isn't here</code>) ➔ <b>Present Perfect</b> đúng.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>7.</b> Steve's grandmother has died two years ago. ➔ <span class="ans-key">died</span></div><div class="ans-exp">➔ Có mốc quá khứ xác định <b>two years ago</b> ➔ sửa sang <b>Past Simple</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>8.</b> Where have you been last night? ➔ <span class="ans-key">were you</span> (<i>từ sửa:</i> were)</div><div class="ans-exp">➔ Có <b>last night</b> ➔ phải dùng <b>Past Simple</b>: <i>Where <b>were you</b> last night?</i></div></li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>Exercise 11 — Put the verb in the Present Perfect or Past Simple</summary>
+        <div class="acc-body">
+          <ul class="ans-list">
+            <li class="ans-item"><div class="ans-line"><b>1.</b> My friend is a writer. He <span class="ans-key">has written</span> many books.</div><div class="ans-exp">➔ Hiện vẫn đang là nhà văn (<code>is a writer</code>), nêu thành tựu tính đến hiện tại (không rõ thời điểm) ➔ <b>Present Perfect</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>2.</b> We <span class="ans-key">didn't have</span> (<i>hoặc</i> did not have) a holiday last year.</div><div class="ans-exp">➔ Có mốc quá khứ đã kết thúc <b>last year</b> ➔ <b>Past Simple</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>3.</b> I <span class="ans-key">played</span> tennis yesterday afternoon.</div><div class="ans-exp">➔ Có mốc quá khứ xác định <b>yesterday afternoon</b> ➔ <b>Past Simple</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>4.</b> What time <span class="ans-key">did you go</span> to bed last night?</div><div class="ans-exp">➔ Có <b>What time</b> + <b>last night</b> ➔ câu hỏi <b>Past Simple</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>5.</b> <span class="ans-key">Have you ever met</span> a famous person?</div><div class="ans-exp">➔ Có <b>ever</b> hỏi về trải nghiệm từ trước tới nay ➔ <b>Present Perfect</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>6.</b> The weather <span class="ans-key">wasn't</span> (<i>hoặc</i> was not) very good yesterday.</div><div class="ans-exp">➔ Có <b>yesterday</b> + động từ <code>be</code>, chủ ngữ số ít <code>The weather</code> ➔ <b>Past Simple</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>7.</b> Kathy travels a lot. She <span class="ans-key">has visited</span> many countries.</div><div class="ans-exp">➔ Nêu trải nghiệm đi du lịch tính đến nay (không có mốc thời gian cụ thể) ➔ <b>Present Perfect</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>8.</b> I <span class="ans-key">switched</span> off the light before going out this morning.</div><div class="ans-exp">➔ Hành động đã hoàn tất tại một thời điểm đã qua (<b>before going out this morning</b>) ➔ <b>Past Simple</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>9.</b> I live in New York now, but I <span class="ans-key">lived</span> in Mexico for many years.</div><div class="ans-exp">➔ ⚠️ <b>Cẩn thận bẫy "for many years"!</b> Hiện tại đang sống ở New York nên việc sống ở Mexico đã <b>chấm dứt hoàn toàn</b> ➔ bắt buộc chia <b>Past Simple</b> (<code>lived</code>).</div></li>
+            <li class="ans-item"><div class="ans-line"><b>10.</b> 'What's Canada like? Is it beautiful?' 'I don't know. I <span class="ans-key">haven't been</span> (<i>hoặc</i> have not been) there.'</div><div class="ans-exp">➔ Diễn tả trải nghiệm tính đến hiện tại chưa từng đặt chân tới đó ➔ <b>Present Perfect</b>.</div></li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- PART 2 -->
+      <div class="part-divider">📂 Handout 2: Grammar Tenses (Part 2) (Used to &amp; Be going to)</div>
+
+      <details class="acc">
+        <summary>Exercise 1 — Complete with the correct form of Used to</summary>
+        <div class="acc-body">
+          <div class="rule-note">💡 <b>Lưu ý của Ms. Châu:</b> Ở vế tương phản hiện tại (<code>but now...</code>), chỉ cần dùng <b>trợ động từ hiện tại</b> (<i>don't / does / isn't / is</i>), không cần lặp lại động từ chính. Và nhớ: có <b>didn't / Did</b> thì bỏ <code>-d</code> thành <b>use to</b>!</div>
+          <ul class="ans-list">
+            <li class="ans-item"><div class="ans-line"><b>1.</b> I <span class="ans-key">used to play</span> tennis, but now I <span class="ans-key">don't</span>. <i>(Câu mẫu)</i></div><div class="ans-exp">➔ Khẳng định quá khứ <code>used to + V1</code>; vế sau dùng trợ động từ phủ định hiện tại <code>don't</code>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>2.</b> I <span class="ans-key">used to live</span> in Hanoi 10 years ago.</div><div class="ans-exp">➔ Tình trạng từng sống ở Hà Nội 10 năm trước ➔ khẳng định <b>used to + live</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>3.</b> <span class="ans-key">Did you use to go</span> sailing when you were a child?</div><div class="ans-exp">➔ Câu hỏi với <code>Did</code> ➔ <i>used</i> bỏ <code>-d</code> thành <b>use to go</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>4.</b> My daughter <span class="ans-key">didn't use to like</span> vegetables, but she <span class="ans-key">does</span> now.</div><div class="ans-exp">➔ Vế 1 phủ định quá khứ <code>didn't use to like</code> (bỏ <code>-d</code>). Vế 2 tương phản hiện tại, chủ ngữ số ít <code>she</code> ➔ dùng trợ động từ <b>does</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>5.</b> They <span class="ans-key">used to listen</span> to rock music, but they <span class="ans-key">don't</span> any more.</div><div class="ans-exp">➔ Vế 1 khẳng định <code>used to listen</code>. Vế 2 phủ định hiện tại (<code>any more</code>), chủ ngữ <code>they</code> ➔ dùng <b>don't</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>6.</b> <span class="ans-key">Did he use to play</span> truant when he was a student?</div><div class="ans-exp">➔ Câu hỏi quá khứ: <code>Did + S + use to + V1</code> (<i>play truant</i> = cúp học/trốn học).</div></li>
+            <li class="ans-item"><div class="ans-line"><b>7.</b> Jack <span class="ans-key">used to be</span> very lazy, but he <span class="ans-key">isn't</span> now.</div><div class="ans-exp">➔ Vế 1 dùng <code>used to + be</code> (nguyên mẫu). Vế 2 phủ định hiện tại với to be, chủ ngữ <code>he</code> ➔ <b>isn't</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>8.</b> What <span class="ans-key">did you use to look</span> like when you <span class="ans-key">were</span> a kid?</div><div class="ans-exp">➔ Vế 1 câu hỏi <code>Wh-</code> dùng <code>did you use to look</code>. Vế 2 chia quá khứ đơn của <code>be</code> với <code>you</code> ➔ <b>were</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>9.</b> How long ago <span class="ans-key">did people use to hunt</span> for food?</div><div class="ans-exp">➔ Câu hỏi có <code>did</code> ➔ giữ <b>use to hunt</b> không có <code>-d</code>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>10.</b> Helen <span class="ans-key">used to be</span> an accountant, but she <span class="ans-key">is</span> a teacher now.</div><div class="ans-exp">➔ Nghề nghiệp cũ <code>used to be</code>; nghề nghiệp hiện tại (<code>now</code>) với <code>she</code> ➔ <b>is</b>.</div></li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>Exercise 2 — Multiple Choice (Past Simple, Past Continuous &amp; Used to)</summary>
+        <div class="acc-body">
+          <ul class="ans-list">
+            <li class="ans-item"><div class="ans-line"><b>1.</b> <span class="ans-key">A. called / was parking</span></div><div class="ans-exp">➔ Đang đỗ xe (sau <code>while</code> chia <b>Past Continuous</b>: <i>was parking</i>) thì Trung gọi xen ngang (<b>Past Simple</b>: <i>called</i>).</div></li>
+            <li class="ans-item"><div class="ans-line"><b>2.</b> <span class="ans-key">C. was driving / saw</span></div><div class="ans-exp">➔ Đang lái xe đi làm (hành động nền <b>Past Continuous</b>) thì nhìn thấy tai nạn (hành động ngắn <b>Past Simple</b>).</div></li>
+            <li class="ans-item"><div class="ans-line"><b>3.</b> <span class="ans-key">B. wasn't watching / arrived</span></div><div class="ans-exp">➔ Lúc mẹ về đến nhà (<i>arrived</i> — Past Simple), Nancy đang không xem phim (<i>wasn't watching</i> — Past Continuous).</div></li>
+            <li class="ans-item"><div class="ans-line"><b>4.</b> <span class="ans-key">D. Was / cooking</span></div><div class="ans-exp">➔ Có mốc giờ cụ thể trong quá khứ (<b>at 5 p.m. yesterday</b>) ➔ câu hỏi <b>Past Continuous</b> (<code>Was + he + V-ing</code>). Loại C vì <i>Was</i> không đi với V1 <i>cook</i>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>5.</b> <span class="ans-key">A. used to</span></div><div class="ans-exp">➔ Trạng thái quá khứ + V1 (<code>be</code>) ➔ <b>used to</b>. Loại B (thiếu <code>-d</code>); loại C &amp; D vì <i>be/get used to + V-ing/N</i> mang nghĩa "quen với".</div></li>
+            <li class="ans-item"><div class="ans-line"><b>6.</b> <span class="ans-key">B. was snowing / got</span></div><div class="ans-exp">➔ Lúc thức dậy (<i>got up</i> — Past Simple) thì trời đang đổ tuyết dày (<i>was snowing</i> — Past Continuous).</div></li>
+            <li class="ans-item"><div class="ans-line"><b>7.</b> <span class="ans-key">A. lived</span></div><div class="ans-exp">➔ Kể sự việc đã kết thúc trong quá khứ (<b>when she was 10 years old</b>) ➔ <b>Past Simple</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>8.</b> <span class="ans-key">C. enjoy</span></div><div class="ans-exp">➔ Sau cấu trúc <code>used to</code> luôn là động từ <b>nguyên mẫu (V1)</b> ➔ <b>enjoy</b>.</div></li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>Exercise 3 — Listening Gap-fill (Dialogue: Suzie &amp; Dexter)</summary>
+        <div class="acc-body">
+          <ul class="ans-list">
+            <li class="ans-item"><div class="ans-line"><b>1.</b> What are you going to do this <span class="ans-key">weekend</span>?</div><div class="ans-exp">➔ Cụm trạng từ tương lai gần: <i>this weekend</i> (cuối tuần này).</div></li>
+            <li class="ans-item"><div class="ans-line"><b>2.</b> Are you going to <span class="ans-key">stay</span> in a hotel?</div><div class="ans-exp">➔ Sau <code>going to</code> cần động từ nguyên mẫu (<i>stay in a hotel</i> = ở khách sạn).</div></li>
+            <li class="ans-item"><div class="ans-line"><b>3.</b> I'm going to stay with my <span class="ans-key">cousins</span> Luke and Toby.</div><div class="ans-exp">➔ Phía sau có 2 người (<i>Luke and Toby</i>) ➔ danh từ <b>số nhiều có -s</b> (<code>cousins</code>).</div></li>
+            <li class="ans-item"><div class="ans-line"><b>4.</b> Are they going to <span class="ans-key">be</span> at the competition?</div><div class="ans-exp">➔ Cụm nơi chốn <code>at the competition</code> cần động từ <b>be</b> nguyên mẫu sau <code>going to</code>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>5.</b> You're going to <span class="ans-key">have</span> lots of supporters.</div><div class="ans-exp">➔ <code>going to + V1</code> (<i>have lots of supporters</i> = có nhiều người cổ vũ).</div></li>
+            <li class="ans-item"><div class="ans-line"><b>6.</b> My cousins aren't going to <span class="ans-key">support</span> me. They're going to take part in the competition!</div><div class="ans-exp">➔ <code>aren't going to + V1</code> (<i>support me</i> = cổ vũ cho tôi) — vì họ cũng đi thi đấu luôn!</div></li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>Exercise 4 — Complete with Be going to</summary>
+        <div class="acc-body">
+          <div class="rule-note">💡 <b>Đừng quên động từ TO BE!</b> Công thức đầy đủ luôn là <code>am / is / are (+ not) + going to + V1</code>.</div>
+          <ul class="ans-list">
+            <li class="ans-item"><div class="ans-line"><b>1.</b> I <span class="ans-key">am not going to do</span> (<i>hoặc</i> 'm not going to do) my homework this weekend.</div><div class="ans-exp">➔ Chủ ngữ <code>I</code> ➔ <b>am not</b> + <code>going to do</code>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>2.</b> We <span class="ans-key">are going to do</span> (<i>hoặc</i> 're going to do) yoga after school.</div><div class="ans-exp">➔ Chủ ngữ số nhiều <code>We</code> ➔ <b>are</b> + <code>going to do</code>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>3.</b> My friend <span class="ans-key">is going to buy</span> some new trainers.</div><div class="ans-exp">➔ Chủ ngữ số ít <code>My friend</code> ➔ <b>is</b> + <code>going to buy</code>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>4.</b> <span class="ans-key">Are</span> you <span class="ans-key">going to be</span> at home tomorrow?</div><div class="ans-exp">➔ Câu hỏi đảo <b>Are</b> lên trước <code>you</code>, phía sau giữ nguyên <code>going to be</code>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>5.</b> My parents <span class="ans-key">are not going to have</span> (<i>hoặc</i> aren't going to have) a holiday this year.</div><div class="ans-exp">➔ <code>My parents</code> là số nhiều ➔ <b>are not / aren't</b> + <code>going to have</code>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>6.</b> I <span class="ans-key">am going to meet</span> (<i>hoặc</i> 'm going to meet) friends in town this afternoon.</div><div class="ans-exp">➔ Chủ ngữ <code>I</code> ➔ <b>am</b> + <code>going to meet</code>.</div></li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>Exercise 6 — Listening: Weekend Plans with Be going to</summary>
+        <div class="acc-body">
+          <ul class="ans-list">
+            <li class="ans-item"><div class="ans-line"><b>1.</b> <span class="ans-key">Charlie isn't going to cook dinner.</span> <i>(Câu mẫu)</i></div><div class="ans-exp">➔ Dẫn chứng: Bố mẹ Charlie sẽ nấu mọi thứ (<i>"my mum and dad are going to cook everything"</i>), còn Charlie bảo <i>"I'm not going to help"</i> vì không giỏi nấu ăn.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>2.</b> <span class="ans-key">Olivia and Sophie are going to do schoolwork.</span></div><div class="ans-exp">➔ Dẫn chứng: Sophie nói <i>"I'm going to finish my science project"</i> và Olivia hưởng ứng <i>"Yes, me too!"</i> ➔ cả 2 cùng làm bài tập trường (<code>are going to do</code>).</div></li>
+            <li class="ans-item"><div class="ans-line"><b>3.</b> <span class="ans-key">Bella isn't going to send an email.</span> (<i>hoặc</i> is not going to send)</div><div class="ans-exp">➔ Dẫn chứng: Bella sẽ viết thư tay (<i>"write a letter"</i>) vì cô chú không thích email và còn chẳng có máy tính (<i>"They don't like emails"</i>) ➔ phủ định.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>4.</b> <span class="ans-key">Conrad and Alex aren't going to watch a DVD.</span> (<i>hoặc</i> are not going to watch)</div><div class="ans-exp">➔ Dẫn chứng: Conrad rủ xem DVD nhưng Alex từ chối <i>"No, we can't. My DVD player isn't working"</i> (đầu DVD bị hỏng) và họ chuyển sang nghe nhạc ➔ phủ định.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>5.</b> <span class="ans-key">George is going to go cycling.</span> (<i>hoặc</i> George is going cycling.)</div><div class="ans-exp">➔ Dẫn chứng: George nói <i>"this weekend, I'm going cycling with some friends"</i>. Nhớ quy tắc: với động từ <b>go</b>, ta có thể lược gọn <i>to go</i> thành <code>is going cycling</code>!</div></li>
+            <li class="ans-item"><div class="ans-line"><b>6.</b> <span class="ans-key">Poppy and Alice are going to play volleyball.</span></div><div class="ans-exp">➔ Dẫn chứng: Poppy khẳng định sẽ ra bãi biển chơi bóng chuyền (<i>"For the volleyball game? Yes, definitely."</i>) và Alice đáp <i>"Me too."</i> ➔ khẳng định số nhiều.</div></li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <!-- SECTION 3: INTERACTIVE TRANSCRIPT & AUDIO -->
+    <section class="section-card" id="sec-transcript">
+      <div class="sec-head">
+        <h2 class="sec-title">🎧 3. Interactive Transcript &amp; Audio</h2>
+      </div>
+      <p class="sec-sub">Bấm vào từng câu trong bài nghe để xem <b>nghĩa tiếng Việt</b> và <b>cụm từ / cấu trúc cần nắm</b> (trên điện thoại thẻ dịch sẽ mở ngay dưới câu vừa bấm).</p>
+
+      <div class="track-tabs" id="trackTabs"></div>
+
+      <div class="audio-bar">
+        <div class="audio-meta">
+          <span id="audioTitle">🔊 Audio: Exercise 6 (6 đoạn hội thoại)</span>
+          <span id="audioPathHint" style="font-size:12px; color:#5f6368; font-weight:500;"></span>
+        </div>
+        <audio id="audioPlayer" controls preload="metadata">
+          <source id="audioSource" src="" type="audio/mpeg" />
+          Trình duyệt của bạn không hỗ trợ phát audio.
+        </audio>
+      </div>
+
+      <div class="grid-2">
+        <div class="transcript-list" id="transcriptList"></div>
+        <aside class="inspector" id="inspectorArea">
+          <div class="lbl">💡 Hướng dẫn</div>
+          <p style="margin:0; font-size:14px; color:#5f6368;">Bấm vào bất kỳ câu nào bên trái để xem nghĩa tiếng Việt chi tiết và các cụm từ/ngữ pháp nổi bật nhé!</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 4: INTERACTIVE GRAMMAR QUIZ -->
+    <section class="section-card" id="sec-quiz">
+      <div class="sec-head">
+        <h2 class="sec-title">🎯 4. Grammar Review Quiz (20 câu)</h2>
+      </div>
+      <div class="quiz-box" id="quizBox">
+        <h3 style="margin:0 0 6px; color:var(--primary); font-size:19px;">🎯 Tenses, Used to &amp; Be going to Quiz</h3>
+        <p style="margin:0 0 18px; color:#5f6368; font-size:14.2px;">20 câu trắc nghiệm để ôn lại 5 thì cơ bản, <b>used to</b> và <b>be going to</b>. Sẵn sàng chưa nào?</p>
+        <button class="start-btn" onclick="startQuiz()">Bắt đầu làm bài (Start)</button>
+      </div>
+    </section>
+
+    <!-- FOOTER (INSIDE HTML — NO WHITESPACE ARTIFACT) -->
+    <footer>
+      <div class="footer-pill">👀 Kéo tới đây rồi thì nhớ làm nốt Grammar Quiz trước khi đóng tab nha!</div>
+      <div class="footer-sign">
+        <strong>Pre-IELTS Corner</strong> &bull; Made by Ms. Châu with 🧋 &amp; ❤️
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // =========================================================================
+    // DỮ LIỆU TRANSCRIPT & AUDIO (EXERCISE 6 + EXERCISE 3)
+    // =========================================================================
+    const tracks = [
+      {
+        title: "Exercise 6 – Going to (6 đoạn hội thoại)",
+        audio: "https://ntminhchau.github.io/preielts-lessons/lesson4/Exercise%206.mp3",
+        hint: "lesson4/Exercise 6.mp3",
+        sentences: [
+          {
+            en: "1. Charlie: We’re going to have a special meal this weekend because it’s my grandad’s 70th birthday.",
+            vi: "1. Charlie: Cuối tuần này nhà mình sẽ có một bữa ăn đặc biệt vì là sinh nhật lần thứ 70 của ông nội.",
+            vocab: [
+              "be going to + V1: diễn tả kế hoạch đã định sẵn cho tương lai gần",
+              "a special meal: một bữa ăn đặc biệt",
+              "70th birthday: sinh nhật lần thứ 70 (dùng số thứ tự)"
+            ]
+          },
+          {
+            en: "I’m going shopping this evening with my dad to buy the food. And then my mum and dad are going to cook everything on Saturday afternoon.",
+            vi: "Tối nay mình sẽ đi mua sắm cùng bố để mua đồ ăn. Sau đó bố mẹ mình sẽ nấu tất cả mọi thứ vào chiều thứ Bảy.",
+            vocab: [
+              "go shopping: đi mua sắm (dạng rút gọn của 'am going to go shopping')",
+              "on Saturday afternoon: vào chiều thứ Bảy (dùng giới từ ON trước thứ/buổi của thứ)"
+            ]
+          },
+          {
+            en: "I’m not going to help, though – I’m not very good at cooking!",
+            vi: "Nhưng mình sẽ không phụ nấu đâu – mình không giỏi nấu ăn lắm!",
+            vocab: [
+              "..., though (cuối câu): tuy nhiên / nhưng mà",
+              "be good at + V-ing/N: giỏi về việc gì (➔ đây là dẫn chứng Charlie KHÔNG nấu ăn)"
+            ]
+          },
+          {
+            en: "2. Olivia: What are your plans for the weekend, Sophie? — Sophie: I’m going to finish my science project.",
+            vi: "2. Olivia: Kế hoạch cuối tuần của cậu là gì thế, Sophie? — Sophie: Mình dự định sẽ làm xong dự án khoa học.",
+            vocab: [
+              "plans for the weekend: kế hoạch cho cuối tuần",
+              "science project: dự án môn khoa học (= schoolwork)"
+            ]
+          },
+          {
+            en: "Olivia: Yes, me too! And I need to practise the piano tonight. I’ve got a concert tomorrow evening. — Sophie: Good luck!",
+            vi: "Olivia: Ừ, mình cũng vậy! Và tối nay mình cần tập đàn piano. Tối mai mình có một buổi hòa nhạc. — Sophie: Chúc may mắn nhé!",
+            vocab: [
+              "me too: mình cũng vậy (➔ dẫn chứng CẢ HAI bạn cùng làm schoolwork)",
+              "practise the piano: luyện tập đàn piano",
+              "have got = have: có"
+            ]
+          },
+          {
+            en: "3. Bella: Next month, I’m going to Canada to see my aunt and uncle. So this weekend, I’m going to write a letter to them.",
+            vi: "3. Bella: Tháng tới mình sẽ sang Canada thăm cô chú. Vì vậy cuối tuần này mình sẽ viết một lá thư gửi họ.",
+            vocab: [
+              "aunt and uncle: cô/dì và chú/bác",
+              "write a letter to sb: viết thư cho ai"
+            ]
+          },
+          {
+            en: "They don’t like emails. In fact, they haven’t got a computer! It’s strange, isn’t it? Everybody sends emails these days – except for my aunt and uncle!",
+            vi: "Họ không thích email. Thực tế là họ còn chẳng có máy tính! Kỳ lạ đúng không? Thời buổi này ai cũng gửi email – ngoại trừ cô chú mình!",
+            vocab: [
+              "in fact: thực tế là",
+              "these days: dạo này / thời buổi hiện nay",
+              "except for...: ngoại trừ... (➔ dẫn chứng Bella KHÔNG gửi email)"
+            ]
+          },
+          {
+            en: "4. Conrad: Hi, Alex. What are your plans for the weekend? — Alex: Well, tomorrow, I’m going to meet some friends in town.",
+            vi: "4. Conrad: Chào Alex. Cuối tuần này cậu có kế hoạch gì? — Alex: À, ngày mai mình sẽ gặp vài người bạn ở trung tâm thị trấn.",
+            vocab: [
+              "in town: ở trung tâm thị trấn / trong phố",
+              "meet some friends: gặp vài người bạn"
+            ]
+          },
+          {
+            en: "Conrad: At the shopping centre? — Alex: That’s right. Are you going to be there? — Conrad: No, I’m not. What about Sunday? Have you got plans?",
+            vi: "Conrad: Ở trung tâm thương mại à? — Alex: Đúng rồi. Cậu có định tới đó không? — Conrad: Không. Thế còn Chủ Nhật thì sao? Cậu có kế hoạch gì chưa?",
+            vocab: [
+              "That's right: Đúng rồi",
+              "What about Sunday?: Thế còn Chủ Nhật thì sao?"
+            ]
+          },
+          {
+            en: "Alex: No, I haven’t. Why don’t you come over? — Conrad: Great idea. We can watch a DVD. — Alex: No, we can’t. My DVD player isn’t working.",
+            vi: "Alex: Chưa có. Sao cậu không ghé nhà mình chơi? — Conrad: Ý hay đó. Tụi mình có thể xem DVD. — Alex: Không được rồi. Đầu đĩa DVD của mình đang bị hỏng.",
+            vocab: [
+              "Why don't you + V1?: Sao bạn không... (câu gợi ý)",
+              "come over: ghé qua nhà chơi",
+              "isn't working: bị hỏng / không hoạt động (➔ dẫn chứng họ KHÔNG xem DVD)"
+            ]
+          },
+          {
+            en: "Conrad: Oh, dear! — Alex: But we can listen to music. — Conrad: OK. Let’s do that. See you tomorrow!",
+            vi: "Conrad: Ôi trời! — Alex: Nhưng tụi mình có thể nghe nhạc. — Conrad: Ok. Làm vậy đi. Hẹn gặp lại cậu ngày mai nhé!",
+            vocab: [
+              "Oh, dear!: Ôi trời ơi / Tiếc quá!",
+              "Let's do that: Cứ làm vậy đi"
+            ]
+          },
+          {
+            en: "5. George: The weather is really good at the moment, so this weekend, I’m going cycling with some friends. I hope my bike is OK. It’s really old and I need a new one – badly!",
+            vi: "5. George: Thời tiết lúc này rất đẹp, nên cuối tuần này mình sẽ đi đạp xe với vài người bạn. Hy vọng xe đạp của mình ổn. Nó cũ lắm rồi và mình đang cực kỳ cần một chiếc mới!",
+            vocab: [
+              "at the moment: lúc này / hiện tại",
+              "go cycling: đi đạp xe (➔ dẫn chứng George SẼ đi đạp xe)",
+              "need sth badly: cực kỳ cần thứ gì đó"
+            ]
+          },
+          {
+            en: "In fact, next week I’m going to the bike shop with my parents. We’re going to buy a new bike. I’m really excited about it. But we can’t do it before this weekend, so I have to use my old one…",
+            vi: "Thực ra tuần tới mình sẽ đi cửa hàng xe đạp với bố mẹ. Bọn mình sẽ mua một chiếc xe mới. Mình háo hức lắm. Nhưng không thể đi trước cuối tuần này nên mình đành phải dùng tạm chiếc cũ...",
+            vocab: [
+              "be excited about sth: hào hứng về việc gì",
+              "have to + V1: phải làm gì (bắt buộc do hoàn cảnh)"
+            ]
+          },
+          {
+            en: "6. Poppy: Great. It’s Saturday tomorrow! — Alice: I know. Are you going to be at the beach in the afternoon? — Poppy: For the volleyball game? Yes, definitely. I love playing volleyball.",
+            vi: "6. Poppy: Tuyệt vời. Mai là thứ Bảy rồi! — Alice: Biết rồi. Chiều mai cậu có ra bãi biển không? — Poppy: Để chơi bóng chuyền á? Có, chắc chắn rồi. Mình thích chơi bóng chuyền lắm.",
+            vocab: [
+              "definitely: chắc chắn rồi",
+              "love + V-ing: yêu thích làm việc gì"
+            ]
+          },
+          {
+            en: "Alice: Me too. And we’re going to stay at the beach for the evening too. — Poppy: Really? Why? — Alice: For the barbecue!",
+            vi: "Alice: Mình cũng vậy. Và tụi mình cũng sẽ ở lại bãi biển đến tối luôn. — Poppy: Thật á? Sao thế? — Alice: Để mở tiệc nướng BBQ đó!",
+            vocab: [
+              "Me too: Mình cũng vậy (➔ dẫn chứng CẢ HAI đều chơi bóng chuyền)",
+              "barbecue (BBQ): tiệc nướng ngoài trời"
+            ]
+          },
+          {
+            en: "Poppy: Oh. I didn’t know about that. — Alice: Yes, we’re going to have a barbecue in the evening. Can you stay? — Poppy: Yes, I can. — Alice: Great! See you tomorrow, then!",
+            vi: "Poppy: Ồ. Mình không biết vụ đó luôn. — Alice: Ừ, tối tụi mình sẽ tổ chức tiệc nướng. Cậu ở lại được không? — Poppy: Được chứ. — Alice: Tuyệt! Vậy hẹn gặp cậu ngày mai nhé!",
+            vocab: [
+              "I didn't know about that: Mình không biết chuyện đó (Past Simple)",
+              "have a barbecue: tổ chức tiệc nướng"
+            ]
+          }
+        ]
+      },
+      {
+        title: "Exercise 3 – Going to (Suzie & Dexter)",
+        audio: "https://ntminhchau.github.io/preielts-lessons/lesson4/Exercise%203.mp3",
+        hint: "lesson4/Exercise 3.mp3",
+        sentences: [
+          {
+            en: "Suzie: What are you going to do this weekend? — Dexter: I’m going to take part in a judo competition in Newcastle.",
+            vi: "Suzie: Cuối tuần này cậu định làm gì? — Dexter: Mình sẽ tham gia một giải đấu judo ở Newcastle.",
+            vocab: [
+              "take part in = participate in: tham gia vào",
+              "judo competition: giải đấu judo"
+            ]
+          },
+          {
+            en: "Suzie: That’s great. Are you going to stay in a hotel? — Dexter: No, I’m not. I’m going to stay with my cousins Luke and Toby. They live very near Newcastle.",
+            vi: "Suzie: Tuyệt quá. Cậu có định ở khách sạn không? — Dexter: Không đâu. Mình sẽ ở nhà hai người anh em họ là Luke và Toby. Họ sống rất gần Newcastle.",
+            vocab: [
+              "stay in a hotel: ở khách sạn",
+              "stay with sb: ở nhờ / ở cùng nhà với ai",
+              "cousin(s): anh/chị/em họ"
+            ]
+          },
+          {
+            en: "Suzie: Are they going to be at the competition? — Dexter: Yes, they are. — Suzie: That’s good. You’re going to have lots of supporters.",
+            vi: "Suzie: Họ có đến giải đấu không? — Dexter: Có chứ. — Suzie: Tốt quá. Cậu sẽ có rất nhiều cổ động viên đấy.",
+            vocab: [
+              "lots of = a lot of: nhiều",
+              "supporter (n): người ủng hộ, cổ động viên"
+            ]
+          },
+          {
+            en: "Dexter: My cousins aren’t going to support me. They’re going to take part in the competition!",
+            vi: "Dexter: Anh em họ mình không đi cổ vũ cho mình đâu. Họ cũng sẽ tham gia thi đấu luôn đấy!",
+            vocab: [
+              "support (v): ủng hộ, cổ vũ",
+              "aren't going to + V1: dự định không làm gì"
+            ]
+          }
+        ]
+      }
+    ];
+
+    let curTrack = 0;
+
+    function toggleSummary() {
+      const el = document.getElementById("summaryAcc");
+      el.open = !el.open;
+    }
+
+    function openSummary() {
+      const el = document.getElementById("summaryAcc");
+      if (el) el.open = true;
+    }
+
+    document.getElementById("summaryAcc").addEventListener("toggle", function () {
+      const btn = document.getElementById("btnToggleSummary");
+      if (btn) btn.textContent = this.open ? "Thu gọn ▴" : "Mở bảng ▾";
+    });
+
+    function toggleAllAcc(openState) {
+      document.querySelectorAll("#sec-answers details.acc").forEach(d => d.open = openState);
+    }
+
+    function renderTrackTabs() {
+      document.getElementById("trackTabs").innerHTML = tracks.map((t, i) => `
+        <button class="track-tab ${i === curTrack ? 'active' : ''}" onclick="selectTrack(${i})">${t.title}</button>
+      `).join("");
+    }
+
+    function selectTrack(idx) {
+      curTrack = idx;
+      renderTrackTabs();
+      const t = tracks[curTrack];
+      document.getElementById("audioTitle").textContent = "🔊 Audio: " + t.title;
+      document.getElementById("audioPathHint").textContent = t.hint;
+      document.getElementById("audioSource").src = t.audio;
+      document.getElementById("audioPlayer").load();
+
+      const listEl = document.getElementById("transcriptList");
+      listEl.innerHTML = t.sentences.map((s, i) => {
+        const formattedEn = s.en
+          .replace(/\s*—\s*([A-Za-zÀ-ỹ0-9_ .-]{1,25}:)/g, '<br><span class="speaker">$1</span>')
+          .replace(/^((?:\d+\.\s*)?)([A-Za-zÀ-ỹ0-9_ .-]{1,25}:)/, '$1<span class="speaker">$2</span>');
+        return `<div class="sent" id="s-${i}" onclick="showDetail(${i})">${formattedEn}</div>`;
+      }).join("");
+
+      document.getElementById("inspectorArea").innerHTML = `
+        <div class="lbl">💡 Hướng dẫn</div>
+        <p style="margin:0; font-size:14px; color:#5f6368;">Bấm vào bất kỳ câu nào bên trái để xem nghĩa tiếng Việt chi tiết và các cụm từ/ngữ pháp nổi bật nhé!</p>
+      `;
+    }
+
+    function closeMobileCard() {
+      const oldCard = document.getElementById("mobileInlineCard");
+      if (oldCard) oldCard.remove();
+      document.querySelectorAll(".sent").forEach(el => el.classList.remove("active"));
+    }
+
+    function showDetail(sIdx) {
+      document.querySelectorAll(".sent").forEach((el, i) => el.classList.toggle("active", i === sIdx));
+      const track = tracks[curTrack];
+      const item = track.sentences[sIdx];
+      const hasVocab = item.vocab && item.vocab.length > 0;
+      const vSection = hasVocab
+        ? `<div class="lbl">📚 Cụm từ &amp; Ngữ pháp cần nắm</div>` + item.vocab.map(v => {
+            const parts = v.split(":");
+            return `<div class="vocab-tag">✨ <b>${parts[0]}:</b>${parts.slice(1).join(":")}</div>`;
+          }).join("")
+        : "";
+
+      const formattedVi = item.vi
+        .replace(/\s*—\s*([A-Za-zÀ-ỹ0-9_ .-]{1,25}:)/g, '<br><span class="speaker">$1</span>')
+        .replace(/^((?:\d+\.\s*)?)([A-Za-zÀ-ỹ0-9_ .-]{1,25}:)/, '$1<span class="speaker">$2</span>');
+
+      const innerContent = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <div class="lbl" style="margin-bottom:0;">🇻🇳 Nghĩa tiếng Việt (Câu ${sIdx + 1}/${track.sentences.length})</div>
+          <button class="mini-btn" style="padding:2px 8px;" onclick="closeMobileCard()">✕</button>
+        </div>
+        <div class="vi-txt">${formattedVi}</div>
+        ${vSection}
+        <div class="nav-row">
+          <button class="mini-btn" onclick="showDetail(${sIdx - 1})" ${sIdx === 0 ? "disabled" : ""}>⬅ Câu trước</button>
+          <button class="mini-btn" onclick="showDetail(${sIdx + 1})" ${sIdx === track.sentences.length - 1 ? "disabled" : ""}>Câu sau ➔</button>
+        </div>
+      `;
+
+      document.getElementById("inspectorArea").innerHTML = innerContent;
+
+      const oldCard = document.getElementById("mobileInlineCard");
+      if (oldCard) oldCard.remove();
+      const activeSent = document.getElementById(`s-${sIdx}`);
+      if (activeSent) {
+        if (window.innerWidth > 740) {
+          activeSent.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+        const mCard = document.createElement("div");
+        mCard.id = "mobileInlineCard";
+        mCard.className = "mobile-card";
+        mCard.innerHTML = innerContent;
+        activeSent.insertAdjacentElement("afterend", mCard);
+      }
+    }
+
+    // =========================================================================
+    // INTERACTIVE GRAMMAR QUIZ (20 CÂU MỚI — TỔNG HỢP 5 THÌ + USED TO + GOING TO)
+    // =========================================================================
+    const quizData = [
+      {
+        q: "My sister ______ a photography course at a local art centre at the moment.",
+        opts: ["takes", "is taking", "has taken", "used to take"],
+        ans: 1,
+        exp: "Có cụm dấu hiệu <b>at the moment</b> (hành động đang diễn ra trong giai đoạn hiện tại) ➔ dùng <b>Present Continuous</b> (<i>is taking</i>)."
+      },
+      {
+        q: "Linh ______ to buy a new helmet before the cycling trip next Sunday.",
+        opts: ["is wanting", "wants", "want", "was wanting"],
+        ans: 1,
+        exp: "<b>want</b> là động từ chỉ trạng thái/mong muốn (<i>stative verb</i>), không chia dạng tiếp diễn; chủ ngữ số ít <code>Linh</code> ➔ <b>Present Simple</b> (<i>wants</i>)."
+      },
+      {
+        q: "We ______ coffee in the evening because it keeps us awake.",
+        opts: ["aren't usually drinking", "don't usually drink", "usually don't drinks", "didn't usually drink"],
+        ans: 1,
+        exp: "Có trạng từ tần suất <b>usually</b> diễn tả thói quen hiện tại ➔ <b>Present Simple</b> phủ định. Đặt <i>usually</i> giữa <code>don't</code> và động từ chính nguyên mẫu <code>drink</code>."
+      },
+      {
+        q: "______ your cousins at the music festival last Saturday night?",
+        opts: ["Did", "Was", "Were", "Are"],
+        ans: 2,
+        exp: "Không có động từ thường (chỉ có cụm nơi chốn <code>at the music festival</code>), mốc quá khứ <b>last Saturday night</b> và chủ ngữ số nhiều <code>your cousins</code> ➔ dùng <b>Were</b>."
+      },
+      {
+        q: "______ your brother fixing his motorbike at 5 p.m. yesterday?",
+        opts: ["Did", "Were", "Was", "Does"],
+        ans: 2,
+        exp: "Có động từ <b>V-ing</b> (<i>fixing</i>) tại mốc giờ quá khứ cụ thể (<b>at 5 p.m. yesterday</b>), chủ ngữ số ít <code>your brother</code> ➔ câu hỏi Past Continuous dùng <b>Was</b>."
+      },
+      {
+        q: "My mum was watering the garden while my sister ______ the kitchen.",
+        opts: ["cleaned", "cleans", "was cleaning", "is cleaning"],
+        ans: 2,
+        exp: "Liên từ <b>while</b> nối hai hành động kéo dài xảy ra <b>song song cùng lúc</b> trong quá khứ ➔ cả hai vế đều chia <b>Past Continuous</b> (<i>was cleaning</i>)."
+      },
+      {
+        q: "The students ______ a group discussion when the lights suddenly went out.",
+        opts: ["had", "were having", "have had", "are having"],
+        ans: 1,
+        exp: "Hành động đang diễn ra làm nền (đang thảo luận nhóm ➔ <b>were having</b>) thì hành động ngắn cắt ngang (<i>went out</i> — Past Simple)."
+      },
+      {
+        q: "He parked his scooter, took off his helmet, and ______ into the café.",
+        opts: ["was walking", "walks", "walked", "has walked"],
+        ans: 2,
+        exp: "Chuỗi 3 hành động xảy ra <b>nối tiếp nhau</b> trong quá khứ (đỗ xe ➔ tháo mũ ➔ bước vào quán) ➔ chia đều ở <b>Past Simple</b> (<i>parked – took off – walked</i>)."
+      },
+      {
+        q: "You don't need to wash the dishes. I ______ them already.",
+        opts: ["wash", "have washed", "was washing", "am going to wash"],
+        ans: 1,
+        exp: "Có <b>already</b> và nhấn mạnh <b>kết quả ở hiện tại</b> (bây giờ không cần rửa nữa) ➔ dùng <b>Present Perfect</b> (<i>have washed</i>)."
+      },
+      {
+        q: "What time ______ at the train station last night?",
+        opts: ["have you arrived", "did you arrive", "were you arriving", "do you arrive"],
+        ans: 1,
+        exp: "Câu hỏi <b>What time...?</b> + <b>last night</b> hỏi về thời điểm cụ thể đã kết thúc trong quá khứ ➔ bắt buộc dùng <b>Past Simple</b> (<i>did you arrive</i>)."
+      },
+      {
+        q: "Our neighbours ______ to a bigger apartment in District 2 three months ago.",
+        opts: ["have moved", "moved", "were moving", "move"],
+        ans: 1,
+        exp: "Có mốc thời gian quá khứ đã chốt <b>three months ago</b> ➔ không dùng Present Perfect mà bắt buộc dùng <b>Past Simple</b> (<i>moved</i>)."
+      },
+      {
+        q: "My uncle works in Da Nang now, but he ______ in Singapore for six years.",
+        opts: ["has worked", "is working", "worked", "use to work"],
+        ans: 2,
+        exp: "⚠️ <b>Bẫy 'for six years'!</b> Hiện tại chú ấy làm ở Đà Nẵng rồi nên giai đoạn làm ở Singapore đã <b>chấm dứt hoàn toàn</b> ➔ bắt buộc chia <b>Past Simple</b> (<i>worked</i>)."
+      },
+      {
+        q: "______ a live rock concert in a stadium?",
+        opts: ["Did you ever attend", "Have you ever attended", "Were you ever attending", "Do you ever attend"],
+        ans: 1,
+        exp: "Có <b>ever</b> dùng để hỏi về trải nghiệm từ trước đến nay (không rõ thời điểm) ➔ dùng <b>Present Perfect</b> (<i>Have you ever attended</i>)."
+      },
+      {
+        q: "When I was a teenager, I used to ______ stamps from different countries.",
+        opts: ["collecting", "collected", "collect", "collects"],
+        ans: 2,
+        exp: "Cấu trúc <code>used to + V1</code> diễn tả thói quen trong quá khứ, theo sau luôn là động từ <b>nguyên mẫu</b> ➔ <b>collect</b>."
+      },
+      {
+        q: "______ comic books every afternoon when you were in primary school?",
+        opts: ["Did you used to read", "Used you to read", "Did you use to read", "Were you used to read"],
+        ans: 2,
+        exp: "Câu hỏi với <code>used to</code> phải mượn trợ động từ <b>Did</b> và <b>bỏ -d</b> ở <i>use</i> ➔ <b>Did you use to read</b>."
+      },
+      {
+        q: "My dad didn't use to drink green tea, but he ______ every morning now.",
+        opts: ["is", "do", "does", "did"],
+        ans: 2,
+        exp: "Vế sau tương phản ở hiện tại thay cho động từ thường <i>drinks green tea</i>, chủ ngữ ngôi 3 số ít <code>he</code> ➔ dùng trợ động từ <b>does</b>."
+      },
+      {
+        q: "My little brother used to be afraid of dogs, but he ______ any more.",
+        opts: ["doesn't", "didn't", "isn't", "wasn't"],
+        ans: 2,
+        exp: "Động từ chính ở vế đầu là <b>be</b> (<i>used to be afraid</i>) ➔ vế phủ định hiện tại (<code>any more</code>) dùng phủ định của to be là <b>isn't</b>."
+      },
+      {
+        q: "We ______ abroad this summer because we want to save money.",
+        opts: ["aren't going to travel", "not going to travel", "don't going to travel", "isn't going to travel"],
+        ans: 0,
+        exp: "Cấu trúc phủ định dự định tương lai: <code>S + am/is/are not + going to + V1</code>. Chủ ngữ <code>We</code> số nhiều ➔ <b>aren't going to travel</b>."
+      },
+      {
+        q: "______ your aunt in Hue during the next holiday?",
+        opts: ["Do you going to visit", "Are you going to visit", "Is you going to visit", "Are you go to visit"],
+        ans: 1,
+        exp: "Câu hỏi dự định tương lai gần với <code>be going to</code>: đảo <b>Are</b> lên trước chủ ngữ <code>you</code> + <code>going to + V1</code> ➔ <b>Are you going to visit</b>."
+      },
+      {
+        q: "Watch out! That glass is right on the edge of the table — it ______!",
+        opts: ["falls", "fell", "is going to fall", "used to fall"],
+        ans: 2,
+        exp: "Dự đoán có <b>bằng chứng khách quan ngay trước mắt</b> (cái ly nằm sát mép bàn) ➔ dùng <b>be going to</b> (<i>is going to fall</i>)."
+      }
+    ];
+
+    let qIdx = 0, score = 0;
+
+    function startQuiz() {
+      qIdx = 0;
+      score = 0;
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const item = quizData[qIdx];
+      const pct = Math.round((qIdx / quizData.length) * 100);
+      document.getElementById("quizBox").innerHTML = `
+        <div class="quiz-top">
+          <span>Câu ${qIdx + 1} / ${quizData.length}</span>
+          <span>Điểm: ${score}</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+        <div class="quiz-q">${item.q}</div>
+        <div class="quiz-opts">
+          ${item.opts.map((o, i) => `<button class="q-opt" id="opt-${i}" onclick="pickAnswer(${i})"><b>${String.fromCharCode(65+i)}.</b> ${o}</button>`).join("")}
+        </div>
+        <div class="quiz-fb" id="quizFb"></div>
+        <div style="margin-top:14px; text-align:right; display:none;" id="nextWrap">
+          <button class="start-btn" style="width:auto; padding:10px 22px;" onclick="nextQuestion()">${qIdx === quizData.length - 1 ? "Xem kết quả 🎉" : "Câu tiếp theo ➔"}</button>
+        </div>
+      `;
+    }
+
+    function pickAnswer(choice) {
+      const item = quizData[qIdx];
+      document.querySelectorAll(".q-opt").forEach(b => b.disabled = true);
+      const fb = document.getElementById("quizFb");
+
+      if (choice === item.ans) {
+        score++;
+        document.getElementById(`opt-${choice}`).classList.add("correct");
+        fb.className = "quiz-fb show ok";
+        fb.innerHTML = `✅ <b>Chính xác!</b> ${item.exp}`;
+      } else {
+        document.getElementById(`opt-${choice}`).classList.add("wrong");
+        document.getElementById(`opt-${item.ans}`).classList.add("correct");
+        fb.className = "quiz-fb show err";
+        fb.innerHTML = `❌ <b>Chưa đúng!</b> ${item.exp}`;
+      }
+      document.getElementById("nextWrap").style.display = "block";
+    }
+
+    function nextQuestion() {
+      qIdx++;
+      if (qIdx < quizData.length) {
+        renderQuizQuestion();
+      } else {
+        const pct = Math.round((score / quizData.length) * 100);
+        const msg = pct >= 85 ? "🌟 Quá đỉnh! Bạn nắm rất chắc 5 thì, used to và be going to rồi đó!"
+                  : pct >= 60 ? "👍 Khá tốt rồi! Xem lại bảng tổng hợp ở trên cho mấy câu vừa nhầm nhé!"
+                  : "💪 Đừng lo, lướt lại bảng dấu hiệu 5 thì ở mục 1 rồi làm lại một lượt nữa nha!";
+        document.getElementById("quizBox").innerHTML = `
+          <h3 style="margin:0 0 8px; color:var(--primary); font-size:21px;">🎉 Hoàn thành Grammar Quiz!</h3>
+          <div style="font-size:34px; font-weight:700; color:var(--primary); margin:8px 0;">${score} / ${quizData.length} (${pct}%)</div>
+          <p style="margin:0 0 18px; color:#5f6368; font-size:14.5px;">${msg}</p>
+          <button class="start-btn" onclick="startQuiz()">🔄 Làm lại Quiz</button>
+        `;
+      }
+    }
+
+    // Init
+    selectTrack(0);
+  </script>
+</body>
+</html>
