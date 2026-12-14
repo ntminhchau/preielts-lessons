@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>5 - Hobbies, Leisure &amp; Entertainment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --accent: #b06000;
+    --accent-dark: #8a4900;
+    --soft: #fef7e0;
+    --soft-2: #fffbeb;
+    --border: #f3d27a;
+    --text: #202124;
+    --muted: #5f6368;
+    --ok: #137333;
+    --ok-bg: #e6f4ea;
+    --err: #c5221f;
+    --err-bg: #fce8e6;
+    --blue: #1a73e8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Be Vietnam Pro", "Noto Sans", Arial, sans-serif;
+    background: #ffffff;
+    color: var(--text);
+    line-height: 1.65;
+    padding: 16px 12px 56px;
+    font-size: 15px;
+  }
+  .page { max-width: 980px; margin: 0 auto; }
+
+  /* Page Header (dùng cho Full Page Embed) */
+  .site-header {
+    background: linear-gradient(135deg, #fef7e0 0%, #fff1c2 100%);
+    border: 1.5px solid var(--border);
+    border-left: 6px solid var(--accent);
+    border-radius: 16px;
+    padding: 22px 24px;
+    margin-bottom: 22px;
+  }
+  .site-header h1 {
+    margin: 0 0 6px;
+    font-size: 25px;
+    font-weight: 700;
+    color: #1f2937;
+    line-height: 1.3;
+  }
+  .site-header p {
+    margin: 0;
+    color: #374151;
+    font-size: 14.5px;
+  }
+
+  .card {
+    background: #ffffff;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 20px 22px;
+    margin-bottom: 22px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.025);
+  }
+  .sec-title {
+    margin: 0 0 14px;
+    font-size: 18.5px;
+    font-weight: 700;
+    color: var(--accent-dark);
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--soft);
+  }
+
+  /* Trap / Error Notes */
+  .traps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 12px;
+  }
+  .trap-card {
+    background: var(--soft-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 15px;
+  }
+  .trap-card h3 {
+    margin: 0 0 6px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent-dark);
+  }
+  .trap-card p {
+    margin: 0;
+    font-size: 13.8px;
+    color: #374151;
+  }
+
+  /* Audio bar */
+  .audio-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--soft);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 15px;
+    margin-bottom: 14px;
+  }
+  .audio-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--accent);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 13.5px;
+    padding: 7px 13px;
+    border-radius: 8px;
+  }
+  .audio-link:hover { background: var(--accent-dark); }
+
+  .spk-btn {
+    border: 1px solid var(--border);
+    background: var(--soft);
+    color: var(--accent-dark);
+    border-radius: 999px;
+    padding: 3px 9px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    vertical-align: middle;
+  }
+  .spk-btn:hover { background: #fde68a; }
+
+  /* Vocab groups */
+  .vocab-cat { margin-bottom: 16px; }
+  .vocab-cat:last-child { margin-bottom: 0; }
+  .vocab-cat-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent-dark);
+    background: var(--soft);
+    padding: 6px 12px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+  }
+  .vocab-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 8px;
+  }
+  .v-item {
+    border: 1px solid #eceff1;
+    border-radius: 9px;
+    padding: 8px 11px;
+    background: #fafafa;
+    font-size: 14px;
+  }
+  .v-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-weight: 700;
+    color: #111827;
+  }
+  .v-mean { color: #4b5563; font-size: 13.5px; margin-top: 2px; }
+
+  /* Questions */
+  .tip-note {
+    font-size: 13.5px;
+    color: var(--muted);
+    background: var(--soft-2);
+    border-left: 3px solid var(--accent);
+    padding: 7px 11px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+  }
+  .q-box {
+    border: 1px solid #e5e7eb;
+    border-radius: 11px;
+    padding: 12px 15px;
+    margin-bottom: 11px;
+    background: #fafafa;
+  }
+  .q-prompt { font-weight: 600; color: #111827; margin-bottom: 7px; }
+  .q-subtip {
+    display: block;
+    font-size: 12.8px;
+    color: var(--accent-dark);
+    margin-top: 3px;
+    font-weight: 600;
+  }
+  .inp-sm {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent-dark);
+    width: 150px;
+    background: #ffffff;
+  }
+  .inp-wide {
+    width: 100%;
+    max-width: 480px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 7px 11px;
+    font-size: 14px;
+    font-weight: 600;
+    background: #ffffff;
+  }
+  .opts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .opt-lbl {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #ffffff;
+    border: 1.5px solid #d1d5db;
+    border-radius: 9px;
+    padding: 5px 11px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .opt-lbl input { accent-color: var(--accent); }
+
+  .passage {
+    background: var(--soft-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 14.2px;
+    color: #202124;
+    margin-bottom: 14px;
+  }
+  .passage p { margin: 0 0 8px; }
+  .passage p:last-child { margin-bottom: 0; }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+  .btn-main {
+    background: var(--accent);
+    color: #ffffff;
+    border: none;
+    border-radius: 9px;
+    padding: 9px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-main:hover { background: var(--accent-dark); }
+  .btn-sec {
+    background: #f3f4f6;
+    color: #374151;
+    border: 1px solid #d1d5db;
+    border-radius: 9px;
+    padding: 9px 14px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .score-pill {
+    background: var(--soft);
+    color: var(--accent-dark);
+    font-weight: 700;
+    font-size: 14px;
+    padding: 5px 12px;
+    border-radius: 9px;
+  }
+  .fb {
+    margin-top: 8px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    display: none;
+  }
+  .fb.ok { display: block; background: var(--ok-bg); color: var(--ok); font-weight: 600; }
+  .fb.err { display: block; background: var(--err-bg); color: var(--err); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER TRANG -->
+  <header class="site-header">
+    <h1>5 - Hobbies, Leisure &amp; Entertainment</h1>
+    <p>Từ vựng thể thao – giải trí, cụm từ play/go/do, luyện nghe chép chính tả, đọc hiểu &amp; lưu ý bẫy thường gặp.</p>
+  </header>
+
+  <!-- LỖI SAI CẦN LƯU Ý -->
+  <section class="card">
+    <h2 class="sec-title">Lưu ý các bẫy hay gặp khi làm bài</h2>
+    <div class="traps-grid">
+      <div class="trap-card">
+        <h3>1. Bẫy giới từ (Preposition Trap)</h3>
+        <p>Đọc kỹ giới từ đứng trước chỗ trống. Ví dụ: <em>at the ________</em> đi với <strong>weekend</strong> (<em>at the weekend</em>), không điền <em>countryside</em> (vốn dùng <em>in the countryside</em>).</p>
+      </div>
+      <div class="trap-card">
+        <h3>2. Nghe chép chính tả (Dictation)</h3>
+        <p>Chú ý đại từ &amp; động từ <em>to be</em>: <strong>We're</strong> (dễ nhầm thành <em>Where/Where's</em>), <strong>They're</strong> (dễ nhầm <em>There/There are</em>), và không bỏ sót <em>is/are</em> trong thì tiếp diễn (<em>She's cooking</em>).</p>
+      </div>
+      <div class="trap-card">
+        <h3>3. Giới hạn số từ (Word Limit)</h3>
+        <p>Với đề <em>Write ONE word only</em>, chỉ điền đúng 1 từ khóa cần thiết — không chép cả cụm dài như <em>north of England</em> hay <em>very hot</em>.</p>
+      </div>
+      <div class="trap-card">
+        <h3>4. Định vị sai thông tin (Scanning)</h3>
+        <p>Không dò chữ rồi chọn vội: <em>last summer</em> đi với <em>Spain</em> (không phải <em>England</em>); <em>once in a week</em> = <em>every week</em> (CLB C), khác với <em>once a month</em> (CLB D).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TỪ VỰNG -->
+  <section class="card">
+    <h2 class="sec-title">Từ vựng trọng tâm (Hobbies, Sports &amp; Leisure)</h2>
+    <div class="audio-bar">
+      <span>🎧 <strong>File nghe bài học:</strong> Gắn link file nghe/audio của lớp tại đây (hoặc bấm 🔊 ở từng từ/câu để nghe phát âm).</span>
+      <a class="audio-link" href="#ex4-section">Mở phần Nghe &amp; Chép chính tả ↓</a>
+    </div>
+    <div id="vocabContainer"></div>
+  </section>
+
+  <!-- EXERCISE 1 -->
+  <section class="card">
+    <h2 class="sec-title">Exercise 1: Điền động từ đúng dạng vào câu</h2>
+    <div class="tip-note">Ngân hàng từ: <strong>beats, catch, hit, kicking, lose, play, scores, throwing, win</strong>.</div>
+    <div id="ex1Box"></div>
+    <div class="controls">
+      <button class="btn-main" type="button" onclick="checkEx1()">Chấm Exercise 1</button>
+      <button class="btn-sec" type="button" onclick="resetEx1()">Làm lại</button>
+      <span class="score-pill" id="sc1">Điểm: 0 / 9</span>
+    </div>
+  </section>
+
+  <!-- EXERCISE 2 -->
+  <section class="card">
+    <h2 class="sec-title">Exercise 2: Tìm từ khác loại (Odd one out)</h2>
+    <div class="tip-note">Nhóm chung gợi ý: <em>water sports, team sports, actions used in sports, types of competition, mountain sports, sports equipment</em>.</div>
+    <div id="ex2Box"></div>
+    <div class="controls">
+      <button class="btn-main" type="button" onclick="checkEx2()">Chấm Exercise 2</button>
+      <button class="btn-sec" type="button" onclick="resetEx2()">Làm lại</button>
+      <span class="score-pill" id="sc2">Điểm: 0 / 6</span>
+    </div>
+  </section>
+
+  <!-- EXERCISE 3 -->
+  <section class="card">
+    <h2 class="sec-title">Exercise 3: Đọc thư của Rachel &amp; điền MỘT từ (ONE word only)</h2>
+    <div class="passage">
+      <p>Dear Susie, Thank you for your letter. I'm writing to tell you about the sports I enjoy doing. I like playing tennis and swimming, but my favourite sport is cycling. I got my first bike when I was 8, and I started cycling to school with my sister, Helen, when I was 12. Now my sister goes to a different school, so I ride to school with my friend Laura. At the weekend, I often go cycling in the countryside with my parents and Helen. We cycle all day and take a picnic for lunch. We go cycling in winter and summer, but I prefer cycling in winter because the countryside looks pretty. I like taking photos on my phone of the trees and animals.</p>
+      <p>I also go on cycling holidays with my family. We usually go to the north of England, but last summer, we went to the mountains in the south of Spain. We all enjoyed cycling in the day and going to restaurants in the evenings. It was sometimes difficult to cycle in Spain. It was not difficult to cycle in the mountains because we had mountain bikes, but the weather was very hot, so we got quite tired. I would like to go cycling in Spain again next summer, but my parents want to go cycling in Scotland.</p>
+      <p>I also cycle for my school team. My friend Laura joined the team two years ago, and I joined last year. We race against cyclists from other schools. Last year, I won second prize in the 10km race. I was really happy, but next year I will try to win first prize. In your next letter, please tell me about the sports you like. What is your favourite sport? Are you in a team? Hope to hear from you soon. Best wishes, Rachel</p>
+    </div>
+    <div id="ex3Box"></div>
+    <div class="controls">
+      <button class="btn-main" type="button" onclick="checkEx3()">Chấm Exercise 3</button>
+      <button class="btn-sec" type="button" onclick="resetEx3()">Làm lại</button>
+      <span class="score-pill" id="sc3">Điểm: 0 / 8</span>
+    </div>
+  </section>
+
+  <!-- EXERCISE 4 -->
+  <section class="card" id="ex4-section">
+    <h2 class="sec-title">Exercise 4: Nghe và viết lại câu (Dictation)</h2>
+    <div class="tip-note">Bấm 🔊 để nghe đọc mẫu từng câu (hoặc dùng file nghe của lớp), rồi gõ câu hoàn chỉnh có đủ chủ ngữ + <em>to be</em> + V-ing.</div>
+    <div id="ex4Box"></div>
+    <div class="controls">
+      <button class="btn-main" type="button" onclick="checkEx4()">Chấm Exercise 4</button>
+      <button class="btn-sec" type="button" onclick="resetEx4()">Làm lại</button>
+      <span class="score-pill" id="sc4">Điểm: 0 / 9</span>
+    </div>
+  </section>
+
+  <!-- EXERCISE 5 -->
+  <section class="card">
+    <h2 class="sec-title">Exercise 5: Listening (Peter &amp; Susan)</h2>
+    <div class="tip-note">Nghe kỹ chi tiết và khoảng cách/thời điểm để tránh bẫy nghe loáng thoáng.</div>
+    <div id="ex5Box"></div>
+    <div class="controls">
+      <button class="btn-main" type="button" onclick="checkEx5()">Chấm Exercise 5</button>
+      <button class="btn-sec" type="button" onclick="resetEx5()">Làm lại</button>
+      <span class="score-pill" id="sc5">Điểm: 0 / 6</span>
+    </div>
+  </section>
+
+  <!-- EXERCISE 6 -->
+  <section class="card">
+    <h2 class="sec-title">Exercise 6: Reading – Ghép thông tin với các câu lạc bộ (A–D)</h2>
+    <div class="passage">
+      <p><strong>A. Computer game club:</strong> Meets every Monday and Wednesday at 4:00 p.m. in the small hall. Once a year, we have a 24-hour games meeting.</p>
+      <p><strong>B. Book club:</strong> Meets on the last Thursday of every month between 1:00 p.m. and 2:00 p.m. in the college café. We have many new members this year.</p>
+      <p><strong>C. Photography club:</strong> We meet every week at 3:00 p.m. in the college library, and often go out around the city. We hold a popular photography competition every year and put up the best pictures in the library.</p>
+      <p><strong>D. Cooking club:</strong> We meet once a month in the college kitchen near the big hall. Please see the cooking club poster to find out what food to bring.</p>
+    </div>
+    <div id="ex6Box"></div>
+    <div class="controls">
+      <button class="btn-main" type="button" onclick="checkEx6()">Chấm Exercise 6</button>
+      <button class="btn-sec" type="button" onclick="resetEx6()">Làm lại</button>
+      <span class="score-pill" id="sc6">Điểm: 0 / 8</span>
+    </div>
+  </section>
+
+  <!-- EXERCISE 7 -->
+  <section class="card">
+    <h2 class="sec-title">Exercise 7: Reading True / False (Adam Jones)</h2>
+    <div class="passage">
+      <p>Adam Jones has an unusual hobby for a 15-year-old boy. Most of his friends like playing sports like football and basketball or playing computer games, but Adam prefers to cook. He first became interested in food from watching cookery programs on TV, but he learned how to cook from his father who was a chef in a local Italian restaurant. Now Adam cooks most of the family meals.</p>
+      <p>Adam likes cooking food from all over the world, but especially Italian, Indian and Thai food. Last year he went on holiday to India and Thailand; next year he is going to travel to China. He made his website "Cook with Adam" as part of a school project and now shares recipes, photos and videos. He has a part-time job as a chef at his father's restaurant only at the weekends so he isn't too tired for school. Recently he won first prize in a young people's cooking competition in the UK. In the future, he wants to move to London, have his own cookery show on TV, and travel around the world.</p>
+    </div>
+    <div id="ex7Box"></div>
+    <div class="controls">
+      <button class="btn-main" type="button" onclick="checkEx7()">Chấm Exercise 7</button>
+      <button class="btn-sec" type="button" onclick="resetEx7()">Làm lại</button>
+      <span class="score-pill" id="sc7">Điểm: 0 / 8</span>
+    </div>
+  </section>
+
+</div>
+
+<script>
+function speak(text) {
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-GB";
+  u.rate = 0.9;
+  window.speechSynthesis.speak(u);
+}
+
+const VOCAB_GROUPS = [
+  {
+    title: "1. Sports & Activities",
+    items: [
+      ["athletics /æθˈlet.ɪks/", "Điền kinh"],
+      ["badminton /ˈbæd.mɪn.tən/", "Cầu lông"],
+      ["basketball /ˈbɑː.skɪt.bɔːl/", "Bóng rổ"],
+      ["canoeing /kəˈnuː.ɪŋ/", "Chèo xuồng"],
+      ["cycling /ˈsaɪ.klɪŋ/", "Đạp xe"],
+      ["gymnastics /dʒɪmˈnæs.tɪks/", "Thể dục dụng cụ"],
+      ["hockey /ˈhɒk.i/", "Khúc côn cầu"],
+      ["ice skating", "Trượt băng"],
+      ["karate /kəˈrɑː.ti/", "Võ karate"],
+      ["roller skating", "Trượt patin"],
+      ["rugby /ˈrʌɡ.bi/", "Bóng bầu dục"],
+      ["sailing /ˈseɪ.lɪŋ/", "Đi thuyền buồm"],
+      ["skateboarding", "Trượt ván"],
+      ["skiing /ˈskiː.ɪŋ/", "Trượt tuyết"],
+      ["table tennis", "Bóng bàn"],
+      ["volleyball", "Bóng chuyền"],
+      ["windsurfing", "Lướt ván buồm"],
+      ["white water rafting", "Chèo thuyền vượt thác"],
+      ["mountain climbing", "Leo núi"]
+    ]
+  },
+  {
+    title: "2. Play / Go / Do Collocations",
+    items: [
+      ["play + ball/team sports", "play football, play hockey, play tennis"],
+      ["go + -ing activities", "go cycling, go hiking, go snowboarding, go shopping"],
+      ["do + martial arts/solo", "do yoga, do judo, do karate"]
+    ]
+  },
+  {
+    title: "3. Action Verbs, Equipment & Useful Phrases",
+    items: [
+      ["catch / throw / kick / hit", "Bắt / ném / đá / đánh (bóng)"],
+      ["score a goal", "Ghi bàn"],
+      ["win / beat >< lose", "Thắng / đánh bại >< Thua"],
+      ["racket / bat / stick / glove", "Vợt / gậy bóng chày-bóng bàn / gậy hockey / găng tay"],
+      ["get fit / relax your mind", "Giữ dáng, rèn sức khỏe / thư giãn đầu óc"],
+      ["exhausted / fit / scary", "Kiệt sức / cân đối khỏe mạnh / đáng sợ"],
+      ["chef / recipe / dessert", "Đầu bếp chuyên nghiệp / công thức nấu ăn / món tráng miệng"]
+    ]
+  }
+];
+
+function renderVocab() {
+  document.getElementById("vocabContainer").innerHTML = VOCAB_GROUPS.map(g => `
+    <div class="vocab-cat">
+      <div class="vocab-cat-title">${g.title}</div>
+      <div class="vocab-list">
+        ${g.items.map(([en, vi]) => {
+          const cleanSpeak = en.split("/")[0].replace(/\+.*$/, "").trim();
+          return `
+            <div class="v-item">
+              <div class="v-head">
+                <span>${en}</span>
+                <button class="spk-btn" type="button" onclick="speak('${cleanSpeak.replace(/'/g, "\\'")}')">🔊</button>
+              </div>
+              <div class="v-mean">${vi}</div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+    </div>
+  `).join("");
+}
+
+const EX1 = [
+  { id: 1, b: "I'm playing in a tennis tournament tomorrow. I hope I", a: "some of my matches.", ans: ["win"], exp: "Hy vọng thắng (win) một vài trận đấu." },
+  { id: 2, b: "Our school football team is not doing well this term. Every team that we play against", a: "us.", ans: ["beats"], exp: "Chủ ngữ số ít 'Every team' → beats (đánh bại)." },
+  { id: 3, b: "I really want to learn how to", a: "baseball but it's not a popular sport in Britain.", ans: ["play"], exp: "Sau 'to' dùng động từ nguyên mẫu: play baseball." },
+  { id: 4, b: "It is quite difficult to learn how to", a: "the ball with the racket when you start playing tennis.", ans: ["hit"], exp: "Dùng vợt đánh bóng: hit the ball." },
+  { id: 5, b: "When you", a: "a sports match, it's important to learn from your mistakes and do better next time.", ans: ["lose"], exp: "Khi thua (lose) trận đấu thì rút kinh nghiệm." },
+  { id: 6, b: "In rugby, players usually pass the ball to each other by", a: "it.", ans: ["throwing"], exp: "Sau giới từ 'by' dùng V-ing: throwing." },
+  { id: 7, b: "In football, players cannot hold the ball - they must move it by", a: "it with their feet.", ans: ["kicking"], exp: "Sau 'by' dùng V-ing: kicking (đá)." },
+  { id: 8, b: "In baseball, players wear a special glove on their hand to help them", a: "the ball.", ans: ["catch"], exp: "Đeo găng để bắt bóng: catch." },
+  { id: 9, b: "In football, the team that", a: "the most goals is the winner.", ans: ["scores"], exp: "Ghi bàn: score goals (chủ ngữ số ít → scores)." }
+];
+
+const EX2 = [
+  { id: 1, q: "1. sailing · swimming · tennis · canoeing · windsurfing", ans: "tennis", exp: "Khác loại: tennis. Nhóm còn lại là water sports (thể thao dưới nước)." },
+  { id: 2, q: "2. football · rugby · cricket · athletics · baseball", ans: "athletics", exp: "Khác loại: athletics. Nhóm còn lại là team sports (thể thao đồng đội)." },
+  { id: 3, q: "3. catch · hit · kick · lose · run", ans: "lose", exp: "Khác loại: lose. Nhóm còn lại là actions used in sports (hành động trong thể thao)." },
+  { id: 4, q: "4. match · game · tournament · race · judo", ans: "judo", exp: "Khác loại: judo. Nhóm còn lại là types of competition (loại hình thi đấu)." },
+  { id: 5, q: "5. boxing · skiing · climbing · hiking · snowboarding", ans: "boxing", exp: "Khác loại: boxing. Nhóm còn lại là mountain sports (thể thao trên núi)." },
+  { id: 6, q: "6. ball · winner · bat · racket · stick", ans: "winner", exp: "Khác loại: winner. Nhóm còn lại là sports equipment (dụng cụ thể thao)." }
+];
+const EX2_OPTS = ["tennis", "athletics", "lose", "judo", "boxing", "winner"];
+
+const EX3 = [
+  { id: 1, b: "Rachel's favourite sport is", a: ".", ans: ["cycling"], tip: "ONE word only", exp: "Dẫn chứng: 'my favourite sport is cycling' → cycling." },
+  { id: 2, b: "She got her first bike when she was", a: ".", ans: ["8", "eight"], tip: "ONE word/number only", exp: "Dẫn chứng: 'when I was 8' → 8 / eight." },
+  { id: 3, b: "She often goes cycling with her parents at the", a: ".", ans: ["weekend"], tip: "Bẫy giới từ: 'at the ___' (không dùng 'countryside')", exp: "Bẫy giới từ: 'at the weekend' (countryside đi với 'in the')." },
+  { id: 4, b: "In the summer, Rachel's family normally go cycling in", a: ".", ans: ["spain"], tip: "Bẫy định vị: phân biệt 'usually' vs 'last summer'", exp: "Dẫn chứng: 'last summer, we went to the mountains in the south of Spain' → Spain." },
+  { id: 5, b: "It was sometimes difficult to cycle in Spain because it was", a: ".", ans: ["hot"], tip: "ONE word only (không chép 'very hot')", exp: "Chỉ điền 1 từ: hot (không chép cả cụm 'very hot')." },
+  { id: 6, b: "She is on the cycling", a: "at school.", ans: ["team"], tip: "ONE word only", exp: "Dẫn chứng: 'cycle for my school team' → team." },
+  { id: 7, b: "Rachel would like to know about the", a: "Susie likes.", ans: ["sports", "sport"], tip: "ONE word only", exp: "Dẫn chứng: 'tell me about the sports you like' → sports." },
+  { id: 8, b: "She would also like to know if Susie is in a", a: ".", ans: ["team"], tip: "ONE word only", exp: "Dẫn chứng: 'Are you in a team?' → team." }
+];
+
+const EX4 = [
+  { id: 1, sent: "We're doing karate.", tip: "Cẩn thận nghe nhầm 'We're' thành 'Where/Where's' hoặc thiếu 'are'" },
+  { id: 2, sent: "They're cycling in the country.", tip: "Cẩn thận nghe nhầm 'They're' thành 'There/There are'" },
+  { id: 3, sent: "He's skiing in the mountains.", tip: "Nhớ đủ 'He's / He is + V-ing'" },
+  { id: 4, sent: "They're playing basketball in the park.", tip: "Chú ý đủ 'They're / They are + playing'" },
+  { id: 5, sent: "We're canoeing on the river.", tip: "Chú ý giới từ 'on the river' & đủ 'We're'" },
+  { id: 6, sent: "They're hiking in the mountains.", tip: "Chú ý đủ 'They're / They are + hiking'" },
+  { id: 7, sent: "She's cooking in the kitchen.", tip: "Không viết thiếu to be ('she cooking' là sai ngữ pháp)" },
+  { id: 8, sent: "They're sailing on the sea.", tip: "Chú ý đủ 'They're / They are + sailing'" },
+  { id: 9, sent: "We're shopping in the supermarket.", tip: "Chú ý đủ 'We're / We are + shopping'" }
+];
+
+const EX5 = [
+  { id: 1, q: "1. Peter and his friend are staying at", opts: ["a guest house", "a hotel", "the activity center"], ans: "a guest house", exp: "Peter ở 'a guest house' gần trung tâm hoạt động (không phải ở ngay trung tâm)." },
+  { id: 2, q: "2. Peter says the food's", opts: ["great", "not very good", "very good"], ans: "not very good", exp: "Peter nói: 'the food’s not very good!'." },
+  { id: 3, q: "3. At the moment Peter is", opts: ["cooking", "hiking", "resting"], ans: "resting", exp: "Peter nói: 'At the moment I’m resting because I’m exhausted.'." },
+  { id: 4, q: "4. Peter says he's tired because", opts: ["he's doing too many activities", "he's not really fit", "he's not sleeping enough"], ans: "he's not really fit", exp: "Bẫy hay sai: nguyên nhân cốt lõi Peter mệt là 'I’m not really fit!'." },
+  { id: 5, q: "5. The activity center is close to", opts: ["a big river", "a lake", "the sea"], ans: "a lake", exp: "Bẫy khoảng cách: sông lớn cách ~20km, còn hồ nằm ngay gần ('there’s a lake nearby')." },
+  { id: 6, q: "6. Peter and his friend are not going cycling because", opts: ["They can do it at home", "They don't have mountain bikes", "They don't like it"], ans: "They can do it at home", exp: "Peter nói: 'we can do it at home'." }
+];
+
+const EX6 = [
+  { id: 1, q: "1. This club meets once in a week.", ans: "C", exp: "Bẫy định vị: 'once in a week' = 'every week' → CLB C (khác CLB D 'once a month')." },
+  { id: 2, q: "2. This club meets in a café.", ans: "B", exp: "CLB B họp ở 'in the college café'." },
+  { id: 3, q: "3. People need to bring food to this club.", ans: "D", exp: "CLB D có ghi chú xem poster để biết mang theo đồ ăn gì." },
+  { id: 4, q: "4. This club has a competition every year.", ans: "C", exp: "CLB C tổ chức cuộc thi nhiếp ảnh mỗi năm ('every year')." },
+  { id: 5, q: "5. This club meets twice a week.", ans: "A", exp: "CLB A họp thứ Hai & thứ Tư ('every Monday and Wednesday' = 2 lần/tuần)." },
+  { id: 6, q: "6. Once a year, this club has an event which lasts a whole day.", ans: "A", exp: "CLB A có sự kiện kéo dài 24 giờ ('24-hour games meeting' = cả ngày)." },
+  { id: 7, q: "7. There are a lot of new people in this club.", ans: "B", exp: "CLB B có 'many new members this year'." },
+  { id: 8, q: "8. This club meets near the big hall.", ans: "D", exp: "CLB D họp ở bếp gần hội trường lớn ('near the big hall')." }
+];
+const CLUBS = ["A", "B", "C", "D"];
+
+const EX7 = [
+  { id: 1, q: "1. Adam likes cooking more than playing football.", ans: "True", exp: "True: Adam 'prefers to cook' hơn chơi thể thao/game." },
+  { id: 2, q: "2. Adam learned how to cook from watching programs on television.", ans: "False", exp: "False: cậu ấy có hứng thú từ TV nhưng học nấu ăn từ bố." },
+  { id: 3, q: "3. Adam now cooks most of his family's meals.", ans: "True", exp: "True: hiện tại Adam nấu hầu hết bữa ăn cho gia đình." },
+  { id: 4, q: "4. Adam only likes cooking Italian, Indian or Thai food.", ans: "False", exp: "False: thích đồ ăn khắp thế giới, 'especially' (đặc biệt là) 3 món này, không phải 'only'." },
+  { id: 5, q: "5. Adam went to China with his family last year.", ans: "False", exp: "False: năm ngoái đi Ấn Độ & Thái Lan; năm tới mới đi Trung Quốc." },
+  { id: 6, q: "6. Adam made his website for a school project.", ans: "True", exp: "True: làm website ban đầu như một dự án ở trường." },
+  { id: 7, q: "7. Adam's father allows him to work at the restaurant on any night of the week.", ans: "False", exp: "False: bố chỉ cho làm cuối tuần ('only at the weekends')." },
+  { id: 8, q: "8. Adam now has his own cookery show on television.", ans: "False", exp: "False: đó là mong muốn trong tương lai ('In the future'), hiện tại chưa có." }
+];
+
+function renderAll() {
+  renderVocab();
+
+  document.getElementById("ex1Box").innerHTML = EX1.map(x => `
+    <div class="q-box">
+      <div class="q-prompt">${x.id}. ${x.b} <input class="inp-sm" id="e1_${x.id}" type="text" placeholder="verb..." /> ${x.a}</div>
+      <div class="fb" id="f1_${x.id}"></div>
+    </div>
+  `).join("");
+
+  document.getElementById("ex2Box").innerHTML = EX2.map(x => `
+    <div class="q-box">
+      <div class="q-prompt">${x.q}</div>
+      <div class="opts">${EX2_OPTS.map(o => `<label class="opt-lbl"><input type="radio" name="e2_${x.id}" value="${o}" /><span>${o}</span></label>`).join("")}</div>
+      <div class="fb" id="f2_${x.id}"></div>
+    </div>
+  `).join("");
+
+  document.getElementById("ex3Box").innerHTML = EX3.map(x => `
+    <div class="q-box">
+      <div class="q-prompt">${x.id}. ${x.b} <input class="inp-sm" id="e3_${x.id}" type="text" placeholder="1 word..." /> ${x.a}<span class="q-subtip">💡 ${x.tip}</span></div>
+      <div class="fb" id="f3_${x.id}"></div>
+    </div>
+  `).join("");
+
+  document.getElementById("ex4Box").innerHTML = EX4.map(x => `
+    <div class="q-box">
+      <div class="q-prompt">${x.id}. <button class="spk-btn" type="button" onclick="speak('${x.sent.replace(/'/g, "\\'")}')">🔊 Nghe câu</button><span class="q-subtip">💡 ${x.tip}</span></div>
+      <input class="inp-wide" id="e4_${x.id}" type="text" placeholder="Gõ lại câu đầy đủ..." />
+      <div class="fb" id="f4_${x.id}"></div>
+    </div>
+  `).join("");
+
+  document.getElementById("ex5Box").innerHTML = EX5.map(x => `
+    <div class="q-box">
+      <div class="q-prompt">${x.q}</div>
+      <div class="opts">${x.opts.map(o => `<label class="opt-lbl"><input type="radio" name="e5_${x.id}" value="${o}" /><span>${o}</span></label>`).join("")}</div>
+      <div class="fb" id="f5_${x.id}"></div>
+    </div>
+  `).join("");
+
+  document.getElementById("ex6Box").innerHTML = EX6.map(x => `
+    <div class="q-box">
+      <div class="q-prompt">${x.q}</div>
+      <div class="opts">${CLUBS.map(c => `<label class="opt-lbl"><input type="radio" name="e6_${x.id}" value="${c}" /><span>Club ${c}</span></label>`).join("")}</div>
+      <div class="fb" id="f6_${x.id}"></div>
+    </div>
+  `).join("");
+
+  document.getElementById("ex7Box").innerHTML = EX7.map(x => `
+    <div class="q-box">
+      <div class="q-prompt">${x.q}</div>
+      <div class="opts">${["True", "False"].map(t => `<label class="opt-lbl"><input type="radio" name="e7_${x.id}" value="${t}" /><span>${t}</span></label>`).join("")}</div>
+      <div class="fb" id="f7_${x.id}"></div>
+    </div>
+  `).join("");
+}
+
+function setFb(el, ok, msg) {
+  el.className = "fb " + (ok ? "ok" : "err");
+  el.textContent = msg;
+}
+
+function checkEx1() {
+  let s = 0;
+  EX1.forEach(x => {
+    const v = (document.getElementById("e1_" + x.id).value || "").trim().toLowerCase();
+    const fb = document.getElementById("f1_" + x.id);
+    if (x.ans.includes(v)) { s++; setFb(fb, true, "Đúng! " + x.exp); }
+    else setFb(fb, false, `Đáp án: ${x.ans[0]}. ` + x.exp);
+  });
+  document.getElementById("sc1").textContent = `Điểm: ${s} / ${EX1.length}`;
+}
+function resetEx1() {
+  EX1.forEach(x => { document.getElementById("e1_" + x.id).value = ""; document.getElementById("f1_" + x.id).className = "fb"; });
+  document.getElementById("sc1").textContent = `Điểm: 0 / ${EX1.length}`;
+}
+
+function checkEx2() {
+  let s = 0;
+  EX2.forEach(x => {
+    const ch = document.querySelector(`input[name="e2_${x.id}"]:checked`);
+    const fb = document.getElementById("f2_" + x.id);
+    if (ch && ch.value === x.ans) { s++; setFb(fb, true, "Đúng! " + x.exp); }
+    else setFb(fb, false, `Đáp án: ${x.ans}. ` + x.exp);
+  });
+  document.getElementById("sc2").textContent = `Điểm: ${s} / ${EX2.length}`;
+}
+function resetEx2() {
+  EX2.forEach(x => { document.querySelectorAll(`input[name="e2_${x.id}"]`).forEach(r => r.checked = false); document.getElementById("f2_" + x.id).className = "fb"; });
+  document.getElementById("sc2").textContent = `Điểm: 0 / ${EX2.length}`;
+}
+
+function checkEx3() {
+  let s = 0;
+  EX3.forEach(x => {
+    const v = (document.getElementById("e3_" + x.id).value || "").trim().toLowerCase();
+    const fb = document.getElementById("f3_" + x.id);
+    if (x.ans.includes(v)) { s++; setFb(fb, true, "Đúng! " + x.exp); }
+    else setFb(fb, false, `Đáp án (1 từ): ${x.ans[0]}. ` + x.exp);
+  });
+  document.getElementById("sc3").textContent = `Điểm: ${s} / ${EX3.length}`;
+}
+function resetEx3() {
+  EX3.forEach(x => { document.getElementById("e3_" + x.id).value = ""; document.getElementById("f3_" + x.id).className = "fb"; });
+  document.getElementById("sc3").textContent = `Điểm: 0 / ${EX3.length}`;
+}
+
+function normSent(str) {
+  return str.toLowerCase().replace(/[.,!?]/g, "").replace(/\s+/g, " ").trim();
+}
+function checkEx4() {
+  let s = 0;
+  EX4.forEach(x => {
+    const v = normSent(document.getElementById("e4_" + x.id).value || "");
+    const target = normSent(x.sent);
+    const fb = document.getElementById("f4_" + x.id);
+    if (v === target) { s++; setFb(fb, true, "Chính xác: " + x.sent); }
+    else setFb(fb, false, `Câu chuẩn: "${x.sent}" — ${x.tip}`);
+  });
+  document.getElementById("sc4").textContent = `Điểm: ${s} / ${EX4.length}`;
+}
+function resetEx4() {
+  EX4.forEach(x => { document.getElementById("e4_" + x.id).value = ""; document.getElementById("f4_" + x.id).className = "fb"; });
+  document.getElementById("sc4").textContent = `Điểm: 0 / ${EX4.length}`;
+}
+
+function checkEx5() {
+  let s = 0;
+  EX5.forEach(x => {
+    const ch = document.querySelector(`input[name="e5_${x.id}"]:checked`);
+    const fb = document.getElementById("f5_" + x.id);
+    if (ch && ch.value === x.ans) { s++; setFb(fb, true, "Đúng! " + x.exp); }
+    else setFb(fb, false, `Đáp án: ${x.ans}. ` + x.exp);
+  });
+  document.getElementById("sc5").textContent = `Điểm: ${s} / ${EX5.length}`;
+}
+function resetEx5() {
+  EX5.forEach(x => { document.querySelectorAll(`input[name="e5_${x.id}"]`).forEach(r => r.checked = false); document.getElementById("f5_" + x.id).className = "fb"; });
+  document.getElementById("sc5").textContent = `Điểm: 0 / ${EX5.length}`;
+}
+
+function checkEx6() {
+  let s = 0;
+  EX6.forEach(x => {
+    const ch = document.querySelector(`input[name="e6_${x.id}"]:checked`);
+    const fb = document.getElementById("f6_" + x.id);
+    if (ch && ch.value === x.ans) { s++; setFb(fb, true, "Đúng! " + x.exp); }
+    else setFb(fb, false, `Đáp án: Club ${x.ans}. ` + x.exp);
+  });
+  document.getElementById("sc6").textContent = `Điểm: ${s} / ${EX6.length}`;
+}
+function resetEx6() {
+  EX6.forEach(x => { document.querySelectorAll(`input[name="e6_${x.id}"]`).forEach(r => r.checked = false); document.getElementById("f6_" + x.id).className = "fb"; });
+  document.getElementById("sc6").textContent = `Điểm: 0 / ${EX6.length}`;
+}
+
+function checkEx7() {
+  let s = 0;
+  EX7.forEach(x => {
+    const ch = document.querySelector(`input[name="e7_${x.id}"]:checked`);
+    const fb = document.getElementById("f7_" + x.id);
+    if (ch && ch.value === x.ans) { s++; setFb(fb, true, "Đúng! " + x.exp); }
+    else setFb(fb, false, `Đáp án: ${x.ans}. ` + x.exp);
+  });
+  document.getElementById("sc7").textContent = `Điểm: ${s} / ${EX7.length}`;
+}
+function resetEx7() {
+  EX7.forEach(x => { document.querySelectorAll(`input[name="e7_${x.id}"]`).forEach(r => r.checked = false); document.getElementById("f7_" + x.id).className = "fb"; });
+  document.getElementById("sc7").textContent = `Điểm: 0 / ${EX7.length}`;
+}
+
+renderAll();
+</script>
+</body>
+</html>
