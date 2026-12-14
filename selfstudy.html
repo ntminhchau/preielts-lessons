@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Self-Study Guide – Pre-IELTS Corner</title>
+<style>
+  :root {
+    --primary: #1a73e8;
+    --primary-dark: #1557b0;
+    --amber: #b06000;
+    --amber-bg: #fef7e0;
+    --amber-border: #f3d27a;
+    --green: #137333;
+    --green-bg: #e6f4ea;
+    --purple: #6a1b9a;
+    --purple-bg: #f3e5f5;
+    --red: #a61c00;
+    --red-bg: #fce8e6;
+    --text: #202124;
+    --muted: #5f6368;
+    --border: #e5e7eb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #ffffff;
+    color: var(--text);
+    line-height: 1.6;
+    padding: 16px 12px 48px;
+    font-size: 15px;
+  }
+  .container { max-width: 960px; margin: 0 auto; }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #eef4ff 0%, #fef7e0 100%);
+    border: 1.5px solid #d2e3fc;
+    border-left: 6px solid var(--primary);
+    border-radius: 16px;
+    padding: 20px 24px;
+    margin-bottom: 22px;
+  }
+  .hero h1 {
+    margin: 0 0 6px;
+    font-size: 24px;
+    font-weight: 800;
+    color: #1f2937;
+  }
+  .hero p { margin: 0; color: #374151; font-size: 15px; }
+
+  /* Section */
+  .section {
+    background: #ffffff;
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 22px;
+    margin-bottom: 22px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.025);
+  }
+  .sec-title {
+    margin: 0 0 14px;
+    font-size: 18.5px;
+    font-weight: 800;
+    color: #1f2937;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Must-have cards */
+  .must-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+  }
+  .must-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: var(--amber-bg);
+    border: 1.5px solid var(--amber-border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    text-decoration: none;
+    color: var(--text);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .must-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(176, 96, 0, 0.12);
+  }
+  .must-badge {
+    display: inline-block;
+    width: fit-content;
+    font-size: 11.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    background: var(--amber);
+    color: #ffffff;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .must-card h3 {
+    margin: 0 0 6px;
+    font-size: 16px;
+    font-weight: 800;
+    color: #7c4200;
+  }
+  .must-card p {
+    margin: 0 0 10px;
+    font-size: 13.5px;
+    color: #4b5563;
+  }
+  .must-link {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--amber);
+  }
+
+  /* Level Tabs */
+  .tab-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+    background: #f3f4f6;
+    padding: 6px;
+    border-radius: 12px;
+  }
+  .tab-btn {
+    flex: 1;
+    min-width: 200px;
+    border: none;
+    background: transparent;
+    padding: 10px 16px;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 800;
+    color: #4b5563;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(26, 115, 232, 0.25);
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Skill Rows */
+  .skill-row {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    background: #fafafa;
+  }
+  .skill-row:last-child { margin-bottom: 0; }
+  .skill-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .skill-pill {
+    font-size: 12.5px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .sp-gram { background: var(--red-bg); color: var(--red); }
+  .sp-vocab { background: #e8f0fe; color: var(--primary); }
+  .sp-list { background: var(--purple-bg); color: var(--purple); }
+  .sp-read { background: var(--green-bg); color: var(--green); }
+  .sp-mix { background: var(--amber-bg); color: var(--amber); }
+
+  .book-list { display: flex; flex-direction: column; gap: 8px; }
+  .book-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 9px;
+    padding: 9px 12px;
+  }
+  .book-name { font-weight: 700; color: #1f2937; font-size: 14.5px; }
+  .book-note { font-size: 13px; color: var(--muted); display: block; font-weight: 400; }
+  .btn-group { display: flex; flex-wrap: wrap; gap: 6px; }
+  .res-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 7px;
+    text-decoration: none;
+    transition: opacity 0.15s;
+  }
+  .res-btn:hover { opacity: 0.88; }
+  .btn-drive { background: #e8f0fe; color: var(--primary-dark); border: 1px solid #bfd7fe; }
+  .btn-flip { background: var(--green-bg); color: var(--green); border: 1px solid #b7e1cd; }
+  .btn-audio { background: var(--purple-bg); color: var(--purple); border: 1px solid #e1bee7; }
+
+  /* Tips Grid */
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 14px;
+  }
+  .tip-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 15px 16px;
+    background: #fafafa;
+  }
+  .tip-card h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    font-weight: 800;
+    color: #1f2937;
+  }
+  .tip-card ul, .tip-card ol {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 14px;
+    color: #374151;
+  }
+  .tip-card li { margin-bottom: 6px; }
+  .tip-card a { color: var(--primary); font-weight: 700; text-decoration: none; }
+  .tip-card a:hover { text-decoration: underline; }
+
+  /* Footer Note */
+  .callout {
+    background: var(--green-bg);
+    border: 1px solid #b7e1cd;
+    border-left: 5px solid var(--green);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 14.5px;
+    color: #14532d;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1>📚 Lộ trình &amp; Tài liệu Tự học (Self-Study Guide)</h1>
+    <p>Tổng hợp toàn bộ tài liệu học trên lớp, kho sách tự học theo trình độ A1–A2 và phương pháp luyện tập hiệu quả.</p>
+  </div>
+
+  <!-- KHỐI 1: TÀI LIỆU BẮT BUỘC -->
+  <div class="section">
+    <h2 class="sec-title">1. Tài liệu &amp; kênh học bắt buộc</h2>
+    <div class="must-grid">
+      <a class="must-card" href="https://drive.google.com/drive/folders/1dGAImjpg8HOZjmvzOfd74j9722pVowU6?usp=sharing" target="_blank" rel="noopener noreferrer">
+        <div>
+          <span class="must-badge">Bắt buộc 1</span>
+          <h3>Tài liệu học trong lớp (Lớp PRE)</h3>
+          <p>File bài học, handout và tài liệu chính thức sử dụng xuyên suốt các buổi học trên lớp.</p>
+        </div>
+        <span class="must-link">Mở thư mục Google Drive ➔</span>
+      </a>
+
+      <a class="must-card" href="https://drive.google.com/drive/folders/1WKMvPGnII61jInrwB_e3dYKSHeIGKQa5" target="_blank" rel="noopener noreferrer">
+        <div>
+          <span class="must-badge">Bắt buộc 2</span>
+          <h3>35 Video hướng dẫn Writing</h3>
+          <p>Chuỗi video hướng dẫn chi tiết cách viết từng dạng đề IELTS Writing từ cơ bản.</p>
+        </div>
+        <span class="must-link">Xem kho video trên Drive ➔</span>
+      </a>
+
+      <a class="must-card" href="https://sites.google.com/view/hwfeedback/" target="_top">
+        <div>
+          <span class="must-badge">Bắt buộc 3</span>
+          <h3>Trang giải thích Homework &amp; Từ vựng</h3>
+          <p>Đáp án chi tiết bài tập về nhà, danh sách từ vựng, transcript bài nghe và bài luyện thêm.</p>
+        </div>
+        <span class="must-link">Về trang chủ Pre-IELTS Corner ➔</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- KHỐI 2: TÀI LIỆU TỰ HỌC THEO LEVEL -->
+  <div class="section">
+    <h2 class="sec-title">2. Kho sách tự học theo trình độ (Chọn Level của bạn)</h2>
+    <div class="tab-bar">
+      <button class="tab-btn active" type="button" onclick="switchTab('a1', this)">🌱 Tài liệu tự học Level A1</button>
+      <button class="tab-btn" type="button" onclick="switchTab('a2', this)">🚀 Tài liệu tự học Level A2</button>
+    </div>
+
+    <!-- TAB A1 -->
+    <div id="tab-a1" class="tab-panel active">
+      <div class="skill-row">
+        <div class="skill-header"><span class="skill-pill sp-gram">Grammar</span></div>
+        <div class="book-list">
+          <div class="book-item">
+            <div>
+              <span class="book-name">Essential Grammar in Use</span>
+              <span class="book-note">Ngữ pháp nền tảng dễ hiểu, có bản sách tương tác kèm đáp án.</span>
+            </div>
+            <div class="btn-group">
+              <a class="res-btn btn-drive" href="https://drive.google.com/file/d/1i1KdWbzLHHS_egECJcdaf6pIG74alN9b/view?usp=drive_link" target="_blank" rel="noopener noreferrer">📄 PDF Drive</a>
+              <a class="res-btn btn-flip" href="https://online.flipbuilder.com/sdtta/dtfu/" target="_blank" rel="noopener noreferrer">📖 Flipbook tương tác</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-row">
+        <div class="skill-header"><span class="skill-pill sp-vocab">Vocabulary</span></div>
+        <div class="book-list">
+          <div class="book-item">
+            <div><span class="book-name">English Vocabulary in Use Elementary (3rd ed)</span></div>
+            <div class="btn-group">
+              <a class="res-btn btn-drive" href="https://drive.google.com/file/d/1ZJC61T9G9dw8d1ikn988vFkknjKc1ucL/view?usp=drive_link" target="_blank" rel="noopener noreferrer">📄 PDF Drive</a>
+            </div>
+          </div>
+          <div class="book-item">
+            <div><span class="book-name">Test Your Vocabulary 1 – Elementary</span></div>
+            <div class="btn-group">
+              <a class="res-btn btn-drive" href="https://drive.google.com/file/d/1z7ICX3R_ww60NGPP_HIOon_9kDl0bGJ4/view?usp=sharing" target="_blank" rel="noopener noreferrer">📄 PDF Bài test</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-row">
+        <div class="skill-header"><span class="skill-pill sp-list">Listening</span></div>
+        <div class="book-list">
+          <div class="book-item">
+            <div>
+              <span class="book-name">Tactics for Listening – Basic (3rd ed)</span>
+              <span class="book-note">Có đầy đủ file PDF + MP3 hoặc dùng bản Flipbook tích hợp sẵn audio &amp; đáp án.</span>
+            </div>
+            <div class="btn-group">
+              <a class="res-btn btn-drive" href="https://drive.google.com/drive/folders/1HD01X2rgAxjUbxeiJNvXU2qYimD6b1zc?usp=drive_link" target="_blank" rel="noopener noreferrer">📁 PDF + MP3</a>
+              <a class="res-btn btn-flip" href="https://online.flipbuilder.com/sdtta/fpva/mobile/index.html#p=12" target="_blank" rel="noopener noreferrer">🎧 Flipbook có Audio</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-row">
+        <div class="skill-header"><span class="skill-pill sp-mix">Tổng hợp 4 kỹ năng (Reading + Listening + Grammar + Vocab)</span></div>
+        <div class="book-list">
+          <div class="book-item">
+            <div>
+              <span class="book-name">Mindset Foundation Exercises</span>
+              <span class="book-note">Làm phần file bài tập theo từng Unit (tên file dạng <strong>UNIT_Student</strong>).</span>
+            </div>
+            <div class="btn-group">
+              <a class="res-btn btn-drive" href="https://drive.google.com/drive/folders/10HlVqIt3aDxqldWtur3HnmtnmXPP3Tsf?usp=drive_link" target="_blank" rel="noopener noreferrer">📁 Mở Folder Bài tập</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB A2 -->
+    <div id="tab-a2" class="tab-panel">
+      <div class="skill-row">
+        <div class="skill-header"><span class="skill-pill sp-gram">Grammar</span></div>
+        <div class="book-list">
+          <div class="book-item">
+            <div>
+              <span class="book-name">Essential Grammar in Use (giống A1)</span>
+              <span class="book-note">Ôn chắc lại các chủ điểm cơ bản nếu chưa vững.</span>
+            </div>
+            <div class="btn-group">
+              <a class="res-btn btn-drive" href="https://drive.google.com/file/d/1i1KdWbzLHHS_egECJcdaf6pIG74alN9b/view?usp=drive_link" target="_blank" rel="noopener noreferrer">📄 PDF Drive</a>
+              <a class="res-btn btn-flip" href="https://online.flipbuilder.com/sdtta/dtfu/" target="_blank" rel="noopener noreferrer">📖 Flipbook</a>
+            </div>
+          </div>
+          <div class="book-item">
+            <div><span class="book-name">Cambridge Grammar for IELTS</span></div>
+            <div class="btn-group">
+              <a class="res-btn btn-drive" href="https://drive.google.com/file/d/1fk3mWIlosnPT1ELt4hZaPAzkpLFz5ZQ4/view?usp=sharing" target="_blank" rel="noopener noreferrer">📄 PDF Sách</a>
+              <a class="res-btn btn-audio" href="https://drive.google.com/file/d/1oXFZp7gbe_Jb5v9Y0H3FcgRLCUfcX5fT/view?usp=sharing" target="_blank" rel="noopener noreferrer">🎧 Link Audio</a>
+            </div>
+          </div>
+          <div class="book-item">
+            <div><span class="book-name">Collins Grammar for IELTS</span></div>
+            <div class="btn-group">
+              <a class="res-btn btn-drive" href="https://drive.google.com/file/d/1A6PCJVQg5EZdltqCxZEjPMFAWa1MMhnx/view?usp=sharing" target="_blank" rel="noopener noreferrer">📄 PDF Sách</a>
+              <a class="res-btn btn-audio" href="https://drive.google.com/file/d/16AKk6elQaOn1NTtl9xpuUDcprQZwvg11/view?usp=sharing" target="_blank" rel="noopener noreferrer">🎧 Link Audio</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-row">
+        <div class="skill-header"><span class="skill-pill sp-vocab">Vocabulary</span></div>
+        <div class="book-list">
+          <div class="book-item">
+            <div><span class="book-name">English Vocabulary in Use Pre-Intermediate &amp; Intermediate (4th ed)</span></div>
+            <div class="btn-group">
+              <a class="res-btn btn-drive" href="https://drive.google.com/file/d/11lVjRFVZfcoQQPKJZzo8WdU3Zh7nBIB5/view?usp=drive_link" target="_blank" rel="noopener noreferrer">📄 PDF Sách</a>
+            </div>
+          </div>
+          <div class="book-item">
+            <div><span class="book-name">Test Your Vocabulary 2 – Pre-Intermediate</span></div>
+            <div class="btn-group">
+              <a class="res-btn btn-drive" href="https://drive.google.com/file/d/1JfgVMk4XxkwmUcGDrqHXMWSInL9p_Igl/view?usp=sharing" target="_blank" rel="noopener noreferrer">📄 PDF Bài test</a>
+            </div>
+          </div>
+          <div class="book-item">
+            <div>
+              <span class="book-name">Destination B1 (Cả Grammar &amp; Vocabulary)</span>
+              <span class="book-note">Bộ luyện từ vựng &amp; ngữ pháp kinh điển, có kèm bản Flipbook.</span>
+            </div>
+            <div class="btn-group">
+              <a class="res-btn btn-drive" href="https://drive.google.com/drive/folders/1VrLWYjJ5JlEeRKiwrY3uzkpxXFHG22DU?usp=drive_link" target="_blank" rel="noopener noreferrer">📁 Folder Drive</a>
+              <a class="res-btn btn-flip" href="https://online.flipbuilder.com/sdtta/tksp/" target="_blank" rel="noopener noreferrer">📖 Flipbook</a>
+            </div>
+          </div>
+          <div class="book-item">
+            <div>
+              <span class="book-name">Cambridge Vocabulary for IELTS</span>
+              <span class="book-note">Mức độ nâng cao hơn dành cho bạn muốn bứt tốc từ vựng học thuật.</span>
+            </div>
+            <div class="btn-group">
+              <a class="res-btn btn-drive" href="https://drive.google.com/drive/folders/1oeGcJjRfpFUc7RMQ0T5yKRkiFom9AylW" target="_blank" rel="noopener noreferrer">📁 Folder Drive</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-row">
+        <div class="skill-header"><span class="skill-pill sp-list">Listening (Chọn 1 trong 3 bộ)</span></div>
+        <div class="book-list">
+          <div class="book-item">
+            <div>
+              <span class="book-name">1. Tactics for Listening – Developing (3rd ed)</span>
+              <span class="book-note">Có bản PDF + MP3 và bản Flipbook tích hợp sẵn file nghe + đáp án.</span>
+            </div>
+            <div class="btn-group">
+              <a class="res-btn btn-drive" href="https://drive.google.com/drive/folders/1PnTIKuTOSH-9bwFYa51Ius--c5b1STPs?usp=drive_link" target="_blank" rel="noopener noreferrer">📁 PDF + MP3</a>
+              <a class="res-btn btn-flip" href="https://online.flipbuilder.com/sdtta/kjol/" target="_blank" rel="noopener noreferrer">🎧 Flipbook có Audio</a>
+            </div>
+          </div>
+          <div class="book-item">
+            <div><span class="book-name">2. Basic IELTS Listening</span></div>
+            <div class="btn-group">
+              <a class="res-btn btn-drive" href="https://drive.google.com/file/d/1ToAjaVNP54q0h3XOssVIk8cxAzpVjY_A/view?usp=sharing" target="_blank" rel="noopener noreferrer">📄 Mở File</a>
+            </div>
+          </div>
+          <div class="book-item">
+            <div><span class="book-name">3. Get Ready for IELTS Listening</span></div>
+            <div class="btn-group">
+              <a class="res-btn btn-drive" href="https://drive.google.com/drive/folders/1UMnKMzZamqUJwzWhZ2q0498YRyssRv55?usp=drive_link" target="_blank" rel="noopener noreferrer">📁 Mở Folder</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-row">
+        <div class="skill-header"><span class="skill-pill sp-read">Reading</span></div>
+        <div class="book-list">
+          <div class="book-item">
+            <div><span class="book-name">Get Ready for IELTS Reading</span></div>
+            <div class="btn-group">
+              <a class="res-btn btn-drive" href="https://drive.google.com/file/d/19V8Lm7kUYv0h83_IkRV3c_l2gm5-F2Zg/view?usp=drive_link" target="_blank" rel="noopener noreferrer">📄 PDF Sách</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-row">
+        <div class="skill-header"><span class="skill-pill sp-mix">Tổng hợp 4 kỹ năng (Reading + Listening + Grammar + Vocab)</span></div>
+        <div class="book-list">
+          <div class="book-item">
+            <div>
+              <span class="book-name">Mindset Foundation Exercises (giống A1)</span>
+              <span class="book-note">Làm phần bài tập theo Unit (tên file dạng <strong>UNIT_Student</strong>).</span>
+            </div>
+            <div class="btn-group">
+              <a class="res-btn btn-drive" href="https://drive.google.com/drive/folders/10HlVqIt3aDxqldWtur3HnmtnmXPP3Tsf?usp=drive_link" target="_blank" rel="noopener noreferrer">📁 Mindset Foundation</a>
+            </div>
+          </div>
+          <div class="book-item">
+            <div>
+              <span class="book-name">Mindset Level 1 Exercises (Khó hơn xíu)</span>
+              <span class="book-note">Dành cho bạn đã làm xong Foundation hoặc muốn thử sức cao hơn.</span>
+            </div>
+            <div class="btn-group">
+              <a class="res-btn btn-drive" href="https://drive.google.com/drive/folders/17wez6SAtZs4YLdzr3qU_Onpceil_gTT_?usp=drive_link" target="_blank" rel="noopener noreferrer">📁 Mindset Level 1</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KHỐI 3: HƯỚNG DẪN CÁCH LUYỆN KỸ NĂNG -->
+  <div class="section">
+    <h2 class="sec-title">3. Cách tự luyện hiệu quả từng kỹ năng</h2>
+    <div class="tips-grid">
+      <div class="tip-card">
+        <h3>✍️ Writing</h3>
+        <ol>
+          <li>Tập viết câu hằng ngày (viết nhật ký ngắn), hoặc viết theo đề ở cuối mỗi file Unit trong <a href="https://drive.google.com/drive/folders/1NsGdexbNO0wmQfjAFFylEb5LbEl083jf?usp=drive_link" target="_blank" rel="noopener noreferrer">bộ bài tập Reading &amp; Writing Mindset</a>.</li>
+          <li>Xem và làm bài tập theo bộ <strong>35 video hướng dẫn Writing</strong> theo dạng đề IELTS (ở Mục 1 đầu trang).</li>
+        </ol>
+      </div>
+
+      <div class="tip-card">
+        <h3>🗣️ Speaking</h3>
+        <ol>
+          <li><strong>Luyện phát âm:</strong> Đọc và làm theo các bài tập trong cuốn <a href="https://drive.google.com/drive/folders/1khNcUPWpPbZCtWijjFkV_eY6yyqRnhBX?usp=sharing" target="_blank" rel="noopener noreferrer">English Pronunciation in Use – Elementary</a>.</li>
+          <li><strong>Luyện nói phản xạ:</strong> Lặp lại các đoạn hội thoại trong phần Listening, và tập trả lời phần <em>“Over to you”</em> trong cuốn <em>English Vocabulary in Use</em>.</li>
+        </ol>
+      </div>
+
+      <div class="tip-card">
+        <h3>🎧 Listening</h3>
+        <ol>
+          <li>Bài nào có từ không nghe rõ thì mở phần <strong>tapescript / audioscript</strong> ra vừa nghe vừa nhìn chữ.</li>
+          <li>Sau đó nghe lại lần nữa <strong>mà không nhìn script</strong>.</li>
+          <li>Vài hôm sau mở lại đúng bài đó nghe lại một lần nữa để tai quen hẳn âm thanh.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- LỜI NHẮN CHỐT -->
+  <div class="callout">
+    💡 Nguyên tắc tự học: Tự thấy mình yếu kỹ năng nào thì luyện thêm sách của kỹ năng đó; nếu muốn luyện tổng hợp đều cả 4 kỹ năng thì cứ bám sát làm cuốn <strong>Mindset</strong> theo từng Unit nhé!
+  </div>
+
+</div>
+
+<script>
+function switchTab(level, btn) {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+  btn.classList.add("active");
+  document.getElementById("tab-" + level).classList.add("active");
+}
+</script>
+</body>
+</html>
