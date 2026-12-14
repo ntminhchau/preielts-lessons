@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>3 - House &amp; Home + Numbers</title>
+<title>1 - Daily Life &amp; Time</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -65,7 +65,7 @@
   .btn-outline { background: #e8f0fe; color: #1557b0; border: 1px solid #c6dafc; }
   .btn-outline:hover { background: #1a73e8; color: #ffffff; border-color: #1a73e8; }
 
-  /* Khung nội dung tràn viền tự nhiên */
+  /* Main Container */
   .container { max-width: 1000px; margin: 0 auto; padding: 22px 14px 50px; }
   .section-block { margin-bottom: 44px; scroll-margin-top: 66px; }
   .section-header {
@@ -76,7 +76,7 @@
     letter-spacing: 0.2px;
   }
 
-  /* Thanh thu gọn (Accordion) tối giản, tinh tế */
+  /* Accordion */
   .acc-item {
     background: #fff; border: 1px solid #e8eaed; border-radius: 10px;
     margin-bottom: 8px; overflow: hidden; transition: border-color 0.2s;
@@ -105,7 +105,7 @@
   .sym-eq { color: #137333; font-weight: 700; }
   .sym-opp { color: #c5221f; font-weight: 700; }
 
-  /* Khung Transcripts & Audio */
+  /* Interactive Transcripts Section */
   .trans-card {
     background: #fff; border-radius: 12px;
     padding: 18px; border: 1px solid #e8eaed;
@@ -153,8 +153,8 @@
   .sent.line-sent { display: block; padding: 5px 9px; margin-bottom: 4px; }
   .sent:hover { background: #e8f0fe; }
   .sent.active { background: #1a73e8; color: #fff; }
-  .sent.active .speaker { color: #ffffff; }
-  .speaker { font-weight: 700; color: #1a73e8; }
+  .speaker { font-weight: 700; color: #1a73e8; background: #e8f0fe; padding: 1px 6px; border-radius: 4px; font-size: 13.5px; margin-right: 3px; }
+  .sent.active .speaker { background: rgba(255,255,255,0.22); color: #fff; }
 
   .inspector {
     background: #fff; border: 1px solid #d2e3fc; border-top: 4px solid #1a73e8;
@@ -168,7 +168,7 @@
   .mini-btn:hover:not(:disabled) { background: #e8eaed; }
   .mini-btn:disabled { opacity: 0.4; cursor: default; }
 
-  /* Khung Quiz */
+  /* Quiz Section */
   .quiz-box { background: #fff; width: 100%; max-width: 740px; margin: 0 auto; border-radius: 12px; padding: 22px; border: 1px solid #e8eaed; }
   .q-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid #f1f3f4; padding-bottom: 12px; }
   .badge { background: #1a73e8; color: #fff; padding: 5px 12px; border-radius: 6px; font-weight: 700; font-size: 13.5px; }
@@ -201,7 +201,7 @@
 <header class="page-header">
   <div class="page-header-inner">
     <div class="lesson-pill">Vocabulary · Pre-IELTS</div>
-    <h1>3 - House &amp; Home + Numbers</h1>
+    <h1>1 - Daily Life &amp; Time</h1>
   </div>
 </header>
 
@@ -217,25 +217,22 @@
 
 <div class="container">
 
-  <!-- PHẦN 1: GIẢI THÍCH ĐÁP ÁN BÀI TẬP -->
   <section id="sec-answers" class="section-block">
     <div class="section-header">📝 GIẢI THÍCH ĐÁP ÁN BÀI TẬP</div>
     <div id="answersAccordion"></div>
   </section>
 
-  <!-- PHẦN 2: VOCABULARY LIST -->
   <section id="sec-vocab" class="section-block">
     <div class="section-header">📚 VOCABULARY LIST</div>
     <div id="vocabAccordion"></div>
   </section>
 
-  <!-- PHẦN 3: TRANSCRIPTS BÀI NGHE + AUDIO -->
   <section id="sec-transcripts" class="section-block">
     <div class="section-header">🎧 TRANSCRIPTS BÀI NGHE (KÈM AUDIO &amp; DỊCH TỪNG CÂU)</div>
     <div class="trans-card">
       <div class="tabs" id="tabBar"></div>
       <div class="audio-bar">
-        <span class="audio-label" id="audioTitle">🔊 Audio: Exercise 5</span>
+        <span class="audio-label" id="audioTitle">🔊 Audio: Exercise 1</span>
         <audio id="audioPlayer" controls preload="metadata">
           <source id="audioSource" src="" type="audio/mpeg">
           Trình duyệt của bạn không hỗ trợ phát âm thanh.
@@ -247,7 +244,7 @@
           <div class="passage" id="passageArea"></div>
         </div>
         <div class="inspector" id="inspectorArea">
-          <div style="color:#666; font-size:14.5px; text-align:center; padding-top:45px; line-height:1.6;">
+          <div style="color:#5f6368; font-size:14.5px; text-align:center; padding-top:45px; line-height:1.6;">
             👈 Chạm vào <b>bất kỳ câu tiếng Anh nào</b> bên trái để xem bản dịch tiếng Việt và các cụm từ vựng đắt giá!
           </div>
         </div>
@@ -255,13 +252,12 @@
     </div>
   </section>
 
-  <!-- PHẦN 4: VOCABULARY QUIZ -->
   <section id="sec-quiz" class="section-block">
     <div class="section-header">🎯 VOCABULARY QUIZ</div>
     <div class="quiz-box" id="quizApp">
       <div class="center-screen">
-        <h2>🏠 House &amp; Home Vocabulary Quiz</h2>
-        <p>30 câu hỏi trắc nghiệm từ vựng Nhà cửa &amp; Nội thất (20 giây/câu). Sẵn sàng chưa nào?</p>
+        <h2>🎯 Daily Life Vocabulary Quiz</h2>
+        <p>25 câu hỏi trắc nghiệm từ vựng Sinh hoạt hằng ngày (20 giây/câu). Sẵn sàng chưa nào?</p>
         <button class="start-btn" onclick="startQuiz()">Bắt đầu làm bài (Start)</button>
       </div>
     </div>
@@ -276,471 +272,68 @@
       <strong style="color: #1a73e8; font-weight: 700;">Pre-IELTS Corner</strong> &bull; Made by Ms. Châu with 🧋 &amp; ❤️
     </div>
   </footer>
+
 </div>
 
 <script>
-// ==========================================
-// DỮ LIỆU PHẦN 1: GIẢI THÍCH ĐÁP ÁN (EX 3 - 14)
-// ==========================================
 const answersData = [
-  {
-    title: "Exercise 3: Giới từ chỉ vị trí (Prepositions of Place)",
-    numbered: false,
-    tip: "Phân biệt nhanh: <b>at</b> + số nhà cụ thể; <b>on</b> + tên đường / tầng lầu / bề mặt; <b>in</b> + không gian khép kín.",
-    items: [
-      "<b>at</b> number 9 Castle Street: Dùng <b>at</b> trước địa chỉ có số nhà cụ thể (nếu chỉ có tên đường mới dùng <i>on</i>).",
-      "<b>behind</b> the house: Khu vườn nằm ở phía sau ngôi nhà.",
-      "<b>in</b> the garden: Ở bên trong khu vườn (không gian có ranh giới).",
-      "<b>On</b> the ground floor: Dùng <b>on</b> khi nói về các tầng lầu (<i>on the ground/first/second floor</i>).",
-      "<b>In</b> the living room: Ở bên trong phòng khách.",
-      "<b>next to</b> the sofa: Đèn đứng nằm ngay bên cạnh ghế sofa.",
-      "<b>under</b> a small window: Tivi đặt ở phía dưới một cửa sổ nhỏ.",
-      "<b>on</b> the desk: Đèn bàn đặt trên bề mặt bàn học.",
-      "<b>on</b> the walls: Tranh áp phích dán trên bề mặt tường."
-    ]
-  },
-  {
-    title: "Exercise 4: Reading – Matching Information (Student Accommodation)",
-    numbered: true,
-    items: [
-      "<b>1. B (Private houses or flats):</b> Đoạn B nêu rõ <i>\"This is more expensive than staying on campus or with a host family\"</i> (đắt hơn các loại hình chỗ ở khác).",
-      "<b>2. A (College halls of residence):</b> Đoạn A ghi <i>\"Students have breakfast, lunch and dinner in the college restaurant\"</i> (bao gồm cả 3 bữa ăn).",
-      "<b>3. B (Private houses or flats):</b> Đoạn B ghi <i>\"This is a good option for students who prefer to cook for themselves\"</i> (sinh viên tự nấu ăn).",
-      "<b>4. C (Host families):</b> Đoạn C ghi <i>\"The family also spends time with them in the evening and organises activities for the weekend\"</i> (gia đình bản xứ tổ chức hoạt động cuối tuần).",
-      "<b>5. A (College halls of residence):</b> Đoạn A liệt kê 3 tòa nhà ký túc xá là <i>Tulip Hall, Rose Hall</i> và <i>Holly Hall</i>.",
-      "<b>6. C (Host families):</b> Đoạn C ghi <i>\"improve their level of English quickly by talking to members of the host family\"</i> (cải thiện tiếng Anh nhanh qua việc trò chuyện với gia đình chủ nhà)."
-    ]
-  },
-  {
-    title: "Exercise 5: Listening – Cardinals (Nghe số đếm cơ bản)",
-    numbered: true,
-    tip: "Luyện phản xạ phân biệt đuôi <b>-teen</b> (nhấn âm 2, kéo dài) với đuôi <b>-ty</b> (nhấn âm 1, đọc ngắn gọn).",
-    items: [
-      "<b>1. 46</b> (<i>forty-six</i> pounds)",
-      "<b>2. 13</b> (<i>thirteen</i> books — nhấn âm 2)",
-      "<b>3. 26</b> (<i>twenty-six</i> years old)",
-      "<b>4. 40</b> (<i>forty</i> minutes — nhấn âm 1)",
-      "<b>5. 29</b> (<i>twenty-nine</i> students)",
-      "<b>6. 18</b> (<i>eighteen</i> grandchildren — nhấn âm 2)",
-      "<b>7. 43</b> (size <i>forty-three</i>)",
-      "<b>8. 38</b> (<i>thirty-eight</i> °C)",
-      "<b>9. 12</b> (<i>twelve</i> o'clock)",
-      "<b>10. 87</b> (<i>eighty-seven</i>)"
-    ]
-  },
-  {
-    title: "Exercise 6: Listening – Khoanh tròn số đúng (Bẫy -teen và -ty)",
-    numbered: true,
-    items: [
-      "<b>1. 15</b> (<i>fifteen</i> — nhấn âm 2, khác với <i>fifty</i> nhấn âm 1)",
-      "<b>2. 30</b> (<i>thirty</i> — nhấn âm 1, khác với <i>thirteen</i> nhấn âm 2)",
-      "<b>3. 14</b> (<i>fourteen</i> — nhấn âm 2, khác với <i>forty</i> nhấn âm 1)",
-      "<b>4. 16</b> (<i>sixteen</i> — nhấn âm 2, khác với <i>sixty</i> nhấn âm 1)",
-      "<b>5. 70</b> (<i>seventy</i> — nhấn âm 1, khác với <i>seventeen</i> nhấn âm 2)",
-      "<b>6. 19</b> (<i>nineteen</i> — nhấn âm 2, khác với <i>ninety</i> nhấn âm 1)",
-      "<b>7. 80</b> (<i>eighty</i> — nhấn âm 1, khác với <i>eighteen</i> nhấn âm 2)",
-      "<b>8. 5062</b> (<i>fifty sixty-two</i> — số nhà 4 chữ số đọc tách từng cặp: <i>fifty</i> là 50, <i>sixty-two</i> là 62)",
-      "<b>9. 1340</b> (<i>thirteen forty</i> — <i>thirteen</i> là 13, <i>forty</i> là 40)",
-      "<b>10. 40</b> (<i>forty</i> — nhấn âm 1, khác với <i>fourteen</i> nhấn âm 2)"
-    ]
-  },
-  {
-    title: "Exercise 7: Listening – Thông tin 2 sân bay ở London",
-    numbered: false,
-    items: [
-      "<b>Heathrow — Miles:</b> <b>20</b> (<i>\"about 20 miles outside of London\"</i>)",
-      "<b>Heathrow — Km:</b> <b>33</b> (<i>\"about 33 km west of central London\"</i>)",
-      "<b>Heathrow — Passengers per year:</b> <b>28 million / 28,000,000</b> (<i>\"around 28 million passengers per year\"</i>)",
-      "<b>Gatwick — Miles:</b> <b>30</b> (<i>\"about 30 miles\"</i>)",
-      "<b>Gatwick — Km:</b> <b>50</b> (<i>\"or 50 km to the south of London\"</i>)",
-      "<b>Gatwick — Passengers per year:</b> <b>10 million / 10,000,000</b> (<i>\"about 10 million passengers per year\"</i>)"
-    ]
-  },
-  {
-    title: "Exercise 8: Listening – Số lượng phát hành báo (Large Numbers)",
-    numbered: false,
-    tip: "Mẹo nghe số lớn: Người đọc ngắt nhịp rõ theo từng cụm hàng triệu (<i>million</i>), hàng nghìn (<i>thousand</i>) và hàng trăm (<i>hundred</i>).",
-    items: [
-      "<b>The Observer:</b> <b>495,483</b> (<i>four hundred and ninety-five thousand, four hundred and eighty-three</i>)",
-      "<b>The Independent:</b> <b>275,447</b> (<i>two hundred and seventy-five thousand, four hundred and forty-seven</i>)",
-      "<b>The Guardian:</b> <b>400,856</b> (<i>four hundred thousand, eight hundred and fifty-six</i>)",
-      "<b>Financial Times:</b> <b>296,634</b> (<i>two hundred and ninety-six thousand, six hundred and thirty-four</i>)",
-      "<b>Sunday Express:</b> <b>1,544,404</b> (<i>one million, five hundred and forty-four thousand, four hundred and four</i>)",
-      "<b>Daily Express:</b> <b>1,358,246</b> (<i>one million, three hundred and fifty-eight thousand, two hundred and forty-six</i>)",
-      "<b>The Sun:</b> <b>4,101,988</b> (<i>four million, one hundred and one thousand, nine hundred and eighty-eight</i>)",
-      "<b>Daily Mirror:</b> <b>2,496,076</b> (<i>two million, four hundred and ninety-six thousand, and seventy-six</i>)"
-    ]
-  },
-  {
-    title: "Exercise 9: Listening – Ordinals (Số thứ tự)",
-    numbered: true,
-    tip: "Chú ý nghe âm gió ở cuối số thứ tự (<i>-st, -nd, -rd, -th</i>).",
-    items: [
-      "<b>1. 6th</b> (<i>sixth</i> floor)",
-      "<b>2. 1st</b> (<i>first</i> place)",
-      "<b>3. 27th</b> (<i>twenty-seventh</i>)",
-      "<b>4. 25th</b> (<i>twenty-fifth</i> of September)",
-      "<b>5. 23rd</b> (<i>twenty-third</i> row)",
-      "<b>6. 3rd</b> (<i>third</i> of April)",
-      "<b>7. 15th</b> (<i>fifteenth</i> Street)",
-      "<b>8. 45th</b> (<i>forty-fifth</i> anniversary)",
-      "<b>9. 50th</b> (<i>fiftieth</i> state)",
-      "<b>10. 26th</b> (<i>twenty-sixth</i> of June)"
-    ]
-  },
-  {
-    title: "Exercise 10: Listening – Consumers' Expenditure (%)",
-    numbered: false,
-    tip: "Dấu chấm thập phân đọc là <b>point</b> (ví dụ: <i>15.1% = fifteen point one percent</i>).",
-    items: [
-      "<b>Food:</b> 1983: <b>15.1%</b> ➔ 1993: <b>11.4%</b> (<i>decreased slightly from 15.1% to 11.4%</i>)",
-      "<b>Alcoholic drink:</b> 1983: <b>7.1%</b> ➔ 1993: <b>6%</b> (<i>was 7.1%... but fell to 6%</i>)",
-      "<b>Tobacco:</b> 1983: <b>3.3%</b> ➔ 1993: <b>2.7%</b> (<i>was 3.3%... but only 2.7%</i>)",
-      "<b>Housing:</b> 1983: <b>15.1%</b> ➔ 1993: <b>15.4%</b> (<i>increased slightly from 15.1% to 15.4%</i>)",
-      "<b>Recreation, entertainment and education:</b> 1983: <b>9.2%</b> ➔ 1993: <b>10.1%</b> (<i>was 9.2%... then increased to 10.1%</i>)",
-      "<b>Other goods and services:</b> 1983: <b>13.5%</b> ➔ 1993: <b>19.4%</b> (<i>showed a large jump from 13.5% to 19.4%</i>)"
-    ]
-  },
-  {
-    title: "Exercise 11: Listening – Britain's Migration (Di cư & Nhập cư)",
-    numbered: false,
-    tip: "Nửa đầu nói về <b>Emigration</b> (<i>left Britain</i> - rời khỏi Anh), nửa sau nói về <b>Immigration</b> (<i>came to live in Britain</i> - đến sống ở Anh).",
-    items: [
-      "<b>Total number:</b> Emigration: <b>227,000</b> — Immigration: <b>215,900</b>",
-      "<b>Other EU countries:</b> Emigration: <b>25%</b> — Immigration: <b>32%</b>",
-      "<b>Australia, Canada or New Zealand:</b> Emigration: <b>19%</b> — Immigration: <b>16%</b>",
-      "<b>The United States:</b> Emigration: <b>16%</b> — Immigration: <b>8%</b>",
-      "<b>Commonwealth countries:</b> Emigration: <b>13%</b> — Immigration: <b>22%</b>",
-      "<b>The Middle East:</b> Emigration: <b>6%</b> — Immigration: <b>3%</b>",
-      "<b>South Africa:</b> Emigration: <b>2%</b> — Immigration: <b>3%</b>"
-    ]
-  },
-  {
-    title: "Exercise 12: Listening – Money & Prices (Giá tiền)",
-    numbered: true,
-    tip: "Khi có cả bảng (£) và xu (p), người Anh thường lược bỏ chữ <i>pence</i> (ví dụ: <i>18 pounds 50</i> = £18.50). Nếu chỉ có xu lẻ thì đọc kèm <b>p</b> (<i>fifty p</i> = 50p).",
-    items: [
-      "<b>1. £25</b> (<i>25 pounds</i>)",
-      "<b>2. £18.50</b> (<i>18 pounds 50</i>)",
-      "<b>3. £30</b> (<i>30 pounds</i>)",
-      "<b>4. £40</b> (<i>40 pounds</i>)",
-      "<b>5. £90.50</b> (<i>90 pounds 50</i>)",
-      "<b>6. £335</b> (<i>335 pounds</i>)",
-      "<b>7. 50p</b> (<i>50p</i>)",
-      "<b>8. £125</b> (<i>125 pounds</i>)",
-      "<b>9. £17.40</b> (<i>17 pounds 40</i> — audio đọc <i>17 pounds 40</i> khớp với answer key 17.40)",
-      "<b>10. 60p</b> (<i>60p</i>)"
-    ]
-  },
-  {
-    title: "Exercise 13: Listening – Chi phí đi lại ở London",
-    numbered: false,
-    items: [
-      "<b>Bus fare (minimum):</b> <b>40p</b> (<i>\"The minimum bus fare is 40p.\"</i>)",
-      "<b>Underground fare (minimum):</b> <b>50p</b> (<i>\"The minimum fare is 50p\"</i>)",
-      "<b>Taxi fare (minimum):</b> <b>£2</b> (<i>\"The minimum taxi fare is 2 pounds.\"</i>)",
-      "<b>Coach fare:</b> <b>£1.20</b> (<i>\"A coach fare is about 1 pound 20.\"</i>)"
-    ]
-  },
-  {
-    title: "Exercise 14: Listening – Chi phí sinh hoạt ở London",
-    numbered: false,
-    items: [
-      "<b>Rent for one room:</b> <b>£40</b> (<i>\"about 40 pounds a week for one room\"</i>)",
-      "<b>Rent for a one-bedroom flat:</b> <b>£200</b> (<i>\"about 200 pounds per week for it\"</i>)",
-      "<b>A local telephone call:</b> <b>50p</b> (<i>\"costs 50p\"</i> — bản scan answer key gõ nhầm 500, đáp án chuẩn theo audio là 50p)",
-      "<b>Posting a letter:</b> <b>40p</b> (<i>\"posting a letter costs 40p\"</i>)",
-      "<b>A bottle of beer:</b> <b>£1.50</b> (<i>\"a bottle of beer is 1 pound 50\"</i>)",
-      "<b>Use of a large washing machine:</b> <b>£2.50</b> (<i>\"2 pounds 50 for using a large washing machine\"</i>)",
-      "<b>Use of a small washing machine:</b> <b>£1.80</b> (<i>\"1 pound 80 for using a small one\"</i>)",
-      "<b>Use of a tumble drier:</b> <b>£1.50</b> (<i>\"1 pound 50 for using a tumble drier\"</i>)",
-      "<b>Washing powder (a medium-sized packet):</b> <b>£2.40</b> (<i>\"about 2 pounds 40 for a medium-sized packet of washing powder\"</i>)"
-    ]
-  }
+  {"title": "Exercise 1: Listening – Telling the Time (Hỏi & đáp giờ giấc)", "numbered": true, "tip": "Quy tắc giờ kém/hơn: <b>past</b> = giờ hơn (phút 1–30); <b>to</b> = giờ kém (phút 31–59); <b>a quarter</b> = 15 phút; <b>half past</b> = 30 phút (rưỡi).", "items": ["<b>1. 2:45</b> — <i>a quarter to three</i> (3 giờ kém 15)", "<b>2. 1:30</b> — <i>half past one</i> (1 giờ rưỡi)", "<b>3. 3:40</b> — <i>twenty to four</i> (4 giờ kém 20)", "<b>4. 9:00</b> — <i>nine o'clock</i> (9 giờ đúng)", "<b>5. 7:20</b> — <i>twenty past seven</i> (7 giờ 20)", "<b>6. 4:35</b> — <i>twenty-five to five</i> (5 giờ kém 25)", "<b>7. 5:30</b> — <i>half past five</i> (5 giờ rưỡi)", "<b>8. 10:10</b> — <i>ten past ten</i> (10 giờ 10)", "<b>9. 2:30</b> — <i>two thirty</i> (2 giờ 30)", "<b>10. 11:40</b> — <i>eleven forty</i> (11 giờ 40)", "<b>11. 18:30</b> — <i>eighteen thirty</i> (18 giờ 30)", "<b>12. 19:40</b> — <i>nineteen forty</i> (19 giờ 40)", "<b>13. 5:10</b> — <i>ten past five</i> (5 giờ 10)", "<b>14. 7:20</b> — <i>twenty past seven</i> (7 giờ 20)", "<b>15. 9:30</b> — <i>half past nine</i> (9 giờ rưỡi)", "<b>16. 8:10</b> — <i>ten past eight</i> (8 giờ 10)"]},
+  {"title": "Exercise 2: Listening – Tom's Daily Schedule (Lịch trình của Tom)", "numbered": false, "items": ["<b>(a) 6:00:</b> Tom thức dậy sớm vào khoảng 6 giờ sáng (<i>\"I get up early, around 6:00 a.m.\"</i>).", "<b>(b) work:</b> Từ 7:00 đến 9:00 Tom đi làm thêm dắt chó đi dạo (<i>\"Then I work from seven until nine.\"</i>).", "<b>(c) 9:30 - 4:00 (9:30 - 4:00 pm):</b> Tom đến trường lúc 9:30 và học đến 4:00 chiều (<i>\"I go to school at 9:30, and I study until 4:00 p.m.\"</i>).", "<b>(d) 5:00 - 7:00:</b> Tom làm việc tiếp từ 5:00 đến 7:00 tối (<i>\"Then I work again from five until seven.\"</i>).", "<b>(e) have supper:</b> Lúc 7:30 Tom ăn tối (<i>\"I have supper at 7:30.\"</i>).", "<b>(f) 8:00 - 9:30:</b> Bắt đầu làm bài tập lúc 8:00 và mất 1 tiếng rưỡi (<i>an hour and a half</i>) ➔ kết thúc lúc 9:30.", "<b>(g) watch TV:</b> Từ 9:30 đến 11:30 (2 tiếng đồng hồ) Tom xem TV (<i>\"then I watch TV for about two hours.\"</i>).", "<b>(h) 11:30:</b> Tom đi ngủ lúc 11:30 (<i>\"I go to bed at 11:30.\"</i>)."]},
+  {"title": "Exercise 3: Listening – Survey on Daily Schedules (Mike, Ellen & Susan)", "numbered": true, "tip": "Chú ý bẫy từ vựng: phân biệt giờ <b>thức dậy (get up)</b> với giờ <b>bắt đầu làm việc (start work)</b>.", "items": ["<b>1. bank manager</b> (Mike: <i>\"I'm a bank manager.\"</i>)", "<b>2. 7 (7:00 a.m.)</b> (Mike: <i>\"so I get up at 7 a.m.\"</i>)", "<b>3. 6 (6:00 p.m.)</b> (Mike: <i>\"and get home around 6 p.m.\"</i>)", "<b>4. 11 (11:00 p.m.)</b> (Mike: <i>\"I go to bed around 11.\"</i>)", "<b>5. flight attendant</b> (Ellen: <i>\"I'm a flight attendant.\"</i>)", "<b>6. 5 (5:00 a.m.)</b> (Ellen: <i>\"so I have to get up before 5 a.m.\"</i> — Bẫy: Ellen bắt đầu làm lúc 6h, nhưng dậy trước 5h sáng).", "<b>7. 9 (9:00 p.m.)</b> (Ellen: <i>\"so I don't get home until 9 o'clock at night.\"</i>)", "<b>8. 10 (10:00 p.m.)</b> (Ellen: <i>\"But I always go straight to bed around 10.\"</i>)", "<b>9. newspaper reporter</b> (Susan: <i>\"my name is Susan Miller, I'm a newspaper reporter.\"</i>)", "<b>10. 8 (8:00 a.m.)</b> (Susan: <i>\"I usually get up at 8 in the morning.\"</i>)", "<b>11. 8 (8:00 p.m.)</b> (Susan: <i>\"I get home at 8 in the evening...\"</i>)", "<b>12. 1 (1:00 a.m.)</b> (Susan: <i>\"usually about 1 o'clock in the morning.\"</i> — 1 giờ sáng)."]},
+  {"title": "Exercise 6: Vocabulary – Daily Routine Collocations (Cụm động từ cố định)", "numbered": true, "items": ["<b>1. take / have</b> (<i>take/have a shower</i>: đi tắm vòi sen).", "<b>2. brush</b> (<i>brush my teeth</i>: đánh răng).", "<b>3. meet</b> (<i>meet my friends</i>: gặp gỡ bạn bè).", "<b>4. catch / take</b> (<i>catch/take the bus</i>: bắt xe buýt).", "<b>5. take / have</b> (<i>take/have a break</i>: nghỉ giải lao).", "<b>6. go</b> (<i>go home</i>: về nhà — lưu ý không dùng <i>to</i> trước <i>home</i>).", "<b>7. watch</b> (<i>watch TV</i>: xem tivi).", "<b>8. do</b> (<i>do my homework</i>: làm bài tập về nhà).", "<b>9. go</b> (<i>go to bed</i>: đi ngủ).", "<b>10. fall</b> (<i>fall asleep</i>: ngủ thiếp đi)."]},
+  {"title": "Exercise 7: Grammar – Present Simple (Thì Hiện tại đơn)", "numbered": true, "tip": "Toàn bộ email kể về công việc hiện tại nên chia thì <b>Hiện tại đơn</b>. Các chủ ngữ số ít (<i>the shop, she</i>) phải thêm <b>-s</b> vào sau động từ.", "items": ["<b>1. work:</b> Chủ ngữ <i>I</i> ➔ động từ nguyên mẫu (<i>I work there every Saturday</i>: tôi làm việc ở đó mỗi thứ Bảy).", "<b>2. start:</b> Bắt đầu làm việc lúc 8 giờ sáng (<i>I start at 8 a.m.</i>).", "<b>3. opens:</b> Chủ ngữ <i>the shop</i> (số ít) ➔ thêm <b>s</b> (cửa hàng mở cửa lúc 9 giờ sáng).", "<b>4. fill:</b> Cụm <i>fill the shelves with...</i> (chất đầy hàng lên kệ).", "<b>5. tidy:</b> Sắp xếp gọn gàng giỏ mua sắm (<i>tidy the shopping baskets</i>).", "<b>6. clean:</b> Lau dọn sàn nhà (<i>clean the floors</i>).", "<b>7. work:</b> Làm việc ở quầy thu ngân (<i>work at the checkout</i>).", "<b>8. tells:</b> Chủ ngữ <i>She</i> (quản lý) số ít ➔ thêm <b>s</b> (cô ấy bảo tôi việc cần làm).", "<b>9. shouts:</b> Tiếp nối mệnh đề có chủ ngữ <i>She</i> ➔ vẫn chia số ít (và không bao giờ la mắng).", "<b>10. have:</b> Chủ ngữ <i>We</i> ➔ nguyên mẫu (<i>have three breaks a day</i>: có 3 lần nghỉ giải lao mỗi ngày).", "<b>11. finish:</b> Kết thúc ca làm lúc 4 giờ chiều (<i>finish at 4 p.m.</i>).", "<b>12. gets:</b> Chủ ngữ <i>the shop</i> (số ít) ➔ thêm <b>s</b> (<i>get busy</i>: trở nên đông đúc/bận rộn).", "<b>13. enjoy:</b> Chủ ngữ <i>I</i> ➔ nguyên mẫu (<i>I really enjoy it</i>: tôi thực sự thích công việc này)."]},
+  {"title": "Exercise 8: Listening – Short Dialogues (Nghe giờ & Bẫy thông tin)", "numbered": true, "items": ["<b>1. 5:30:</b> Buổi học kịch đầu tiên diễn ra lúc 5:30 chiều (<i>\"...the first class will be held at the auditorium at 5.30 pm.\"</i>).", "<b>2. 4:30:</b> Cửa vào xem hòa nhạc mở lúc 4:30 chiều (<i>\"...admission will start at 4.30 pm.\"</i> — Bẫy: 7:00 pm là giờ diễn, 2:00 pm là giờ hiện tại).", "<b>3. 3:30:</b> Michelle rảnh sau 3:30 chiều (<i>\"...so I'll be available after 3.30 pm.\"</i> — Bẫy: 2:00 pm là giờ nhân viên đề xuất nhưng cô từ chối).", "<b>4. 7:30:</b> Phòng gym mở cửa ngày thường lúc 7:30 sáng (<i>\"We open at 7.30 am Monday to Friday...\"</i> — Bẫy: 9:00 am là giờ cuối tuần).", "<b>5. 4:40:</b> Kỹ thuật viên sẽ ghé qua lúc 4:40 chiều (<i>\"Would you be fine if he comes by at 4.40 pm?\"</i>).", "<b>6. 6:00:</b> Anh Stonewall có thể làm việc từ 6:00 chiều trở đi (<i>\"I can work Monday to Friday from 6 pm onwards.\"</i>).", "<b>7. 5:30:</b> Người phụ nữ cần gọi lại cho cô Cooper lúc 5:30 chiều (<i>\"Would you mind calling back at around 5.30 pm?\"</i>).", "<b>8. 10:15:</b> Người phụ nữ có thể ghé xem nhà lúc 10:15 sáng (<i>\"...maybe you can pass by for a bit at around 10.15 am.\"</i> — Bẫy: 12:30 pm là giờ chủ nhà đề xuất ban đầu nhưng cô bận họp).", "<b>9. 6:30:</b> Cô ấy thường thức dậy lúc 6:30 sáng (<i>\"Some days I wake up as early as 5.30 but I usually get up at 6.30 am.\"</i> — Bẫy: 5:30 chỉ là thỉnh thoảng).", "<b>10. 8:00:</b> Nhân viên giám định sẽ tới lúc 8:00 sáng mai (<i>\"Would you be available at 8 am tomorrow?\"</i>)."]},
+  {"title": "Exercise 9: Listening – Lost Driver's Licence (Điền thông tin mất đồ)", "numbered": true, "items": ["<b>1. Lazenby:</b> Nhân vật đánh vần tên họ: <i>\"George Lazenby. That's L-A-Z-E-N-B-Y.\"</i>", "<b>2. Grover:</b> Địa chỉ được đánh vần: <i>\"Yes, it's 9 Grover Lane. That's G-R-O-V-E-R.\"</i>", "<b>3. 8498971PQ:</b> Số bằng lái xe: <i>\"It's 8498971PQ.\"</i>", "<b>4. plastic / red plastic:</b> Cái túi màu đỏ bằng nhựa (<i>\"I left it in a bag, a red plastic bag.\"</i> — giới hạn tối đa 2 từ).", "<b>5. 3:42:</b> Tàu khởi hành lúc 3 giờ 42 phút (<i>\"I get on the train at three forty two...\"</i>).", "<b>6. 4:20 (about 4:20):</b> Tàu đến nơi lúc 4 giờ 20 phút (<i>\"...and get off at about four twenty.\"</i>).", "<b>7. police / the police:</b> Nơi khác đã báo cáo sự việc là cảnh sát (<i>\"Have you reported this to the police? — Yes.\"</i>)."]},
+  {"title": "Exercise 10: Listening – Phone Message (Ghi chú cuộc gọi & Email)", "numbered": true, "items": ["<b>1. Stoole:</b> Họ được đánh vần kèm bẫy thiếu chữ E cuối: <i>\"So, it's Danielle S-T-O-O-L? — With an E after the L, that's right. S-T-O-O-L-E.\"</i>", "<b>2. Ms:</b> Danh xưng không rõ độc thân hay có gia đình nên dùng Ms (<i>\"Is she a Miss or a Mrs? — She didn't say. I suppose that makes her a Ms.\"</i>).", "<b>3. 763 Barph:</b> Số nhà và tên đường trước chữ Avenue (<i>\"Yes, it's 763 Barph Avenue.\"</i> — lưu ý chính tả B-A-R-P-H).", "<b>4. std@transco.co.uk:</b> Địa chỉ email có bẫy đuôi tên miền (<i>\"std@transco.com. — Ooops. No, it's dot co dot uk.\"</i>).", "<b>5. 0340647906:</b> Số điện thoại liền mạch (<i>\"0340 647906.\"</i>).", "<b>6. 2:00:</b> Không gọi trong khung giờ từ 12:00 đến 2:00 (<i>\"She said 'please don't call between 12:00 and 2:00'.\"</i>)."]},
+  {"title": "Exercise 11: Listening – Czech Language 101 (Thông tin khóa học)", "numbered": true, "items": ["<b>1. Krasensky:</b> Giáo sư đánh vần tên và cảnh báo bẫy chữ 'I' ở cuối: <i>\"K-R-A-S-E-N-S-K-Y.\"</i> (Bẫy: Professor Bulova sang tháng Giêng mới quay lại).", "<b>2. Science Building:</b> Tòa nhà mới chưa xây xong nên tạm thời học ở Science Building.", "<b>3. Biology Room:</b> Lớp thảo luận ngôn ngữ (Language seminars) học tại phòng Sinh học.", "<b>4. 9:00-10:00 (9:00 - 10:00 a.m.):</b> Giờ học từ 9 đến 10 giờ sáng (<i>\"from 9 to 10 on Mondays and Thursdays.\"</i>).", "<b>5. Thursdays:</b> Các ngày học seminar là thứ Hai và thứ Năm (<i>\"Mondays and Thursdays\"</i>).", "<b>6. Physics:</b> Bài giảng lý thuyết (Lectures) diễn ra ở giảng đường Vật lý (<i>\"Physics Lecture Theatre\"</i>).", "<b>7. Wednesdays:</b> Các ngày học lecture là thứ Tư và thứ Sáu (<i>\"on Wednesdays and Fridays\"</i>).", "<b>8. Czech Beer:</b> Câu lạc bộ bia Séc (<i>\"Czech Beer Club on Fridays at 7\"</i>).", "<b>9. Student ID:</b> Sinh viên bắt buộc mang thẻ sinh viên để vào tòa nhà (giới hạn 2 từ ➔ <i>Student ID</i>).", "<b>10. Czech dictionary:</b> Vật thứ hai phải mang theo là từ điển tiếng Séc.", "<b>11. Mobile phones:</b> Cấm sử dụng điện thoại di động trong lớp.", "<b>12. Computers:</b> Cấm sử dụng máy tính trong lớp."]}
 ];
 
-// ==========================================
-// DỮ LIỆU PHẦN 2: VOCABULARY LIST (5 NHÓM)
-// ==========================================
 const vocabListData = [
-  {
-    title: "1. Parts of the House (Các khu vực trong nhà)",
-    words: [
-      "<span class='vocab-term'>basement</span>: tầng hầm <span class='sym-opp'>><</span> <span class='vocab-term'>loft / attic</span>: gác mái, tầng áp mái.",
-      "<span class='vocab-term'>utility room</span>: phòng giặt ủi / phòng để đồ gia dụng.",
-      "<span class='vocab-term'>study</span>: phòng học, phòng làm việc.",
-      "<span class='vocab-term'>hall / hallway</span>: hành lang, sảnh lối vào.",
-      "<span class='vocab-term'>ground floor</span>: tầng trệt (Anh - Anh) <span class='sym-eq'>=</span> <span class='vocab-term'>first floor</span> (Anh - Mỹ).",
-      "<span class='vocab-term'>upstairs</span>: tầng trên <span class='sym-opp'>><</span> <span class='vocab-term'>downstairs</span>: tầng dưới.",
-      "<span class='vocab-term'>garden</span>: khu vườn <span class='sym-eq'>=</span> <span class='vocab-term'>yard</span> (US)."
-    ]
-  },
-  {
-    title: "2. Furniture & Household Items (Nội thất & Đồ gia dụng)",
-    words: [
-      "<span class='vocab-term'>chest of drawers</span>: tủ ngăn kéo (đựng quần áo) <span class='sym-eq'>=</span> <span class='vocab-term'>dresser</span> (US).",
-      "<span class='vocab-term'>wardrobe</span>: tủ quần áo đứng <span class='sym-eq'>=</span> <span class='vocab-term'>closet</span> (US).",
-      "<span class='vocab-term'>cupboard</span>: tủ đựng chén bát / đồ đạc (trong bếp).",
-      "<span class='vocab-term'>bookcase</span>: kệ sách, tủ sách <span class='sym-eq'>=</span> <span class='vocab-term'>bookshelf</span>.",
-      "<span class='vocab-term'>curtains</span>: rèm cửa vải <span class='sym-opp'>><</span> <span class='vocab-term'>blinds</span>: rèm sáo / mành cuốn.",
-      "<span class='vocab-term'>carpet</span>: thảm trải kín sàn <span class='sym-opp'>><</span> <span class='vocab-term'>rug</span>: tấm thảm nhỏ trang trí.",
-      "<span class='vocab-term'>sink</span>: bồn rửa (chén hoặc rửa mặt).",
-      "<span class='vocab-term'>cooker</span>: bếp nấu (Anh - Anh) <span class='sym-eq'>=</span> <span class='vocab-term'>stove</span> (Anh - Mỹ).",
-      "<span class='vocab-term'>washing machine</span>: máy giặt <span class='sym-opp'>><</span> <span class='vocab-term'>tumble drier</span>: máy sấy quần áo.",
-      "<span class='vocab-term'>dishwasher</span>: máy rửa chén bát.",
-      "<span class='vocab-term'>hi-fi / stereo</span>: dàn âm thanh nổi.",
-      "<span class='vocab-term'>bin / trash can</span>: thùng rác.",
-      "<span class='vocab-term'>coat rack</span>: cây treo áo khoác.",
-      "<span class='vocab-term'>pillow</span>: cái gối.",
-      "<span class='vocab-term'>stool</span>: ghế đẩu (không có tựa lưng)."
-    ]
-  },
-  {
-    title: "3. Student Accommodation (Chỗ ở cho sinh viên)",
-    words: [
-      "<span class='vocab-term'>accommodation</span>: chỗ ở, nơi lưu trú (danh từ không đếm được).",
-      "<span class='vocab-term'>on campus</span>: trong khuôn viên trường <span class='sym-opp'>><</span> <span class='vocab-term'>off campus</span>: ngoài khuôn viên trường.",
-      "<span class='vocab-term'>hall of residence</span>: ký túc xá sinh viên <span class='sym-eq'>=</span> <span class='vocab-term'>dormitory / dorm</span> (US).",
-      "<span class='vocab-term'>private accommodation / private house or flat</span>: nhà/căn hộ thuê riêng bên ngoài.",
-      "<span class='vocab-term'>host family</span>: gia đình bản xứ (ở cùng người bản địa).",
-      "<span class='vocab-term'>housemate / flatmate</span>: bạn cùng nhà / cùng căn hộ <span class='sym-eq'>=</span> <span class='vocab-term'>roommate</span>.",
-      "<span class='vocab-term'>catered</span>: đã bao gồm tiền ăn trong phí thuê phòng <span class='sym-opp'>><</span> <span class='vocab-term'>self-catered</span>: tự túc ăn uống (tự nấu hoặc ăn ngoài).",
-      "<span class='vocab-term'>canteen</span>: căng-tin, nhà ăn tập thể.",
-      "<span class='vocab-term'>rent (v/n)</span>: thuê nhà / tiền thuê nhà.",
-      "<span class='vocab-term'>sociable</span>: hòa đồng, thích giao tiếp <span class='sym-opp'>><</span> <span class='vocab-term'>study in private / alone</span>: học một mình, riêng tư."
-    ]
-  },
-  {
-    title: "4. Living Costs, Transport & Numbers (Tham khảo thêm)",
-    words: [
-      "<span class='vocab-term'>launderette</span>: tiệm giặt ủi tự động (công cộng).",
-      "<span class='vocab-term'>washing powder</span>: bột giặt.",
-      "<span class='vocab-term'>fare</span>: tiền vé (tàu, xe buýt, taxi, xe khách).",
-      "<span class='vocab-term'>the underground</span>: tàu điện ngầm (UK) <span class='sym-eq'>=</span> <span class='vocab-term'>the tube</span> (London) <span class='sym-eq'>=</span> <span class='vocab-term'>subway</span> (US).",
-      "<span class='vocab-term'>coach</span>: xe khách đường dài (khác với <i>bus</i> đi nội thành).",
-      "<span class='vocab-term'>return ticket</span>: vé khứ hồi <span class='sym-opp'>><</span> <span class='vocab-term'>single / one-way ticket</span>: vé một chiều.",
-      "<span class='vocab-term'>economical</span>: tiết kiệm chi phí <span class='sym-eq'>=</span> <span class='vocab-term'>cheap / cost-effective</span> <span class='sym-opp'>><</span> <span class='vocab-term'>expensive</span>: đắt đỏ.",
-      "<span class='vocab-term'>know your way around</span>: rành đường, thông thạo khu vực.",
-      "<span class='vocab-term'>circulation</span>: số lượng phát hành (báo, tạp chí).",
-      "<span class='vocab-term'>expenditure</span>: khoản chi tiêu <span class='sym-eq'>=</span> <span class='vocab-term'>spending</span>.",
-      "<span class='vocab-term'>emigration</span>: sự di cư (rời khỏi nước mình) <span class='sym-opp'>><</span> <span class='vocab-term'>immigration</span>: sự nhập cư (đến sống ở nước khác).",
-      "<span class='vocab-term'>minimum</span>: mức tối thiểu <span class='sym-opp'>><</span> <span class='vocab-term'>maximum</span>: mức tối đa."
-    ]
-  },
-  {
-    title: "5. Prepositions of Place & Location (Giới từ & Cụm từ chỉ vị trí)",
-    words: [
-      "<span class='vocab-term'>in front of</span>: ở phía trước <span class='sym-opp'>><</span> <span class='vocab-term'>behind</span>: ở phía sau.",
-      "<span class='vocab-term'>to the right of</span>: ở bên phải của <span class='sym-opp'>><</span> <span class='vocab-term'>to the left of</span>: ở bên trái của.",
-      "<span class='vocab-term'>next to</span>: ở ngay bên cạnh <span class='sym-eq'>=</span> <span class='vocab-term'>beside</span>.",
-      "<span class='vocab-term'>between [A] and [B]</span>: ở giữa hai vật / hai nơi.",
-      "<span class='vocab-term'>across from</span>: ở phía đối diện <span class='sym-eq'>=</span> <span class='vocab-term'>opposite</span>.",
-      "<span class='vocab-term'>above</span>: ở phía trên (không chạm bề mặt) <span class='sym-opp'>><</span> <span class='vocab-term'>under</span>: ở phía dưới.",
-      "<span class='vocab-term'>on</span>: ở trên bề mặt (ví dụ: <i>on the desk, on the walls, on the ground floor</i>).",
-      "<span class='vocab-term'>in</span>: ở bên trong không gian có ranh giới (ví dụ: <i>in the room, in the garden</i>).",
-      "<span class='vocab-term'>at</span>: tại địa điểm / số nhà cụ thể (ví dụ: <i>at number 9 Castle Street, at the window</i>).",
-      "<span class='vocab-term'>in the corner of (the room)</span>: ở trong góc phòng.",
-      "<span class='vocab-term'>in the center of (the room)</span>: ở chính giữa trung tâm phòng <span class='sym-eq'>=</span> <span class='vocab-term'>in the middle of</span>.",
-      "<span class='vocab-term'>at the end of (the hallway)</span>: ở cuối hành lang."
-    ]
-  }
+  {"title": "1. Morning & Evening Routines (Sinh hoạt sáng & tối)", "words": ["<span class='vocab-term'>wake up</span>: thức dậy (mở mắt) <span class='sym-opp'>><</span> <span class='vocab-term'>fall asleep</span>: ngủ thiếp đi.", "<span class='vocab-term'>get up</span>: ra khỏi giường <span class='sym-opp'>><</span> <span class='vocab-term'>go to bed</span>: đi ngủ.", "<span class='vocab-term'>set the alarm</span>: đặt báo thức <span class='sym-opp'>><</span> <span class='vocab-term'>turn off the alarm</span>: tắt báo thức.", "<span class='vocab-term'>take a shower / take a bath</span>: đi tắm <span class='sym-eq'>=</span> <span class='vocab-term'>have a shower / have a bath</span>.", "<span class='vocab-term'>brush teeth</span>: đánh răng.", "<span class='vocab-term'>wash face</span>: rửa mặt.", "<span class='vocab-term'>switch off the light</span>: tắt đèn <span class='sym-eq'>=</span> <span class='vocab-term'>turn off the light</span> <span class='sym-opp'>><</span> <span class='vocab-term'>switch on / turn on the light</span>: bật đèn.", "<span class='vocab-term'>go straight to bed</span>: đi thẳng lên giường ngủ luôn (không làm gì thêm).", "<span class='vocab-term'>stay up late</span>: thức khuya <span class='sym-opp'>><</span> <span class='vocab-term'>go to bed early / sleep early</span>: đi ngủ sớm."]},
+  {"title": "2. Meals & Leisure Activities (Ăn uống & Giải trí hằng ngày)", "words": ["<span class='vocab-term'>have breakfast / lunch / dinner</span>: ăn sáng / trưa / tối.", "<span class='vocab-term'>have supper</span>: ăn tối / ăn khuya nhẹ <span class='sym-eq'>=</span> <span class='vocab-term'>have dinner</span>.", "<span class='vocab-term'>make breakfast / lunch / dinner</span>: nấu bữa sáng / trưa / tối <span class='sym-eq'>=</span> <span class='vocab-term'>prepare a meal / cook</span>.", "<span class='vocab-term'>surf the web / internet</span>: lướt web <span class='sym-eq'>=</span> <span class='vocab-term'>go online / browse the internet</span>.", "<span class='vocab-term'>relax with friends</span>: thư giãn, tụ tập cùng bạn bè <span class='sym-eq'>=</span> <span class='vocab-term'>hang out with friends / go out with friends</span>.", "<span class='vocab-term'>keep in good shape</span>: giữ dáng, giữ sức khỏe <span class='sym-eq'>=</span> <span class='vocab-term'>stay healthy / keep fit</span>.", "<span class='vocab-term'>keep one's mind occupied</span>: giữ cho đầu óc bận rộn (tránh buồn chán).", "<span class='vocab-term'>make use of one's time</span>: tận dụng thời gian."]},
+  {"title": "3. Household Chores (Việc nhà)", "words": ["<span class='vocab-term'>help around the house</span>: phụ giúp việc nhà <span class='sym-eq'>=</span> <span class='vocab-term'>do housework / do household chores</span>.", "<span class='vocab-term'>do the laundry</span>: giặt quần áo <span class='sym-eq'>=</span> <span class='vocab-term'>wash clothes</span>.", "<span class='vocab-term'>tidy up</span>: dọn dẹp ngăn nắp <span class='sym-eq'>=</span> <span class='vocab-term'>put things away / clean up</span> <span class='sym-opp'>><</span> <span class='vocab-term'>leave things in a pile / make a mess</span>: để bừa bãi.", "<span class='vocab-term'>wash up</span>: rửa chén bát <span class='sym-eq'>=</span> <span class='vocab-term'>do the washing-up / clean the dishes</span>.", "<span class='vocab-term'>put the rubbish out</span>: đem rác đi đổ <span class='sym-eq'>=</span> <span class='vocab-term'>take the rubbish out to the bins</span>.", "<span class='vocab-term'>do the cleaning</span>: lau dọn nhà cửa.", "<span class='vocab-term'>break down</span>: bị hư hỏng (máy móc, xe cộ) <span class='sym-opp'>><</span> <span class='vocab-term'>work properly</span>: hoạt động tốt."]},
+  {"title": "4. Commuting, Work & Study (Đi lại, Công việc & Học tập)", "words": ["<span class='vocab-term'>catch the bus</span>: bắt xe buýt <span class='sym-eq'>=</span> <span class='vocab-term'>take the bus / get on the bus</span> <span class='sym-opp'>><</span> <span class='vocab-term'>get off the bus</span>: xuống xe buýt.", "<span class='vocab-term'>take a break</span>: nghỉ giải lao <span class='sym-eq'>=</span> <span class='vocab-term'>have a break / rest</span>.", "<span class='vocab-term'>a 9-to-5 office job</span>: công việc văn phòng giờ hành chính (9h sáng – 5h chiều) <span class='sym-eq'>=</span> <span class='vocab-term'>a job with a fixed regular schedule</span> <span class='sym-opp'>><</span> <span class='vocab-term'>a job with varying working hours</span>: công việc giờ giấc linh hoạt/thay đổi.", "<span class='vocab-term'>work late</span>: làm việc muộn, tăng ca <span class='sym-eq'>=</span> <span class='vocab-term'>work overtime</span>.", "<span class='vocab-term'>fill the shelves</span>: chất đầy hàng lên kệ.", "<span class='vocab-term'>work at the checkout</span>: làm việc ở quầy thu ngân.", "<span class='vocab-term'>pass by</span>: ghé qua <span class='sym-eq'>=</span> <span class='vocab-term'>stop by / drop by</span>.", "<span class='vocab-term'>pick up (someone)</span>: đón ai đó <span class='sym-opp'>><</span> <span class='vocab-term'>drop off (someone)</span>: thả/đưa ai đó tới nơi.", "<span class='vocab-term'>get home</span>: về đến nhà <span class='sym-eq'>=</span> <span class='vocab-term'>come home / arrive home</span>."]},
+  {"title": "5. Time Expressions & Schedule (Cụm từ chỉ thời gian & Lịch trình)", "words": ["<span class='vocab-term'>noon</span>: 12 giờ trưa <span class='sym-eq'>=</span> <span class='vocab-term'>midday</span> <span class='sym-opp'>><</span> <span class='vocab-term'>midnight</span>: 12 giờ đêm.", "<span class='vocab-term'>on weekdays</span>: vào các ngày trong tuần (thứ 2 – thứ 6) <span class='sym-opp'>><</span> <span class='vocab-term'>on/at the weekend</span>: vào cuối tuần.", "<span class='vocab-term'>from [time] onwards</span>: từ [mấy giờ] trở đi.", "<span class='vocab-term'>drag on forever</span>: kéo dài lê thê (thời gian trôi chậm)."]}
 ];
 
-// ==========================================
-// DỮ LIỆU PHẦN 3: TRANSCRIPTS + AUDIO (EX 5 - 14)
-// ==========================================
-const baseAudioUrl = "https://ntminhchau.github.io/preielts-lessons/lesson3/";
 const tracks = [
-  {
-    title: "Ex 5: Cardinals",
-    audio: baseAudioUrl + "Exercise%205.mp3",
-    isNumbered: true,
-    sentences: [
-      { en: "1. The sweater costs 46 pounds.", vi: "Chiếc áo len này có giá 46 bảng Anh.", vocab: ["cost (v): có giá bao nhiêu (câu hỏi: How much does it cost?)"] },
-      { en: "2. Tom bought 13 books yesterday.", vi: "Hôm qua Tom đã mua 13 quyển sách.", vocab: ["bought: quá khứ đơn của 'buy' (mua)", "thirteen (13): nhấn âm 2 (-teen)"] },
-      { en: "3. Mary is 26 years old.", vi: "Mary 26 tuổi.", vocab: ["be [number] years old: bao nhiêu tuổi"] },
-      { en: "4. Janet was 40 minutes late.", vi: "Janet đã đến trễ 40 phút.", vocab: ["be late (for sth): bị trễ, muộn giờ", "forty (40): nhấn âm 1 (-ty), viết không có chữ 'u' (khác với four)"] },
-      { en: "5. There are 29 students in my class.", vi: "Có 29 học sinh trong lớp của tôi.", vocab: ["There are + danh từ số nhiều: có..."] },
-      { en: "6. My grandfather has 18 grandchildren.", vi: "Ông nội/ngoại của tôi có 18 người cháu.", vocab: ["grandchildren: các cháu (số nhiều của grandchild)"] },
-      { en: "7. Bill wears size 43.", vi: "Bill mang giày/quần áo cỡ 43.", vocab: ["wear size [number]: mặc / mang kích cỡ số..."] },
-      { en: "8. The temperature was 38 °C yesterday.", vi: "Nhiệt độ hôm qua là 38 độ C.", vocab: ["temperature: nhiệt độ", "degrees Celsius (°C): độ C"] },
-      { en: "9. The train arrived at 12 o'clock.", vi: "Chuyến tàu đã đến lúc 12 giờ đúng.", vocab: ["arrive at + giờ giấc: đến nơi lúc mấy giờ"] },
-      { en: "10. I got 87 on my English test.", vi: "Tôi đạt 87 điểm trong bài kiểm tra tiếng Anh.", vocab: ["get [score] on a test: đạt bao nhiêu điểm trong bài kiểm tra"] }
-    ]
-  },
-  {
-    title: "Ex 6: -teen vs -ty",
-    audio: baseAudioUrl + "Exercise%206.mp3",
-    isNumbered: true,
-    sentences: [
-      { en: "1. The student from New York bought 15 new books last week.", vi: "Sinh viên đến từ New York đã mua 15 quyển sách mới vào tuần trước.", vocab: ["fifteen (15): nhấn âm 2 (-teen) >< fifty (50): nhấn âm 1"] },
-      { en: "2. My uncle George lives at 30 King’s Road.", vi: "Chú George của tôi sống tại số 30 đường King's Road.", vocab: ["live at + số nhà: sống tại địa chỉ..."] },
-      { en: "3. Mr. Johnson was 14 minutes late for his lecture.", vi: "Thầy Johnson đã đến trễ 14 phút cho bài giảng của mình.", vocab: ["lecture: bài giảng đại học, bài thuyết trình"] },
-      { en: "4. It took 16 hours to finish his work.", vi: "Mất 16 tiếng đồng hồ để hoàn thành công việc của anh ấy.", vocab: ["It takes/took + thời gian + to V: mất bao lâu để làm gì"] },
-      { en: "5. Mary finished the test in 70 minutes.", vi: "Mary hoàn thành bài kiểm tra trong vòng 70 phút.", vocab: ["in + khoảng thời gian: trong vòng bao lâu (để xong việc)"] },
-      { en: "6. My friend Alan lost 19 pounds on the first day of class.", vi: "Bạn tôi là Alan đã làm mất 19 bảng Anh vào ngày đầu tiên đi học.", vocab: ["lose (quá khứ: lost): làm mất tiền / đồ vật"] },
-      { en: "7. I paid 80 pounds for that coat.", vi: "Tôi đã trả 80 bảng cho chiếc áo khoác đó.", vocab: ["pay [money] for [sth]: trả bao nhiêu tiền cho món đồ gì"] },
-      { en: "8. He lives at 5062 Green Street, York.", vi: "Anh ấy sống tại số 5062 đường Green, thành phố York.", vocab: ["5062 (fifty sixty-two): số nhà 4 chữ số đọc tách từng cặp 2 số"] },
-      { en: "9. Her address is 1340 Farm Street, Brighton.", vi: "Địa chỉ của cô ấy là 1340 đường Farm, Brighton.", vocab: ["1340 (thirteen forty): đọc tách 13 (thirteen) và 40 (forty)"] },
-      { en: "10. We bought 40 CDs last month.", vi: "Tháng trước chúng tôi đã mua 40 đĩa CD.", vocab: ["forty (40): nhấn âm 1 >< fourteen (14): nhấn âm 2"] }
-    ]
-  },
-  {
-    title: "Ex 7: London Airports",
-    audio: baseAudioUrl + "Exercise%207.mp3",
-    isNumbered: false,
-    sentences: [
-      { en: "When you travel to Britain by sea or air, it is likely that you will arrive in the Southeast.", vi: "Khi bạn du lịch đến nước Anh bằng đường biển hoặc đường hàng không, nhiều khả năng bạn sẽ đặt chân tới vùng Đông Nam.", vocab: ["by sea / by air: bằng đường biển / đường hàng không", "it is likely that...: có nhiều khả năng là... (= probably)"] },
-      { en: "There are two main airports in the London area. One is Heathrow Airport, the other is Gatwick.", vi: "Có hai sân bay chính ở khu vực London. Một là sân bay Heathrow, sân bay còn lại là Gatwick.", vocab: ["One is..., the other is...: Một cái là..., cái còn lại là... (dùng khi có đúng 2 đối tượng)"] },
-      { en: "Heathrow is the world's busiest airport for international traffic.", vi: "Heathrow là sân bay nhộn nhịp nhất thế giới về lưu lượng hàng không quốc tế.", vocab: ["the world's busiest: nhộn nhịp / bận rộn nhất thế giới", "international traffic: lưu lượng giao thông / bay quốc tế"] },
-      { en: "It is about 20 miles outside of London. It's located about 33 km west of central London.", vi: "Nó nằm cách ngoại ô London khoảng 20 dặm. Sân bay tọa lạc cách trung tâm London khoảng 33 km về phía tây.", vocab: ["be located + hướng/vị trí: tọa lạc ở...", "west of central London: phía tây của trung tâm London"] },
-      { en: "It has around 28 million passengers per year.", vi: "Sân bay này đón khoảng 28 triệu lượt hành khách mỗi năm.", vocab: ["passenger: hành khách (đi tàu, xe, máy bay)", "per year: mỗi năm (= a year / annually)"] },
-      { en: "Gatwick is the second major airport. It's about 30 miles, or 50 km to the south of London.", vi: "Gatwick là sân bay lớn thứ hai. Nó nằm cách London khoảng 30 dặm, tương đương 50 km về phía nam.", vocab: ["major airport: sân bay chính / lớn", "to the south of...: ở về phía nam của..."] },
-      { en: "It has about 10 million passengers per year. Have you got all the numbers? I'll repeat it.", vi: "Nơi đây đón khoảng 10 triệu hành khách mỗi năm. Bạn đã ghi lại hết các con số chưa? Tôi sẽ đọc lại nhé.", vocab: ["repeat: lặp lại, nhắc lại"] }
-    ]
-  },
-  {
-    title: "Ex 8: Newspapers",
-    audio: baseAudioUrl + "Exercise%208.mp3",
-    isNumbered: false,
-    sentences: [
-      { en: "You are going to hear about the circulation for some national newspapers in Britain in 1994.", vi: "Bạn sắp nghe về số lượng phát hành của một số tờ báo quốc gia tại Anh vào năm 1994.", vocab: ["circulation: số lượng bản in phát hành", "national newspaper: tờ báo phát hành toàn quốc"] },
-      { en: "The circulation of The Observer from February to July in 1994 was 495,483.", vi: "Số lượng phát hành của tờ The Observer từ tháng 2 đến tháng 7 năm 1994 là 495.483 bản.", vocab: ["from [month] to [month]: từ tháng... đến tháng..."] },
-      { en: "The Independent’s circulation was 275,447.", vi: "Số lượng phát hành của tờ The Independent là 275.447 bản.", vocab: ["275,447: two hundred and seventy-five thousand, four hundred and forty-seven"] },
-      { en: "The Guardian was 400,856 and the Financial Times' circulation was 296,634.", vi: "Tờ The Guardian đạt 400.856 bản và lượng phát hành của Financial Times là 296.634 bản.", vocab: ["400,856: four hundred thousand, eight hundred and fifty-six"] },
-      { en: "The circulation of the Sunday Express was 1,544,404 and the Daily Express was 1,358,246.", vi: "Số lượng phát hành của tờ Sunday Express là 1.544.404 bản và tờ Daily Express là 1.358.246 bản.", vocab: ["1,544,404: one million, five hundred and forty-four thousand, four hundred and four"] },
-      { en: "Britain's most popular papers were The Sun and the Daily Mirror.", vi: "Hai tờ báo phổ biến nhất nước Anh là The Sun và Daily Mirror.", vocab: ["paper (đếm được): tờ báo (= newspaper)", "most popular: phổ biến / được ưa chuộng nhất"] },
-      { en: "The circulation of the Sun was 4,101,988 and the Daily Mirror was 2,496,076.", vi: "Số lượng phát hành của tờ The Sun là 4.101.988 bản và tờ Daily Mirror là 2.496.076 bản.", vocab: ["4,101,988: four million, one hundred and one thousand, nine hundred and eighty-eight"] }
-    ]
-  },
-  {
-    title: "Ex 9: Ordinals",
-    audio: baseAudioUrl + "Exercise%209.mp3",
-    isNumbered: true,
-    sentences: [
-      { en: "1. My office is on the 6th floor.", vi: "Văn phòng của tôi nằm ở tầng 6.", vocab: ["on the [ordinal] floor: ở tầng thứ mấy"] },
-      { en: "2. The team from Shanghai won the 1st place in the tennis match.", vi: "Đội đến từ Thượng Hải đã giành giải nhất trong trận đấu quần vợt.", vocab: ["win the 1st place: giành giải nhất / vị trí quán quân"] },
-      { en: "3. Jim was the 27th in the last marathon race.", vi: "Jim về đích ở vị trí thứ 27 trong cuộc đua ma-ra-tông vừa qua.", vocab: ["marathon race: cuộc đua chạy đường dài"] },
-      { en: "4. Mary's birthday is on the 25th of September.", vi: "Sinh nhật của Mary rơi vào ngày 25 tháng 9.", vocab: ["on the [ordinal] of [month]: dùng 'on' trước ngày tháng cụ thể"] },
-      { en: "5. Our seats are in the 23rd row.", vi: "Chỗ ngồi của chúng ta nằm ở hàng ghế thứ 23.", vocab: ["in the [ordinal] row: ở hàng ghế thứ mấy (rạp phim, nhà hát)"] },
-      { en: "6. The meeting will be on the 3rd of April.", vi: "Cuộc họp sẽ diễn ra vào ngày 3 tháng 4.", vocab: ["3rd (third): số thứ tự của 3"] },
-      { en: "7. The theatre is on the 15th Street.", vi: "Nhà hát nằm trên đường số 15.", vocab: ["theatre (UK) / theater (US): nhà hát, rạp kịch"] },
-      { en: "8. People celebrated the 45th anniversary of the school last year.", vi: "Mọi người đã tổ chức lễ kỷ niệm 45 năm thành lập trường vào năm ngoái.", vocab: ["celebrate the anniversary: tổ chức lễ kỷ niệm"] },
-      { en: "9. Alaska was the 50th state in America.", vi: "Alaska là tiểu bang thứ 50 của nước Mỹ.", vocab: ["state: tiểu bang", "50th (fiftieth): số thứ tự của 50"] },
-      { en: "10. The final exam is on the 26th of June.", vi: "Kỳ thi cuối kỳ diễn ra vào ngày 26 tháng 6.", vocab: ["final exam: kỳ thi cuối kỳ / tốt nghiệp"] }
-    ]
-  },
-  {
-    title: "Ex 10: Expenditure (%)",
-    audio: baseAudioUrl + "Exercise%2010.mp3",
-    isNumbered: false,
-    sentences: [
-      { en: "The percentage of household expenditure on food decreased slightly from 15.1% in 1983 to 11.4% in 1993.", vi: "Tỷ lệ chi tiêu của hộ gia đình cho thực phẩm đã giảm nhẹ từ 15,1% năm 1983 xuống còn 11,4% năm 1993.", vocab: ["household expenditure on...: chi tiêu hộ gia đình cho khoản...", "decrease slightly from A to B: giảm nhẹ từ A xuống B (từ vựng chuẩn IELTS Writing Task 1!)"] },
-      { en: "Alcoholic drink was 7.1% in 1983 but fell to 6% in 1993.", vi: "Đồ uống có cồn chiếm 7,1% vào năm 1983 nhưng đã giảm xuống còn 6% vào năm 1993.", vocab: ["fall to (quá khứ: fell to): giảm xuống mức..."] },
-      { en: "And tobacco was 3.3% in 1983 but only 2.7% in 1993.", vi: "Và thuốc lá chiếm 3,3% vào năm 1983 nhưng chỉ còn 2,7% vào năm 1993.", vocab: ["tobacco: thuốc lá (nói chung)"] },
-      { en: "The percentage on housing increased slightly from 15.1% in 1983 to 15.4% in 1993, and recreation, entertainment and education was 9.2% in 1983, then increased to 10.1% in 1993.", vi: "Tỷ lệ chi cho nhà ở tăng nhẹ từ 15,1% năm 1983 lên 15,4% năm 1993, còn giải trí và giáo dục ở mức 9,2% năm 1983, sau đó tăng lên 10,1% năm 1993.", vocab: ["housing: chi phí nhà ở", "recreation: hoạt động giải trí, tiêu khiển", "increase slightly: tăng nhẹ (>< decrease slightly)"] },
-      { en: "The percentage of consumers' expenditure on other goods and services showed a large jump from 13.5% in 1983 to 19.4% in 1993.", vi: "Tỷ lệ chi tiêu của người tiêu dùng cho các hàng hóa và dịch vụ khác cho thấy một bước nhảy vọt lớn từ 13,5% năm 1983 lên 19,4% năm 1993.", vocab: ["goods and services: hàng hóa và dịch vụ", "show a large jump: cho thấy sự tăng vọt đáng kể"] }
-    ]
-  },
-  {
-    title: "Ex 11: Migration",
-    audio: baseAudioUrl + "Exercise%2011.mp3",
-    isNumbered: false,
-    sentences: [
-      { en: "Here are some figures about Britain's migration in 1993.", vi: "Dưới đây là một số số liệu về tình hình di cư và nhập cư của nước Anh vào năm 1993.", vocab: ["figures: các con số, số liệu thống kê", "migration: sự di chuyển cư trú (bao gồm cả di cư và nhập cư)"] },
-      { en: "There were 227,000 people who left Britain to live abroad.", vi: "Có 227.000 người đã rời khỏi nước Anh để ra nước ngoài sinh sống.", vocab: ["live abroad: sống ở nước ngoài (= live overseas)"] },
-      { en: "25% of them left for other EU countries. 19% left for Australia, Canada or New Zealand.", vi: "25% trong số họ chuyển đến các nước EU khác. 19% chuyển đến Úc, Canada hoặc New Zealand.", vocab: ["leave for [place]: rời đi để tới một nơi nào đó"] },
-      { en: "16% left for the United States, 13% for Commonwealth countries and 6% for the Middle East, 2% of them left for South Africa.", vi: "16% tới Hoa Kỳ, 13% tới các nước thuộc Khối Thịnh vượng chung, 6% tới Trung Đông và 2% trong số đó tới Nam Phi.", vocab: ["Commonwealth countries: các quốc gia thuộc Khối Thịnh vượng chung Anh"] },
-      { en: "There were 215,900 new residents who came to live in Britain.", vi: "Có 215.900 cư dân mới đã chuyển đến sinh sống tại nước Anh.", vocab: ["resident: cư dân, người sinh sống lâu dài"] },
-      { en: "32% of them came from other EU countries and 16% of them came from Australia, Canada or New Zealand.", vi: "32% trong số họ đến từ các nước EU khác và 16% đến từ Úc, Canada hoặc New Zealand.", vocab: ["come from...: đến từ..."] },
-      { en: "22% of them came from other Commonwealth countries and 8% from the USA. 3% came from the Middle East and 3% from South Africa.", vi: "22% đến từ các nước Khối Thịnh vượng chung khác và 8% từ Mỹ. 3% đến từ Trung Đông và 3% từ Nam Phi.", vocab: ["the USA / the United States: Hợp chủng quốc Hoa Kỳ (luôn có 'the')"] }
-    ]
-  },
-  {
-    title: "Ex 12: Money & Prices",
-    audio: baseAudioUrl + "Exercise%2012.mp3",
-    isNumbered: true,
-    sentences: [
-      { en: "1. How much does this cost, please? That'll be 25 pounds.", vi: "Xin hỏi món này giá bao nhiêu ạ? Món đó giá 25 bảng.", vocab: ["That'll be + giá tiền: tổng tiền của bạn là... (cách nói lịch sự của thu ngân)"] },
-      { en: "2. What's the price of that book, please? That's 18 pounds 50.", vi: "Xin hỏi giá của quyển sách kia là bao nhiêu? Quyển đó giá 18 bảng 50 xu.", vocab: ["What's the price of...?: Giá của... là bao nhiêu? (= How much is...?)"] },
-      { en: "3. How much are those shoes, please? Only 30 pounds.", vi: "Xin hỏi đôi giày kia bao nhiêu tiền ạ? Chỉ 30 bảng thôi.", vocab: ["shoes (luôn số nhiều): dùng 'How much are...'"] },
-      { en: "4. How much is that, please? It’s 40 pounds.", vi: "Cái đó bao nhiêu tiền vậy ạ? Nó giá 40 bảng.", vocab: ["How much is that?: Cái đó giá bao nhiêu?"] },
-      { en: "5. How much is the bill please? It comes to 90 pounds 50 altogether.", vi: "Xin hỏi hóa đơn hết bao nhiêu ạ? Tổng cộng tất cả hết 90 bảng 50 xu.", vocab: ["come to [amount] altogether: tổng cộng lên tới bao nhiêu tiền"] },
-      { en: "6. Can you tell me how much is left in my bank account, please? Just a moment ... yes, it's exactly 335 pounds.", vi: "Bạn có thể cho tôi biết tài khoản ngân hàng của tôi còn lại bao nhiêu tiền không? Chờ một chút nhé... vâng, còn đúng 335 bảng ạ.", vocab: ["be left in bank account: còn dư lại trong tài khoản ngân hàng", "exactly: chính xác, đúng chẵn"] },
-      { en: "7. How much will it cost to send this letter to France? That'll be 50p.", vi: "Gửi lá thư này sang Pháp sẽ tốn bao nhiêu tiền ạ? Hết 50 xu (50p) ạ.", vocab: ["send a letter to...: gửi thư tới..."] },
-      { en: "8. What's the price of that bike over there? Let me see... it'll be 125 pounds.", vi: "Chiếc xe đạp đằng kia giá bao nhiêu vậy? Để tôi xem nào... chiếc đó giá 125 bảng.", vocab: ["over there: ở đằng kia", "Let me see...: Để tôi xem nào... (cụm từ câu giờ tự nhiên khi nói)"] },
-      { en: "9. Excuse me, how much is the return ticket to Edinburgh? The day return ticket is 17 pounds 40.", vi: "Xin lỗi, vé khứ hồi đi Edinburgh giá bao nhiêu ạ? Vé khứ hồi đi về trong ngày là 17 bảng 40 xu.", vocab: ["day return ticket: vé khứ hồi đi và về trong cùng một ngày"] },
-      { en: "10. How much does this cost, please? Oh, this? It's only 60p.", vi: "Xin hỏi cái này bao nhiêu tiền ạ? Ồ, cái này hả? Chỉ có 60 xu thôi.", vocab: ["60p (sixty pence / sixty p): 60 xu Anh"] }
-    ]
-  },
-  {
-    title: "Ex 13: London Transport",
-    audio: baseAudioUrl + "Exercise%2013.mp3",
-    isNumbered: false,
-    sentences: [
-      { en: "London has been called the most expensive city in the world, though like all other cities, if you know your way around, you can always find lower prices that people normally pay.", vi: "London được gọi là thành phố đắt đỏ nhất thế giới, mặc dù giống như mọi thành phố khác, nếu thạo đường, bạn luôn có thể tìm được mức giá thấp hơn mức người ta thường trả.", vocab: ["know your way around (a place): rành đường, thông thạo địa bàn", "lower prices: mức giá thấp hơn / phải chăng hơn"] },
-      { en: "Transport is expensive compared with other places.", vi: "Chi phí đi lại đắt đỏ hơn so với những nơi khác.", vocab: ["compared with / to...: so với... (dùng để so sánh đối chiếu)"] },
-      { en: "The minimum bus fare is 40p. This is only for about a kilometre's ride. If you want to go further, you have to pay more.", vi: "Giá vé xe buýt tối thiểu là 40 xu, chỉ áp dụng cho quãng đường khoảng 1 km. Nếu muốn đi xa hơn, bạn phải trả thêm tiền.", vocab: ["minimum: tối thiểu >< maximum: tối đa", "bus fare: giá vé xe buýt", "go further: đi xa hơn"] },
-      { en: "The fares on the underground are the same. The minimum fare is 50p, and if you want to go more than two or three stations, it costs more.", vi: "Giá vé tàu điện ngầm cũng tương tự. Mức tối thiểu là 50 xu, và nếu bạn muốn đi qua nhiều hơn hai hoặc ba trạm dừng, chi phí sẽ đắt hơn.", vocab: ["the underground: hệ thống tàu điện ngầm (Anh - Anh)", "station: trạm dừng / nhà ga"] },
-      { en: "The minimum taxi fare is 2 pounds. If you want to go out of London, you can take a coach.", vi: "Giá cước taxi tối thiểu là 2 bảng. Nếu muốn đi ra ngoài London, bạn có thể đi xe khách đường dài.", vocab: ["coach: xe khách đường dài (khác với bus chạy nội thành)"] },
-      { en: "It is the easiest and most economical way to travel around London by coach. A coach fare is about 1 pound 20.", vi: "Đi lại quanh London bằng xe khách là cách dễ nhất và tiết kiệm nhất. Giá vé xe khách khoảng 1 bảng 20 xu.", vocab: ["economical (adj): tiết kiệm chi phí, kinh tế (= cheap / cost-effective)"] }
-    ]
-  },
-  {
-    title: "Ex 14: London Living",
-    audio: baseAudioUrl + "Exercise%2014.mp3",
-    isNumbered: false,
-    sentences: [
-      { en: "In London, accommodation is another very expensive thing.", vi: "Ở London, chỗ ở là một khoản cực kỳ đắt đỏ khác.", vocab: ["accommodation: chỗ ở, nơi lưu trú (danh từ không đếm được)"] },
-      { en: "You would pay about 40 pounds a week for one room. If you want to rent a one-bedroom it will cost more. You would generally pay about 200 pounds per week for it.", vi: "Bạn sẽ phải trả khoảng 40 bảng một tuần cho một phòng đơn. Nếu muốn thuê căn hộ 1 phòng ngủ thì sẽ đắt hơn, thông thường bạn phải trả khoảng 200 bảng mỗi tuần.", vocab: ["one-bedroom (flat): căn hộ có 1 phòng ngủ riêng", "generally: thông thường, nhìn chung"] },
-      { en: "A telephone call to another London number costs 50p and posting a letter costs 40p.", vi: "Một cuộc gọi điện thoại tới số khác trong London tốn 50 xu và gửi một lá thư tốn 40 xu.", vocab: ["post a letter: gửi thư qua đường bưu điện"] },
-      { en: "A loaf of bread is 40p; a bottle of beer is 1 pound 50.", vi: "Một ổ bánh mì giá 40 xu; một chai bia giá 1 bảng 50 xu.", vocab: ["a loaf of bread: một ổ bánh mì (lượng từ chuẩn cho bread)"] },
-      { en: "Very few international students will have their own washing machines so it is likely that you will have to do your washing at a launderette, which is a place where washing machines are provided for the general public.", vi: "Rất ít sinh viên quốc tế có máy giặt riêng nên khả năng cao là bạn sẽ phải giặt đồ ở tiệm giặt tự động, nơi cung cấp máy giặt cho công chúng sử dụng.", vocab: ["do your washing: giặt quần áo (= do the laundry)", "launderette: tiệm giặt ủi tự động công cộng", "the general public: công chúng, người dân nói chung"] },
-      { en: "Here are some prices for the use of a washing machine. It’s 2 pounds 50 for using a large washing machine and 1 pound 80 for using a small one.", vi: "Dưới đây là một số mức giá sử dụng máy giặt. Phí là 2 bảng 50 xu cho máy giặt cỡ lớn và 1 bảng 80 xu cho máy cỡ nhỏ.", vocab: ["the use of...: việc sử dụng..."] },
-      { en: "You have to pay 1 pound 50 for using a tumble drier, about 2 pounds 40 for a medium-sized packet of washing powder.", vi: "Bạn phải trả 1 bảng 50 xu để dùng máy sấy quần áo, và khoảng 2 bảng 40 xu cho một gói bột giặt cỡ vừa.", vocab: ["tumble drier: máy sấy quần áo", "medium-sized packet of washing powder: gói bột giặt cỡ vừa"] }
-    ]
-  }
+  {"title": "Ex 1: Telling Time", "audio": "https://ntminhchau.github.io/preielts-lessons/lesson1/Exercise%201.mp3", "isNumbered": true, "sentences": [{"en": "1. A: Excuse me. Can you tell me the time, please? — B: Yes, it's a quarter to three.", "vi": "A: Xin lỗi. Bạn có thể cho tôi biết mấy giờ rồi không? — B: Vâng, bây giờ là 3 giờ kém 15 (2:45).", "vocab": ["Can you tell me the time?: Cho tôi biết mấy giờ rồi?", "a quarter to three: 3 giờ kém 15 (a quarter = 15 phút)"]}, {"en": "2. A: Do you have the right time, please? — B: I think it's half past one.", "vi": "A: Bạn có biết chính xác mấy giờ rồi không? — B: Tôi nghĩ là 1 giờ rưỡi (1:30).", "vocab": ["half past one: 1 giờ rưỡi (half = 30 phút)"]}, {"en": "3. A: Do you know what time the next train to Leeds is, please? — B: Yes, it's twenty to four.", "vi": "A: Bạn có biết chuyến tàu tiếp theo đi Leeds khởi hành lúc mấy giờ không? — B: Có, 4 giờ kém 20 (3:40).", "vocab": ["twenty to four: 4 giờ kém 20 (3:40)"]}, {"en": "4. A: When do the banks open, please? — B: At nine o'clock.", "vi": "A: Xin hỏi mấy giờ các ngân hàng mở cửa ạ? — B: Lúc 9 giờ đúng (9:00).", "vocab": ["nine o'clock: 9 giờ đúng"]}, {"en": "5. A: What time does the film finish, please? — B: Twenty past seven.", "vi": "A: Xin hỏi bộ phim kết thúc lúc mấy giờ? — B: 7 giờ 20 (7:20).", "vocab": ["twenty past seven: 7 giờ 20 (past = giờ hơn)"]}, {"en": "6. A: When did they come? — B: At twenty-five to five.", "vi": "A: Họ đã đến lúc mấy giờ? — B: Lúc 5 giờ kém 25 (4:35).", "vocab": ["twenty-five to five: 5 giờ kém 25 (4:35)"]}, {"en": "7. A: What time do you finish your work today? — B: Half past five.", "vi": "A: Hôm nay mấy giờ bạn tan làm? — B: 5 giờ rưỡi (5:30).", "vocab": ["finish work: tan làm, xong việc"]}, {"en": "8. A: Do you know when the play finishes? — B: Yes, at exactly ten past ten.", "vi": "A: Bạn có biết vở kịch kết thúc lúc mấy giờ không? — B: Có, đúng 10 giờ 10 (10:10).", "vocab": ["play (n): vở kịch", "exactly: chính xác, đúng"]}, {"en": "9. A: Excuse me, please. What time does the Glasgow train arrive? — B: 2:30 (two thirty).", "vi": "A: Xin lỗi, chuyến tàu từ Glasgow đến lúc mấy giờ ạ? — B: 2 giờ 30.", "vocab": ["arrive: đến nơi"]}, {"en": "10. A: When is the next flight to Paris? — B: 11:40 (eleven forty).", "vi": "A: Chuyến bay tiếp theo đi Paris là lúc mấy giờ? — B: 11 giờ 40.", "vocab": ["flight to [place]: chuyến bay tới..."]}, {"en": "11. A: What time does the Oxford train arrive? — B: 18:30 (eighteen thirty).", "vi": "A: Chuyến tàu Oxford đến lúc mấy giờ? — B: 18 giờ 30.", "vocab": ["18:30: cách đọc giờ 24h ở ga tàu / sân bay"]}, {"en": "12. A: When does the Tokyo flight leave? — B: 19:40 (nineteen forty).", "vi": "A: Chuyến bay đi Tokyo khởi hành lúc mấy giờ? — B: 19 giờ 40.", "vocab": ["leave: rời đi, khởi hành (= depart)"]}, {"en": "13. A: What's the next train to Liverpool? — B: 5:10 (ten past five).", "vi": "A: Chuyến tàu tiếp theo đi Liverpool là mấy giờ? — B: 5 giờ 10.", "vocab": ["ten past five: 5 giờ 10"]}, {"en": "14. A: What time does the London train arrive? — B: 7:20 (twenty past seven).", "vi": "A: Chuyến tàu London đến lúc mấy giờ? — B: 7 giờ 20.", "vocab": ["twenty past seven: 7 giờ 20"]}, {"en": "15. A: When does your mother come? — B: 9:30 (half past nine).", "vi": "A: Mẹ bạn mấy giờ tới? — B: 9 giờ rưỡi (9:30).", "vocab": ["half past nine: 9 giờ rưỡi"]}, {"en": "16. A: When does the teacher come? — B: 8:10 (ten past eight).", "vi": "A: Giáo viên mấy giờ tới? — B: 8 giờ 10.", "vocab": ["ten past eight: 8 giờ 10"]}]},
+  {"title": "Ex 2: Tom's Day", "audio": "https://ntminhchau.github.io/preielts-lessons/lesson1/Exercise%202.mp3", "isNumbered": true, "sentences": [{"en": "Helen: How do you spend your day, Tom?", "vi": "Helen: Một ngày của cậu trôi qua thế nào, Tom?", "vocab": ["spend one's day: dành thời gian trong ngày"]}, {"en": "Tom: Well, right now, I'm in high school, but I also have a part-time job. So I'm pretty busy. I get up early, around 6:00 a.m.", "vi": "Tom: À, hiện tại mình đang học cấp 3, nhưng mình cũng có một công việc bán thời gian nữa. Nên mình khá bận. Mình dậy sớm, tầm 6 giờ sáng.", "vocab": ["part-time job: công việc bán thời gian", "get up early: dậy sớm"]}, {"en": "Tom: Then I work from seven until nine. I go to school at 9:30, and I study until 4:00 p.m. Then I work again from five until seven.", "vi": "Tom: Sau đó mình làm việc từ 7h đến 9h. Mình đến trường lúc 9h30 và học tới 4h chiều. Rồi mình lại làm việc tiếp từ 5h đến 7h.", "vocab": ["from A until B: từ lúc A cho tới lúc B"]}, {"en": "Helen: So what do you do? — Tom: I'm a dog walker. — Helen: What? What's that?", "vi": "Helen: Vậy cậu làm nghề gì? — Tom: Mình là người dắt chó đi dạo. — Helen: Cái gì cơ? Nghề đó là sao?", "vocab": ["dog walker: người làm nghề dắt chó đi dạo thuê"]}, {"en": "Tom: A dog walker. I take people's dogs for walks. It's great, and it keeps me in good shape, too.", "vi": "Tom: Người dắt chó đi dạo ấy. Mình dắt chó của mọi người đi dạo. Công việc rất tuyệt, và nó cũng giúp mình giữ dáng khỏe mạnh nữa.", "vocab": ["take dogs for walks: dắt chó đi dạo", "keep me in good shape: giúp tôi giữ dáng / khỏe mạnh"]}, {"en": "Helen: Then, what do you do after seven? — Tom: I have supper at 7:30. I start to do my homework at 8:00.", "vi": "Helen: Vậy sau 7 giờ tối cậu làm gì? — Tom: Mình ăn tối lúc 7h30. Mình bắt đầu làm bài tập về nhà lúc 8h00.", "vocab": ["have supper: ăn tối (= have dinner)"]}, {"en": "Tom: It often takes about an hour and a half to finish the work, then I watch TV for about two hours. I go to bed at 11:30.", "vi": "Tom: Thường mất khoảng một tiếng rưỡi để làm xong bài, sau đó mình xem tivi khoảng 2 tiếng. Mình đi ngủ lúc 11h30.", "vocab": ["an hour and a half: một tiếng rưỡi (1.5 tiếng)", "go to bed: đi ngủ"]}, {"en": "Helen: Your day is hard, the same as mine is.", "vi": "Helen: Một ngày của cậu vất vả thật đấy, giống hệt ngày của mình.", "vocab": ["the same as...: giống như..."]}]},
+  {"title": "Ex 3: Daily Schedules", "audio": "https://ntminhchau.github.io/preielts-lessons/lesson1/Exercise%203.mp3", "isNumbered": true, "sentences": [{"en": "Susan: Hello, my name is Susan Miller, I'm a newspaper reporter. I'm taking a survey on people's daily schedules. Mike, could you tell me what your job is?", "vi": "Susan: Xin chào, tôi tên là Susan Miller, tôi là phóng viên báo chí. Tôi đang thực hiện một khảo sát về lịch trình hằng ngày của mọi người. Mike, anh có thể cho biết công việc của anh là gì không?", "vocab": ["newspaper reporter: phóng viên báo chí", "take a survey on...: thực hiện khảo sát về..."]}, {"en": "Mike: Sure. I'm a bank manager.", "vi": "Mike: Chắc chắn rồi. Tôi là quản lý ngân hàng.", "vocab": ["bank manager: quản lý / giám đốc chi nhánh ngân hàng"]}, {"en": "Susan: That's great. So what are your working hours?", "vi": "Susan: Tuyệt quá. Vậy giờ làm việc của anh thế nào?", "vocab": ["working hours: giờ làm việc"]}, {"en": "Mike: Well, it's a regular 9-to-5 office job, so I get up at 7 a.m. and get home around 6 p.m. That's OK, though I like to go out with my friends at night. I go to bed around 11.", "vi": "Mike: À, đó là công việc văn phòng giờ hành chính 9h–5h đều đặn, nên tôi dậy lúc 7h sáng và về nhà tầm 6h chiều. Mọi thứ đều ổn, dù tôi thích ra ngoài tụ tập với bạn bè vào buổi tối. Tôi đi ngủ khoảng 11h.", "vocab": ["regular 9-to-5 office job: công việc văn phòng giờ hành chính cố định", "get home: về đến nhà (không dùng 'to')"]}, {"en": "Susan: Thank you, Mike. What about you, Ellen?", "vi": "Susan: Cảm ơn anh Mike. Còn chị thì sao, Ellen?", "vocab": ["What about you?: Còn bạn thì sao?"]}, {"en": "Ellen: My job is a bit different. I'm a flight attendant. I start work at 6 in the morning, so I have to get up before 5 a.m.", "vi": "Ellen: Công việc của tôi hơi khác một chút. Tôi là tiếp viên hàng không. Tôi bắt đầu làm việc lúc 6h sáng, nên tôi phải thức dậy trước 5h sáng.", "vocab": ["flight attendant: tiếp viên hàng không"]}, {"en": "Susan: Wow, that's too early for me. I usually get up at 8 in the morning.", "vi": "Susan: Chà, giờ đó quá sớm đối với tôi. Tôi thường thức dậy lúc 8h sáng.", "vocab": ["too early: quá sớm"]}, {"en": "Ellen: Why do you get up so late?", "vi": "Ellen: Tại sao chị lại dậy muộn thế?", "vocab": ["get up late: dậy muộn"]}, {"en": "Susan: Because I go to bed very late, usually about 1 o'clock in the morning. I get home at 8 in the evening, then I often have to work late for next day's newspaper.", "vi": "Susan: Vì tôi đi ngủ rất muộn, thường khoảng 1h sáng. Tôi về nhà lúc 8h tối, sau đó tôi thường phải làm việc khuya để kịp số báo ngày hôm sau.", "vocab": ["work late: làm việc muộn / thức khuya làm việc"]}, {"en": "Ellen: I see. Well, I can't stay up that late. I often have long flights so I don't get home until 9 o'clock at night. But I always go straight to bed around 10.", "vi": "Ellen: Tôi hiểu rồi. Chà, tôi không thể thức khuya đến thế được. Tôi thường có các chuyến bay dài nên mãi tới 9h tối mới về đến nhà. Nhưng tôi luôn đi thẳng lên giường ngủ luôn vào khoảng 10h.", "vocab": ["stay up late: thức khuya", "go straight to bed: đi thẳng lên giường ngủ luôn"]}, {"en": "Susan: Thank you very much, Ellen.", "vi": "Susan: Cảm ơn chị rất nhiều, Ellen.", "vocab": ["Thank you very much: Cảm ơn rất nhiều"]}]},
+  {"title": "Ex 8: Short Dialogues", "audio": "https://ntminhchau.github.io/preielts-lessons/lesson1/Exercise%208.mp3", "isNumbered": true, "sentences": [{"en": "1. ASSISTANT: Hi, my name is Jan Cresiik and I'm here to inform you about the course schedules.", "vi": "Trợ lý: Chào bạn, tôi tên là Jan Cresiik và tôi có mặt ở đây để thông báo cho bạn về lịch trình các khóa học.", "vocab": ["inform sb about sth: thông báo cho ai về điều gì", "course schedule: lịch trình khóa học"]}, {"en": "STUDENT: When is the drama course starting? — ASSISTANT: It will begin as scheduled on the 30th of May.", "vi": "Sinh viên: Khi nào khóa học kịch bắt đầu vậy ạ? — Trợ lý: Khóa học sẽ bắt đầu đúng như lịch trình vào ngày 30 tháng 5.", "vocab": ["drama course: khóa học kịch nghệ", "as scheduled: đúng theo lịch trình"]}, {"en": "STUDENT: Do we go straight to the classroom? — ASSISTANT: No, the first class will be held at the auditorium at 5.30 pm.", "vi": "Sinh viên: Chúng em có đi thẳng tới phòng học không ạ? — Trợ lý: Không, buổi học đầu tiên sẽ được tổ chức tại hội trường lúc 5h30 chiều.", "vocab": ["go straight to: đi thẳng tới", "be held at: được tổ chức tại", "auditorium: giảng đường lớn / hội trường"]}, {"en": "2. MAN: Hi, what can I do for you? — WOMAN: We'd like to buy tickets for the Jonestown concert tonight, please.", "vi": "Nhân viên: Xin chào, tôi có thể giúp gì cho quý khách? — Khách nữ: Chúng tôi muốn mua vé cho buổi hòa nhạc Jonestown tối nay.", "vocab": ["What can I do for you?: Tôi có thể giúp gì cho bạn?"]}, {"en": "MAN: Ok. How many tickets do you need? — WOMAN: Two front row tickets, please. — MAN: Here you go. Are you paying in cash or by card?", "vi": "Nhân viên: Vâng. Quý khách cần bao nhiêu vé ạ? — Khách nữ: Cho tôi 2 vé hàng ghế đầu. — Nhân viên: Của chị đây. Chị thanh toán bằng tiền mặt hay bằng thẻ ạ?", "vocab": ["front row ticket: vé hàng ghế đầu", "pay in cash / by card: trả bằng tiền mặt / bằng thẻ"]}, {"en": "WOMAN: Cash. What time does the concert start? — MAN: The concert starts at 7 pm but admission will start at 4.30 pm.", "vi": "Khách nữ: Tiền mặt. Mấy giờ buổi hòa nhạc bắt đầu vậy? — Nhân viên: Buổi hòa nhạc bắt đầu lúc 7h tối nhưng cửa soát vé vào sẽ mở từ 4h30 chiều.", "vocab": ["admission: việc mở cửa cho khán giả vào"]}, {"en": "MAN: It's only 2 pm so you have enough time to get to the venue and make yourselves comfortable before show time.", "vi": "Nhân viên: Bây giờ mới 2h chiều thôi nên chị có dư thời gian để tới địa điểm tổ chức và ổn định chỗ ngồi thoải mái trước giờ diễn.", "vocab": ["venue: địa điểm tổ chức sự kiện", "make yourselves comfortable: tự nhiên / ổn định chỗ ngồi thoải mái"]}, {"en": "3. MICHELLE: Hi, there seems to be a problem with the fridge I bought from you last week and I would like a technician to come around and check it, please.", "vi": "Michelle: Xin chào, chiếc tủ lạnh tôi mua bên anh tuần trước hình như có vấn đề và tôi muốn một kỹ thuật viên ghé qua kiểm tra giúp.", "vocab": ["there seems to be a problem with...: hình như có vấn đề với...", "technician: kỹ thuật viên", "come around: ghé qua"]}, {"en": "MAN: Oh, I'm sorry to hear about that, ma'am. May I have your name, please? — MICHELLE: My name is Michelle Trager.", "vi": "Nhân viên: Ồ, rất tiếc khi nghe điều đó thưa bà. Cho tôi xin tên của bà được không ạ? — Michelle: Tên tôi là Michelle Trager.", "vocab": ["I'm sorry to hear about that: Tôi rất tiếc khi nghe tin đó"]}, {"en": "MAN: And your address, please? — MICHELLE: It's No. 17 Primrose Cottage, High Street, Cambridge.", "vi": "Nhân viên: Và xin cho biết địa chỉ của bà ạ? — Michelle: Địa chỉ là số 17 Primrose Cottage, đường High Street, Cambridge.", "vocab": ["Cottage: nhà nhỏ ở vùng quê / ngoại ô"]}, {"en": "MAN: OK, just give me a moment to check the technician's log... ah, we have a technician that will be servicing another customer near your area this afternoon, so, I can schedule you for a 2 pm visit. Is that OK?", "vi": "Nhân viên: Vâng, chờ tôi một lát để kiểm tra sổ lịch trình của kỹ thuật viên... à, chiều nay có kỹ thuật viên bảo trì cho khách khác gần khu vực của bà, nên tôi có thể xếp lịch ghé nhà bà lúc 2h chiều. Giờ đó ổn chứ ạ?", "vocab": ["give me a moment: chờ tôi một lát", "service (v): bảo trì, sửa chữa", "schedule sb for a visit: xếp lịch hẹn tới thăm/kiểm tra"]}, {"en": "MICHELLE: Oh, no, that's not a good time for me because I have to pick up my son from school and that'll take about an hour and a half, so I'll be available after 3.30 pm. Can we adjust the time, please?", "vi": "Michelle: Ồ không, giờ đó không tiện cho tôi vì tôi phải đón con trai tan học và việc đó mất khoảng một tiếng rưỡi, nên tôi sẽ rảnh sau 3h30 chiều. Mình điều chỉnh lại giờ được không?", "vocab": ["pick up my son from school: đón con trai ở trường", "available: rảnh, có mặt", "adjust the time: điều chỉnh lại giờ"]}, {"en": "MAN: I don't think that's going to be a problem. OK, Miss Trager, please expect our technician to arrive at your specified time.", "vi": "Nhân viên: Tôi nghĩ điều đó không thành vấn đề. Vâng thưa cô Trager, kỹ thuật viên của chúng tôi sẽ đến đúng khung giờ cô đã hẹn.", "vocab": ["specified time: thời gian đã chỉ định / hẹn trước"]}, {"en": "4. WOMAN: Fitness Centre Club, Bethany speaking. — MAN: Hi, Bethany. This is Jeremy Irons. I'd like to inquire about your gym membership card. I want to give it to my sister for her birthday.", "vi": "Nhân viên: Câu lạc bộ Thể hình Fitness Centre, Bethany xin nghe. — Khách nam: Chào Bethany. Tôi là Jeremy Irons. Tôi muốn hỏi thông tin về thẻ hội viên phòng gym bên bạn. Tôi muốn tặng thẻ này cho em gái nhân dịp sinh nhật.", "vocab": ["inquire about: hỏi thăm thông tin về...", "gym membership card: thẻ hội viên phòng tập gym"]}, {"en": "WOMAN: Excellent gift idea, Mr. Irons! The gym membership card has a minimum 12-month contract but you have the option to pay in either a full or on a monthly basis.", "vi": "Nhân viên: Ý tưởng quà tặng tuyệt vời đấy thưa ông Irons! Thẻ hội viên có hợp đồng tối thiểu 12 tháng nhưng ông có thể chọn thanh toán trọn gói một lần hoặc đóng theo từng tháng.", "vocab": ["minimum 12-month contract: hợp đồng tối thiểu 12 tháng", "on a monthly basis: theo định kỳ hằng tháng"]}, {"en": "WOMAN: It's 600 pounds if you pay in full at 50 pounds per month but if you want to pay monthly, it's 70 pounds per month.", "vi": "Nhân viên: Phí là 600 bảng nếu thanh toán trọn gói (tính ra 50 bảng/tháng), còn nếu muốn đóng từng tháng thì là 70 bảng/tháng.", "vocab": ["pay in full: thanh toán toàn bộ một lần"]}, {"en": "MAN: I think I'd rather pay in full, since it'll save me 240 pounds and I could get her something else with it. — WOMAN: Good thinking, sir!", "vi": "Khách nam: Tôi nghĩ tôi thà trả trọn gói luôn, vì như vậy tiết kiệm được 240 bảng và tôi có thể dùng tiền đó mua thêm món khác cho em ấy. — Nhân viên: Tính toán rất hợp lý thưa ông!", "vocab": ["would rather + V: thà / thích làm gì hơn"]}, {"en": "MAN: By the way, what time does the gym open? — WOMAN: We open at 7.30 am Monday to Friday and at 9 am on weekends.", "vi": "Khách nam: Nhân tiện, mấy giờ phòng gym mở cửa vậy? — Nhân viên: Chúng tôi mở cửa lúc 7h30 sáng từ thứ Hai đến thứ Sáu và 9h sáng vào cuối tuần.", "vocab": ["By the way: Nhân tiện đây"]}, {"en": "5. WOMAN: Hello, is this the customer service department? — MAN: Yes, Ma'am. How may I help you?", "vi": "Khách nữ: Xin chào, đây có phải phòng chăm sóc khách hàng không ạ? — Nhân viên: Vâng thưa bà. Tôi có thể giúp gì cho bà ạ?", "vocab": ["customer service department: phòng chăm sóc khách hàng"]}, {"en": "WOMAN: The dishwasher I bought from you a year ago needs repairs. — MAN: OK, Ma'am, can I have your name please? — WOMAN: I'm Julia.", "vi": "Khách nữ: Chiếc máy rửa bát tôi mua bên anh cách đây một năm đang cần sửa chữa. — Nhân viên: Vâng thưa bà, cho tôi xin tên của bà ạ? — Khách nữ: Tôi là Julia.", "vocab": ["need repairs: cần được sửa chữa"]}, {"en": "MAN: OK, Miss Julia. Our technician will be available this afternoon. Would you be fine if he comes by at 4.40 pm? — WOMAN: Yes, that would be perfect, thank you.", "vi": "Nhân viên: Vâng cô Julia. Kỹ thuật viên của chúng tôi rảnh chiều nay. Cô thấy tiện nếu anh ấy ghé qua lúc 4h40 chiều không? — Khách nữ: Vâng, giờ đó hoàn hảo, cảm ơn anh.", "vocab": ["come by: ghé qua (= pass by)"]}, {"en": "6. WOMAN: Manchester Employment Centre, how can I help you? — MAN: Hi, good afternoon. I'm new in this town and I'd like to inquire about some available part-time jobs, please.", "vi": "Nhân viên: Trung tâm Việc làm Manchester xin nghe, tôi giúp gì được cho bạn? — Khách nam: Chào buổi chiều. Tôi mới chuyển đến thị trấn này và muốn hỏi về các công việc bán thời gian đang tuyển dụng.", "vocab": ["Employment Centre: trung tâm giới thiệu việc làm", "available part-time jobs: việc làm thêm đang trống vị trí"]}, {"en": "WOMAN: OK, may I have your name, please? — MAN: It's Oliver Stonewall.", "vi": "Nhân viên: Vâng, cho tôi xin tên của bạn? — Khách nam: Tôi là Oliver Stonewall.", "vocab": []}, {"en": "WOMAN: OK, Mr. Stonewall, the only part-time job available at the moment is for an accountant at a bank. The pay is 7 pounds per hour but the working hours will vary.", "vi": "Nhân viên: Vâng anh Stonewall, công việc bán thời gian duy nhất hiện có là vị trí kế toán tại ngân hàng. Lương là 7 bảng một giờ nhưng giờ làm việc sẽ thay đổi linh hoạt.", "vocab": ["at the moment: hiện tại, lúc này", "accountant: nhân viên kế toán", "working hours will vary: giờ làm việc sẽ thay đổi"]}, {"en": "MAN: That won't do because I go to university so I need something with a fixed regular schedule.", "vi": "Khách nam: Như vậy không được rồi vì tôi đang học đại học nên tôi cần công việc có lịch trình cố định đều đặn.", "vocab": ["That won't do: Như vậy không được / không phù hợp", "fixed regular schedule: lịch trình cố định đều đặn"]}, {"en": "WOMAN: I see. Well, what time would be most convenient for you? — MAN: I can work Monday to Friday from 6 pm onwards. — WOMAN: OK, I'll take note of that and call you if anything comes up.", "vi": "Nhân viên: Tôi hiểu rồi. Vậy khung giờ nào sẽ thuận tiện nhất cho bạn? — Khách nam: Tôi có thể làm việc từ thứ Hai đến thứ Sáu từ 6h tối trở đi. — Nhân viên: Được rồi, tôi sẽ ghi chú lại và gọi cho bạn nếu có việc phù hợp xuất hiện.", "vocab": ["from 6 pm onwards: từ 6h tối trở đi", "come up: xuất hiện, nảy sinh (cơ hội / vấn đề)"]}, {"en": "7. AGENT: House Insurance Inc., how can I help you? — WOMAN: Good afternoon. My house is insured with your company and I would like to know if you can also cover the cost for the installation of a security alarm system.", "vi": "Nhân viên: Công ty Bảo hiểm Nhà ở xin nghe, tôi giúp gì được cho quý khách? — Khách nữ: Chào buổi chiều. Nhà tôi có mua bảo hiểm bên công ty anh và tôi muốn biết liệu bên anh có chi trả cả chi phí lắp đặt hệ thống chuông báo động an ninh không.", "vocab": ["be insured with: được mua bảo hiểm tại...", "cover the cost for...: chi trả chi phí cho...", "security alarm system: hệ thống báo động an ninh"]}, {"en": "AGENT: It depends on your coverage, madam. Unfortunately, I'm not well-versed on this matter. Would you mind calling back at around 5.30 pm?", "vi": "Nhân viên: Điều đó tùy thuộc vào gói bảo hiểm của bà ạ. Rất tiếc là tôi không rành lắm về vấn đề này. Bà vui lòng gọi lại vào khoảng 5h30 chiều được không ạ?", "vocab": ["depend on: phụ thuộc vào", "coverage: phạm vi / gói bảo hiểm", "well-versed on: am hiểu, thông thạo về"]}, {"en": "WOMAN: Sure, no problem. Who should I look for? — AGENT: That would be Miss Cooper. She's in a meeting at the moment; and I really don't want to make the mistake of providing you with wrong or inaccurate information.", "vi": "Khách nữ: Chắc chắn rồi, không vấn đề gì. Tôi nên hỏi gặp ai? — Nhân viên: Gặp cô Cooper ạ. Hiện tại cô ấy đang họp; và tôi thực sự không muốn mắc sai lầm khi cung cấp cho bà thông tin sai lệch.", "vocab": ["in a meeting: đang trong cuộc họp", "inaccurate: không chính xác"]}, {"en": "WOMAN: I understand, don't worry about it, I'll call back, thank you.", "vi": "Khách nữ: Tôi hiểu mà, đừng lo, tôi sẽ gọi lại sau, cảm ơn anh.", "vocab": []}, {"en": "8. LANDLORD: Yes, the current occupant will vacate the premises on April 21st but it won't be available for occupancy until 3 days later, on the 23rd.", "vi": "Chủ nhà: Vâng, người thuê hiện tại sẽ dọn đi vào ngày 21 tháng 4 nhưng căn nhà sẽ chưa sẵn sàng để dọn vào ở cho tới 3 ngày sau, tức ngày 23.", "vocab": ["current occupant: người đang cư ngụ hiện tại", "vacate the premises: dọn ra khỏi nhà / mặt bằng"]}, {"en": "WOMAN: I see, OK, that's fine, I have no problem with the move-in date but I'd still like to see the house before I move in. — LANDLORD: Of course. You can come on the 22nd at 12.30 pm.", "vi": "Khách nữ: Tôi hiểu rồi, ổn thôi, tôi không có vấn đề gì với ngày dọn vào nhưng tôi vẫn muốn xem nhà trước khi chuyển tới. — Chủ nhà: Tất nhiên rồi. Cô có thể tới vào ngày 22 lúc 12h30 trưa.", "vocab": ["move-in date: ngày chuyển vào ở"]}, {"en": "WOMAN: Oh, I'm afraid that it won't be possible because I'll be in a very important meeting at that time. Can I come earlier, please? Like at 9 or 10 in the morning?", "vi": "Khách nữ: Ôi, tôi e là giờ đó không được rồi vì lúc đó tôi bận một cuộc họp rất quan trọng. Tôi tới sớm hơn được không ạ? Chẳng hạn tầm 9h hoặc 10h sáng?", "vocab": ["I'm afraid that...: Tôi e là... (cách từ chối lịch sự)"]}, {"en": "LANDLORD: Let me see... Well, I'll have people cleaning and doing repairs at that time but maybe you can pass by for a bit at around 10.15 am. How about that? — WOMAN: Yes, that would be perfect, thank you very much!", "vi": "Chủ nhà: Để tôi xem nào... À, lúc đó sẽ có thợ dọn dẹp và sửa chữa nhưng có lẽ cô ghé qua một chút vào khoảng 10h15 sáng nhé. Được không? — Khách nữ: Vâng, giờ đó hoàn hảo ạ, cảm ơn ông rất nhiều!", "vocab": ["pass by for a bit: ghé qua một lát"]}, {"en": "9. WOMAN: Well, it can be sad and boring sometimes but I try to make use of my time to avoid being depressed. — MAN: I understand what you mean and I think you're doing an excellent job keeping your mind occupied.", "vi": "Nữ: À, đôi khi cũng hơi buồn và chán nhưng tôi cố gắng tận dụng thời gian của mình để tránh bị trầm cảm. — Nam: Tôi hiểu ý chị và tôi nghĩ chị đang làm rất tốt việc giữ cho đầu óc luôn bận rộn.", "vocab": ["make use of my time: tận dụng thời gian của mình", "keep your mind occupied: giữ cho đầu óc bận rộn"]}, {"en": "WOMAN: Yes, but there are times when the day is just too long, you know what I mean? — MAN: Oh, yes, and it seems like it would drag on forever.", "vi": "Nữ: Vâng, nhưng có những lúc một ngày trôi qua quá dài, anh hiểu ý tôi chứ? — Nam: Ồ có chứ, và cảm giác như nó cứ kéo dài lê thê mãi không dứt.", "vocab": ["drag on forever: kéo dài lê thê mãi"]}, {"en": "WOMAN: Especially when you're used to waking up early. Some days I wake up as early as 5.30 but I usually get up at 6.30 am.", "vi": "Nữ: Nhất là khi bạn đã quen với việc dậy sớm. Có những ngày tôi tỉnh giấc sớm từ 5h30 nhưng thường thì tôi ra khỏi giường lúc 6h30 sáng.", "vocab": ["be used to + V-ing: quen với việc làm gì", "wake up (tỉnh giấc) >< get up (ra khỏi giường)"]}, {"en": "10. AGENT: Global Insurance Company, how can I help you? — MAN: Yes, I'm calling to inquire about a coverage. My son saw that we had a broken window at the back of the house and I was wondering if my home insurance would cover the cost for repairs.", "vi": "Nhân viên: Công ty Bảo hiểm Toàn cầu xin nghe, tôi giúp gì được cho ông? — Khách nam: Vâng, tôi gọi để hỏi về gói bảo hiểm. Con trai tôi thấy có một ô cửa sổ bị vỡ ở phía sau nhà và tôi tự hỏi liệu bảo hiểm nhà của tôi có chi trả phí sửa chữa không.", "vocab": ["home insurance: bảo hiểm nhà ở", "cover the cost for repairs: chi trả chi phí sửa chữa"]}, {"en": "AGENT: Well, sir, it depends on your coverage. May I have your name, please? — MAN: It's Will Carruthers.", "vi": "Nhân viên: Dạ thưa ông, điều đó tùy thuộc vào gói bảo hiểm của ông ạ. Cho tôi xin tên ông được không? — Khách nam: Tôi là Will Carruthers.", "vocab": []}, {"en": "AGENT: Here's what we'll do, sir, someone from our company will visit your place to survey the damage and see what can be done about it. Would you be available at 8 am tomorrow?", "vi": "Nhân viên: Chúng tôi sẽ xử lý thế này thưa ông, nhân viên bên công ty sẽ tới nhà ông để khảo sát thiệt hại và xem có thể khắc phục thế nào. Ông có rảnh lúc 8h sáng mai không ạ?", "vocab": ["survey the damage: khảo sát mức độ thiệt hại"]}, {"en": "MAN: Yes, I will. — AGENT: OK, Mr. Carruthers. We'll give you a call when they're on their way.", "vi": "Khách nam: Vâng, tôi có mặt. — Nhân viên: Rõ rồi thưa ông Carruthers. Chúng tôi sẽ gọi cho ông khi nhân viên đang trên đường tới.", "vocab": ["on their way: đang trên đường tới"]}]},
+  {"title": "Ex 9: Lost Licence", "audio": "https://ntminhchau.github.io/preielts-lessons/lesson1/Exercise%209.mp3", "isNumbered": true, "sentences": [{"en": "Clerk: Can I help you, sir? — George: Yes, I've been a bit careless and left my driver's licence on a train.", "vi": "Nhân viên: Tôi giúp gì được cho ông? — George: Vâng, tôi hơi bất cẩn nên đã để quên bằng lái xe trên tàu hỏa.", "vocab": ["careless: bất cẩn, sơ ý", "driver's licence: bằng lái xe"]}, {"en": "Clerk: What's your name, please? — George: George Lazenby. That's L-A-Z-E-N-B-Y.", "vi": "Nhân viên: Xin hỏi tên ông là gì? — George: George Lazenby. Đánh vần là L-A-Z-E-N-B-Y.", "vocab": ["That's + spelling: đánh vần tên riêng"]}, {"en": "Clerk: Can I have your address, please, Mr. Lazenby? — George: Yes, it's 9 Grover Lane. That's G-R-O-V-E-R.", "vi": "Nhân viên: Xin cho biết địa chỉ của ông? — George: Vâng, số 9 đường Grover Lane. Đánh vần G-R-O-V-E-R.", "vocab": ["Lane: ngõ / đường nhỏ"]}, {"en": "Clerk: Do you know the licence number? — George: Yes, my wife had the number, luckily. It's 8498971PQ. I left it in a bag, a red plastic bag.", "vi": "Nhân viên: Ông có nhớ số bằng lái không? — George: May mắn là vợ tôi có lưu số. Nó là 8498971PQ. Tôi để nó trong một cái túi, một chiếc túi nhựa màu đỏ.", "vocab": ["red plastic bag: túi nhựa màu đỏ"]}, {"en": "Clerk: The chances are it's been handed in at a station. Was there any shop name or other writing on the bag? — George: Hmm, I can't remember. I just know it was a red plastic bag.", "vi": "Nhân viên: Nhiều khả năng nó đã được nộp lại ở nhà ga. Trên túi có tên cửa hàng hay chữ viết gì khác không? — George: Ừm, tôi không nhớ. Tôi chỉ biết đó là túi nhựa đỏ.", "vocab": ["The chances are...: Nhiều khả năng là...", "hand in: nộp lại đồ nhặt được"]}, {"en": "Clerk: Which train did you leave it on? What time did you get on the train? — George: I went from Chigley to Camberwick Green. I get on the train at three forty two and get off at about four twenty.", "vi": "Nhân viên: Ông để quên trên chuyến tàu nào và lên tàu lúc mấy giờ? — George: Tôi đi từ Chigley tới Camberwick Green. Tôi lên tàu lúc 3h42 và xuống tàu lúc khoảng 4h20.", "vocab": ["get on the train: lên tàu >< get off the train: xuống tàu"]}, {"en": "Clerk: OK. Have you reported this to the police? — George: Yes. I phoned them as soon as I realised I'd lost it, and they recommended I got in touch with you.", "vi": "Nhân viên: Rõ rồi. Ông đã báo việc này cho cảnh sát chưa? — George: Rồi. Tôi gọi cho họ ngay khi nhận ra mình làm mất, và họ khuyên tôi liên hệ với bên anh.", "vocab": ["report sth to the police: trình báo việc gì với cảnh sát", "get in touch with: liên hệ với (= contact)"]}]},
+  {"title": "Ex 10: Phone Message", "audio": "https://ntminhchau.github.io/preielts-lessons/lesson1/Exercise%2010.mp3", "isNumbered": true, "sentences": [{"en": "Vic: Hi, Bob. I'm not going to make it to the office today. We're stuck out here in a traffic jam, and I'm going to miss the plane back.", "vi": "Vic: Chào Bob. Hôm nay tôi không tới văn phòng được rồi. Chúng tôi đang kẹt cứng ngoài đường vì tắc xe và sắp lỡ chuyến bay về mất rồi.", "vocab": ["make it (to somewhere): tới được đúng hẹn", "be stuck in a traffic jam: bị kẹt xe"]}, {"en": "Bob: Oh, Vic, there is one thing. Someone called about that meeting next month in Norway. — Vic: Oh, is that Danielle something or other?", "vi": "Bob: À Vic, có một việc. Có người gọi hỏi về cuộc họp tháng tới ở Na Uy. — Vic: Ồ, có phải cô Danielle gì đó không?", "vocab": ["something or other: cái gì đó (không nhớ rõ họ)"]}, {"en": "Bob: Erm, Danielle Stoole. Have you got a pen handy? I'll give you all the details... — Vic: So, it's Danielle S-T-O-O-L? — Bob: With an E after the L, that's right. S-T-O-O-L-E.", "vi": "Bob: Ừm, Danielle Stoole. Cậu có sẵn bút ở đó không? Tôi đọc chi tiết cho... — Vic: S-T-O-O-L hả? — Bob: Có thêm chữ E sau chữ L, đúng rồi. S-T-O-O-L-E.", "vocab": ["have a pen handy: có sẵn cây bút trong tầm tay"]}, {"en": "Vic: Is she a Miss or a Mrs? — Bob: She didn't say. I suppose that makes her a Ms.", "vi": "Vic: Cô ấy là Miss (chưa chồng) hay Mrs (có chồng)? — Bob: Cô ấy không nói. Tôi đoán nên gọi là Ms.", "vocab": ["Ms: danh xưng dùng chung cho phụ nữ (không phân biệt tình trạng hôn nhân)"]}, {"en": "Vic: Did she give the address of the office? — Bob: Yes, it's 763 Barph Avenue.", "vi": "Vic: Cô ấy có để lại địa chỉ văn phòng không? — Bob: Có, số 763 đại lộ Barph.", "vocab": ["Avenue: đại lộ"]}, {"en": "Bob: Well, she said you should e-mail her the details of the conference stand. She's Danielle Stoole, so it's std@transco.co.uk. — Vic: std@transco.com. — Bob: Ooops. No, it's dot co dot uk.", "vi": "Bob: Cô ấy bảo cậu nên gửi email chi tiết gian hàng hội thảo. Email là std@transco.co.uk. — Vic: std@transco.com à. — Bob: Ối không, là chấm co chấm uk (.co.uk).", "vocab": ["conference stand: gian hàng tại hội nghị", "dot (.): dấu chấm trong địa chỉ email/web"]}, {"en": "Vic: Phone number? I'll give her a call. — Bob: 0340 647906. She said 'please don't call between 12:00 and 2:00'.", "vi": "Vic: Số điện thoại? Tôi sẽ gọi cho cô ấy. — Bob: 0340 647906. Cô ấy dặn 'vui lòng đừng gọi trong khoảng từ 12h00 đến 2h00'.", "vocab": ["between 12:00 and 2:00: trong khoảng từ 12h đến 2h"]}]},
+  {"title": "Ex 11: Course Info", "audio": "https://ntminhchau.github.io/preielts-lessons/lesson1/Exercise%2011.mp3", "isNumbered": false, "sentences": [{"en": "Hello there, everyone.", "vi": "Xin chào tất cả mọi người.", "vocab": []}, {"en": "Can you hear me at the back?", "vi": "Các bạn ngồi ở phía cuối có nghe rõ tôi nói không?", "vocab": ["at the back: ở phía cuối / hàng ghế sau"]}, {"en": "Just joking.", "vi": "Đùa chút thôi.", "vocab": []}, {"en": "Actually, 24 students is a record for us, so I'm delighted you're taking an interest in my native tongue.", "vi": "Thực ra 24 sinh viên là một kỷ lục đối với khoa chúng tôi, nên tôi rất vui mừng vì các bạn quan tâm đến tiếng mẹ đẻ của tôi.", "vocab": ["delighted: rất vui mừng, hài lòng", "take an interest in: quan tâm, hứng thú với", "native tongue: tiếng mẹ đẻ (= mother tongue)"]}, {"en": "Rather immodestly, we like to think that Czech Language 101 is the best-taught course on campus, but that's probably what all the other departments think about their courses.", "vi": "Hơi thiếu khiêm tốn một chút, chúng tôi tự tin cho rằng môn Tiếng Séc 101 là khóa học được giảng dạy tốt nhất trong trường, nhưng có lẽ tất cả các khoa khác cũng nghĩ vậy về khóa học của họ.", "vocab": ["immodestly: thiếu khiêm tốn", "on campus: trong khuôn viên trường đại học", "department: khoa (trong trường đại học)"]}, {"en": "Anyway, I am extremely pleased to see you here, and I'm sure we'll get to know each other pretty well over the next 9 months, or 3 years, if you really like it.", "vi": "Dù sao đi nữa, tôi cực kỳ vui mừng được gặp các bạn ở đây, và tôi chắc rằng chúng ta sẽ hiểu nhau khá rõ trong suốt 9 tháng tới, hoặc 3 năm nếu các bạn thực sự yêu thích môn này.", "vocab": ["get to know each other: làm quen, tìm hiểu lẫn nhau"]}, {"en": "Last year, three quarters of our first-year students elected to continue studying the language, and we think that three out of every four students is a compliment to the friendliness of the Slav Language Department.", "vi": "Năm ngoái, ba phần tư sinh viên năm nhất của chúng tôi đã chọn tiếp tục học ngôn ngữ này, và chúng tôi nghĩ rằng tỷ lệ cứ 4 sinh viên thì có 3 người học tiếp chính là một lời khen ngợi dành cho sự thân thiện của Khoa Ngôn ngữ Slav.", "vocab": ["three quarters: ba phần tư (3/4 = 75%)", "elect to + V: lựa chọn, quyết định làm gì", "compliment: lời khen ngợi"]}, {"en": "I'm Professor Krasensky, and I teach all the language units in the Czech Department, although Professor Bulova will be returning next January.", "vi": "Tôi là Giáo sư Krasensky, và tôi phụ trách giảng dạy tất cả các học phần ngôn ngữ tại Khoa Tiếng Séc, mặc dù Giáo sư Bulova sẽ quay trở lại vào tháng Giêng tới.", "vocab": ["language units: các học phần ngôn ngữ"]}, {"en": "However, until then, your favourite Czech name will be mine, which is spelt as follows: K-R-A-S-E-N-S-K-Y.", "vi": "Tuy nhiên, cho đến lúc đó, cái tên tiếng Séc yêu thích của các bạn sẽ là tên tôi, được đánh vần như sau: K-R-A-S-E-N-S-K-Y.", "vocab": ["until then: cho đến lúc đó", "spelt as follows: được đánh vần như sau"]}, {"en": "If you spell Krasensky any other way, especially with an 'I' at the end, you will not be doing very well on the course!", "vi": "Nếu các bạn viết sai tên Krasensky theo bất kỳ cách nào khác, đặc biệt là dùng chữ 'I' ở cuối, các bạn sẽ không đạt kết quả tốt trong khóa học này đâu nhé!", "vocab": []}, {"en": "Anyway, if you look out of this window, you'll see over there, next to the English Literature Building a new building going up, the Centre for Modern European Languages, of which we shall occupy 6 rooms.", "vi": "Dù sao đi nữa, nếu các bạn nhìn ra ngoài cửa sổ này, các bạn sẽ thấy ở đằng kia, ngay cạnh Tòa nhà Văn học Anh có một tòa nhà mới đang được xây lên, đó là Trung tâm Ngôn ngữ Châu Âu Hiện đại, nơi khoa chúng ta sẽ sử dụng 6 phòng.", "vocab": ["go up: được xây dựng lên", "occupy: sử dụng, chiếm giữ (không gian, phòng ốc)"]}, {"en": "However, until the Centre for Modern European Languages is ready, and because life is never simple, we'll be using the Science Building.", "vi": "Tuy nhiên, trong lúc chờ Trung tâm Ngôn ngữ Châu Âu Hiện đại hoàn thiện, và vì cuộc sống chẳng bao giờ đơn giản cả, chúng ta sẽ tạm sử dụng Tòa nhà Khoa học.", "vocab": []}, {"en": "Language seminars will be in the Biology Room, from 9 to 10 on Mondays and Thursdays.", "vi": "Các buổi thảo luận ngôn ngữ (seminars) sẽ diễn ra tại Phòng Sinh học, từ 9h đến 10h vào các ngày thứ Hai và thứ Năm.", "vocab": ["seminar: buổi học thảo luận nhóm nhỏ"]}, {"en": "That's 9 to 10 in the morning, ladies and gentlemen, so take it easy on Sunday and Wednesday evenings, please.", "vi": "Là 9h đến 10h sáng đấy thưa các quý vị, vì vậy tối Chủ Nhật và tối thứ Tư vui lòng nghỉ ngơi điều độ nhé.", "vocab": ["take it easy: thư giãn, nghỉ ngơi điều độ (đừng thức khuya)"]}, {"en": "The Biology Room is pretty easy to find.", "vi": "Phòng Sinh học khá dễ tìm thôi.", "vocab": []}, {"en": "Just ask at reception.", "vi": "Cứ hỏi ở quầy lễ tân là được.", "vocab": ["reception: quầy lễ tân"]}, {"en": "Lectures, also by me, I'm afraid, will take place in the Physics Lecture Theatre, on Wednesdays and Fridays, at the more civilised time of 5 to 6.", "vi": "Các bài giảng lý thuyết (lectures), e rằng cũng do tôi dạy luôn, sẽ diễn ra tại Giảng đường Vật lý vào thứ Tư và thứ Sáu, vào khung giờ dễ chịu hơn là 5h đến 6h chiều.", "vocab": ["lecture: bài giảng lý thuyết trên giảng đường lớn", "take place: diễn ra", "civilised time: khung giờ hợp lý, dễ chịu"]}, {"en": "That does not mean that we start at 5 minutes to 6!", "vi": "Điều đó không có nghĩa là chúng ta bắt đầu lúc 6 giờ kém 5 phút đâu nhé!", "vocab": []}, {"en": "We finish at 6, after an hour of fascinating intellectual stimulation.", "vi": "Chúng ta kết thúc lúc 6h, sau một tiếng đồng hồ kích thích tư duy đầy thú vị.", "vocab": ["fascinating: hấp dẫn, lôi cuốn", "intellectual stimulation: sự kích thích tư duy / trí tuệ"]}, {"en": "Fortunately, if you get thirsty in the Physics Lecture Theatre, there's the Czech Beer Club on Fridays at 7.", "vi": "May mắn thay, nếu các bạn thấy khát nước trong Giảng đường Vật lý, thì có Câu lạc bộ Bia Séc vào lúc 7h tối thứ Sáu.", "vocab": []}, {"en": "If you don't like Czech beer, then you should learn, too.", "vi": "Nếu bạn không thích bia Séc, thì bạn cũng nên tập uống cho quen đi nhé.", "vocab": []}, {"en": "Two other important points.", "vi": "Có hai điểm quan trọng khác.", "vocab": []}, {"en": "To get into the Science Building, you must prove that you are a student here, so bring your student identity card for all seminars and lectures.", "vi": "Để vào được Tòa nhà Khoa học, các bạn phải chứng minh mình là sinh viên ở đây, vì vậy hãy mang theo thẻ sinh viên cho tất cả các buổi thảo luận và bài giảng.", "vocab": ["prove: chứng minh", "student identity card (Student ID): thẻ sinh viên"]}, {"en": "I would also like you to bring a good Czech dictionary.", "vi": "Tôi cũng muốn các bạn mang theo một cuốn từ điển tiếng Séc thật tốt.", "vocab": []}, {"en": "When I say 'dictionary', I mean a book, not a little computer programmed by someone in China or Malaysia, where they are experts in Czech, of course.", "vi": "Khi tôi nói 'từ điển', ý tôi là một cuốn sách giấy, chứ không phải một chiếc máy tính nhỏ được lập trình bởi ai đó ở Trung Quốc hay Malaysia, những nơi tất nhiên họ là chuyên gia về tiếng Séc rồi.", "vocab": ["programmed: được lập trình"]}, {"en": "I'm not against technology per se, but things that beep and whirr and distract attention in class are not welcome in my sessions.", "vi": "Bản thân tôi không phản đối công nghệ, nhưng những thứ kêu bíp bíp, rè rè và làm mất tập trung trong lớp thì không được hoan nghênh trong các tiết học của tôi.", "vocab": ["per se: bản thân nó (xét riêng về mặt đó)", "distract attention: làm xao nhãng sự chú ý"]}, {"en": "Please do not use mobile phones or computers in lectures or seminars.", "vi": "Vui lòng không sử dụng điện thoại di động hay máy tính trong các giờ giảng hoặc thảo luận.", "vocab": []}, {"en": "If you are expecting an urgent call, give the person the number of the reception desk, but make sure you switch off your mobiles and computers for all my seminars and lectures.", "vi": "Nếu các bạn đang chờ một cuộc gọi khẩn cấp, hãy đưa cho người gọi số điện thoại của quầy lễ tân, nhưng nhớ tắt nguồn điện thoại và máy tính trong tất cả các buổi thảo luận và bài giảng của tôi.", "vocab": ["urgent call: cuộc gọi khẩn cấp", "switch off: tắt nguồn / tắt thiết bị"]}, {"en": "Also, you may think your computer can translate everything, but your head, with a decent dictionary to help, is better and quicker.", "vi": "Ngoài ra, các bạn có thể nghĩ máy tính dịch được mọi thứ, nhưng bộ não của bạn, với sự trợ giúp của một cuốn từ điển tử tế, sẽ dịch hay hơn và nhanh hơn.", "vocab": ["decent: tử tế, đàng hoàng, chất lượng tốt"]}, {"en": "If your computers can do it already, then you wouldn't have universities, which would be a pity, because I rather like my job.", "vi": "Nếu máy tính của các bạn đã làm được hết rồi, thì sẽ chẳng cần đến các trường đại học nữa, điều đó sẽ thật đáng tiếc, vì tôi khá là yêu thích công việc của mình.", "vocab": ["which would be a pity: điều đó sẽ thật đáng tiếc"]}]}
 ];
 
-// ==========================================
-// DỮ LIỆU PHẦN 4: VOCABULARY QUIZ (30 CÂU)
-// ==========================================
 const rawQuestions = [
-  { q: "The room at the very top of a house, right under the roof, is the ___.", opts: ["basement", "loft / attic", "utility room", "hallway"], a: 1, exp: "loft / attic = gác mái, tầng áp mái >< basement = tầng hầm." },
-  { q: "The floor or room in a building that is partly or completely below ground level is the ___.", opts: ["attic", "basement", "loft", "study"], a: 1, exp: "basement = tầng hầm >< loft / attic = tầng áp mái." },
-  { q: "Which room is used for keeping the washing machine and household appliances?", opts: ["Utility room", "Study", "Dining room", "Loft"], a: 0, exp: "utility room = phòng giặt ủi / phòng để đồ gia dụng." },
-  { q: "A quiet room in a house where you read, write, or do homework is a ___.", opts: ["garage", "hall", "study", "basement"], a: 2, exp: "study (n) = phòng học, phòng làm việc tại nhà." },
-  { q: "The space you walk through to move from one room to another is the ___.", opts: ["hallway", "attic", "garden", "wardrobe"], a: 0, exp: "hall / hallway = hành lang, sảnh lối vào." },
-  { q: "The place attached to a house where you keep your car is the ___.", opts: ["garden", "garage", "hallway", "basement"], a: 1, exp: "garage = nhà để xe, ga-ra ô tô." },
-  { q: "A piece of bedroom furniture with several drawers for keeping folded clothes is a ___.", opts: ["bookcase", "chest of drawers", "cupboard", "stool"], a: 1, exp: "chest of drawers (UK) = dresser (US) = tủ ngăn kéo đựng quần áo." },
-  { q: "A tall cupboard where you hang your clothes is called a ___.", opts: ["wardrobe", "sink", "cooker", "rug"], a: 0, exp: "wardrobe (UK) = closet (US) = tủ quần áo đứng." },
-  { q: "A kitchen cabinet with doors used for storing plates, cups, and food is a ___.", opts: ["cupboard", "wardrobe", "chest of drawers", "pillow"], a: 0, exp: "cupboard = tủ đựng chén bát / đồ dùng trong bếp." },
-  { q: "A piece of furniture with shelves for keeping books is a ___.", opts: ["bookcase", "sink", "cooker", "stool"], a: 0, exp: "bookcase = bookshelf = kệ sách, tủ sách." },
-  { q: "Instead of fabric curtains, Giorgio has ___ at his bedroom window.", opts: ["carpets", "blinds", "pillows", "shelves"], a: 1, exp: "blinds = rèm sáo / mành cuốn >< curtains = rèm cửa bằng vải." },
-  { q: "A thick covering that covers the entire floor of a room is a ___.", opts: ["carpet", "bin", "blind", "stool"], a: 0, exp: "carpet = thảm trải kín sàn >< rug = tấm thảm nhỏ trang trí." },
-  { q: "A small piece of thick material placed on part of the floor for decoration is a ___.", opts: ["carpet", "rug", "curtain", "blind"], a: 1, exp: "rug = tấm thảm nhỏ trang trí >< carpet = thảm trải kín cả sàn nhà." },
-  { q: "In the UK, the kitchen appliance used for cooking food is called a ___.", opts: ["dishwasher", "cooker", "tumble drier", "sink"], a: 1, exp: "cooker (UK) = stove (US) = bếp nấu." },
-  { q: "A machine that washes plates, glasses, and forks automatically is a ___.", opts: ["washing machine", "dishwasher", "tumble drier", "cooker"], a: 1, exp: "dishwasher = máy rửa chén bát." },
-  { q: "A machine that dries wet clothes quickly using hot air is a ___.", opts: ["washing machine", "tumble drier", "dishwasher", "hi-fi"], a: 1, exp: "tumble drier = máy sấy quần áo; washing machine = máy giặt." },
-  { q: "The basin in a kitchen or bathroom with taps for washing hands or dishes is a ___.", opts: ["sink", "bath", "stool", "cupboard"], a: 0, exp: "sink = bồn rửa (rửa chén bát hoặc rửa tay/mặt)." },
-  { q: "A small seat without a back or arms is a ___.", opts: ["sofa", "armchair", "stool", "wardrobe"], a: 2, exp: "stool = ghế đẩu (không có lưng tựa và tay vịn)." },
-  { q: "Another word for 'trash can' in British English is ___.", opts: ["bin", "sink", "drawer", "rug"], a: 0, exp: "bin / rubbish bin (UK) = trash can (US) = thùng rác." },
-  { q: "A soft cushion that you rest your head on when sleeping in bed is a ___.", opts: ["pillow", "rug", "blind", "shelf"], a: 0, exp: "pillow = cái gối nằm." },
-  { q: "University buildings where students live on campus are called ___.", opts: ["host families", "halls of residence", "private flats", "canteen"], a: 1, exp: "halls of residence (UK) = dormitory / dorm (US) = ký túc xá sinh viên." },
-  { q: "If your accommodation is ___, all your meals are included in the price.", opts: ["self-catered", "catered", "private", "sociable"], a: 1, exp: "catered = đã bao gồm tiền ăn >< self-catered = tự túc ăn uống." },
-  { q: "People who share a house or an apartment with you are your ___.", opts: ["housemates", "enemies", "hosts", "landlords"], a: 0, exp: "housemates / flatmates = bạn cùng nhà / cùng căn hộ." },
-  { q: "Someone who is friendly and enjoys being with other people is ___.", opts: ["private", "sociable", "quiet", "alone"], a: 1, exp: "sociable = hòa đồng, thích giao tiếp >< study in private / alone." },
-  { q: "Living with a local family while studying abroad means staying with a ___.", opts: ["hall of residence", "host family", "canteen", "utility room"], a: 1, exp: "host family = gia đình bản xứ (chủ nhà đón sinh viên quốc tế ở cùng)." },
-  { q: "Preposition: 'I live ___ number 9 Castle Street.'", opts: ["in", "on", "at", "under"], a: 2, exp: "Dùng 'at' trước địa chỉ có kèm số nhà cụ thể (at number 9 Castle Street)." },
-  { q: "Preposition: 'The kitchen is ___ the end of the hallway.'", opts: ["in", "on", "at", "between"], a: 2, exp: "Cụm cố định: at the end of... = ở cuối (hành lang, con đường...)." },
-  { q: "Preposition: 'There is a dresser ___ the bed and the bookshelf.'", opts: ["between", "in front of", "under", "above"], a: 0, exp: "between A and B = nằm ở giữa hai vật A và B." },
-  { q: "Preposition: 'The posters are hanging ___ the wall above the bed.'", opts: ["in", "at", "on", "under"], a: 2, exp: "Dùng 'on' cho vật gắn/treo trên bề mặt phẳng (on the wall)." },
-  { q: "Preposition: 'There is a coat rack ___ the corner of the room.'", opts: ["on", "in", "between", "across from"], a: 1, exp: "Cụm cố định: in the corner of the room = ở trong góc phòng." }
+  {"q": "You open your eyes at 6:00 a.m., then get out of bed at 6:15. First you ___, then you ___.", "opts": ["wake up / get up", "get up / wake up", "fall asleep / get up", "wake up / go to bed"], "a": 0, "exp": "wake up = tỉnh giấc (mở mắt), sau đó mới get up = bước ra khỏi giường."},
+  {"q": "I was so tired last night that I ___ as soon as my head hit the pillow.", "opts": ["fell asleep", "woke up", "got up", "stayed up"], "a": 0, "exp": "fall asleep (quá khứ: fell asleep) = ngủ thiếp đi."},
+  {"q": "Don't forget to ___ the alarm before sleeping, or you'll miss the morning bus!", "opts": ["set", "turn off", "switch off", "drop off"], "a": 0, "exp": "set the alarm = đặt báo thức >< turn off the alarm = tắt báo thức."},
+  {"q": "When you leave the room, please ___ the light to save electricity.", "opts": ["switch off", "switch on", "set", "fill"], "a": 0, "exp": "switch off / turn off the light = tắt đèn."},
+  {"q": "Ellen has an early flight tomorrow, so she won't ___ tonight.", "opts": ["stay up late", "go straight to bed", "get up early", "fall asleep"], "a": 0, "exp": "stay up late = thức khuya."},
+  {"q": "What is a synonym for 'have supper'?", "opts": ["have dinner", "have breakfast", "have lunch", "prepare lunch"], "a": 0, "exp": "have supper = have dinner (ăn tối / ăn nhẹ buổi tối)."},
+  {"q": "Exercise and walking the dog every day help Tom ___.", "opts": ["keep in good shape", "make a mess", "break down", "drag on forever"], "a": 0, "exp": "keep in good shape = stay healthy / keep fit (giữ dáng, giữ sức khỏe)."},
+  {"q": "What is the opposite (antonym) of 'tidy up'?", "opts": ["leave things in a pile", "put things away", "clean up", "do the cleaning"], "a": 0, "exp": "tidy up = dọn dẹp ngăn nắp >< leave things in a pile = vứt đồ thành đống bừa bãi."},
+  {"q": "Our dishwasher ___, so my dad has to do the washing-up by hand.", "opts": ["broke down", "worked properly", "tidied up", "passed by"], "a": 0, "exp": "break down (quá khứ: broke down) = bị hư hỏng (máy móc, xe cộ)."},
+  {"q": "After dinner, my brother's chore is to ___ to the bins outside.", "opts": ["put the rubbish out", "do the laundry", "wash up", "fill the shelves"], "a": 0, "exp": "put the rubbish out = take the rubbish out to the bins (đem rác đi đổ)."},
+  {"q": "Collocation: Which verb goes with 'the laundry' and 'the cleaning'?", "opts": ["do", "make", "take", "have"], "a": 0, "exp": "Cụm cố định: do the laundry (giặt đồ), do the cleaning (lau dọn)."},
+  {"q": "'Do the washing-up' means the same as:", "opts": ["clean the dishes", "wash clothes", "take out the trash", "sweep the floor"], "a": 0, "exp": "do the washing-up = wash up = clean the dishes (rửa chén bát)."},
+  {"q": "Hurry up! If we don't run, we won't ___ the 7:30 bus to college.", "opts": ["catch", "get off", "drop off", "pass by"], "a": 0, "exp": "catch the bus = take the bus (bắt xe buýt)."},
+  {"q": "We study all morning, and at 12:00 ___ we stop for lunch.", "opts": ["noon", "midnight", "weekend", "onwards"], "a": 0, "exp": "noon = midday (12 giờ trưa) >< midnight (12 giờ đêm)."},
+  {"q": "Mike works from 9 a.m. to 5 p.m. every day. He has a ___.", "opts": ["9-to-5 office job", "varying schedule", "part-time night job", "weekend shift"], "a": 0, "exp": "a 9-to-5 office job = công việc văn phòng giờ hành chính cố định."},
+  {"q": "Susan has to ___ until midnight to finish articles for tomorrow's newspaper.", "opts": ["work late", "take a break", "go straight to bed", "get home early"], "a": 0, "exp": "work late = làm việc muộn, tăng ca."},
+  {"q": "In the supermarket, Sarah's job is to ___ with food products.", "opts": ["fill the shelves", "work at the checkout", "do the laundry", "wash up"], "a": 0, "exp": "fill the shelves = chất đầy hàng hóa lên kệ."},
+  {"q": "Can you ___ for a few minutes around 10:15 a.m. to see the house?", "opts": ["pass by", "pick up", "break down", "stay up"], "a": 0, "exp": "pass by = stop by / drop by (ghé qua)."},
+  {"q": "Michelle can't meet at 2 p.m. because she has to ___ her son from school.", "opts": ["pick up", "drop off", "put away", "switch off"], "a": 0, "exp": "pick up (someone) = đón ai đó >< drop off = thả/đưa tới nơi."},
+  {"q": "Grammar trap: Which sentence is CORRECT?", "opts": ["I get home at 6.", "I get to home at 6.", "I go to home at 6.", "I arrive at home at 6."], "a": 0, "exp": "Trước 'home' KHÔNG dùng giới từ 'to' hay 'at' (go home / get home / arrive home)."},
+  {"q": "Odd one out: Which activity is NOT a household chore?", "opts": ["surf the web", "do the laundry", "wash up", "put the rubbish out"], "a": 0, "exp": "surf the web (lướt web) là hoạt động giải trí, 3 cái còn lại là việc nhà."},
+  {"q": "Odd one out: Which phrase does NOT mean 'relax with friends'?", "opts": ["work overtime", "hang out with friends", "go out with friends", "spend time with friends"], "a": 0, "exp": "work overtime = làm tăng ca, trái nghĩa với thư giãn cùng bạn bè."},
+  {"q": "I can work Monday to Friday from 6 p.m. ___ (starting at 6 p.m. and after).", "opts": ["onwards", "midnight", "noon", "weekdays"], "a": 0, "exp": "from [time] onwards = từ [mấy giờ] trở đi."},
+  {"q": "When you have nothing to do, the day seems to ___.", "opts": ["drag on forever", "keep in good shape", "go straight to bed", "work properly"], "a": 0, "exp": "drag on forever = kéo dài lê thê (cảm giác thời gian trôi chậm)."},
+  {"q": "What is the opposite of 'on weekdays'?", "opts": ["at the weekend", "at noon", "from 6 pm onwards", "in the morning"], "a": 0, "exp": "on weekdays (các ngày trong tuần T2-T6) >< at/on the weekend (cuối tuần)."}
 ];
 
-// ==========================================
-// RENDER PHẦN 1 & 2 (ACCORDIONS)
-// ==========================================
 function renderAccordions() {
   document.getElementById("answersAccordion").innerHTML = answersData.map((sec, idx) => `
     <div class="acc-item" id="ans-${idx}">
@@ -772,9 +365,6 @@ function toggleAcc(id) {
   document.getElementById(id).classList.toggle("open");
 }
 
-// ==========================================
-// RENDER PHẦN 3 (TRANSCRIPTS & AUDIO)
-// ==========================================
 let curTrack = 0;
 
 function loadTrack(tIdx) {
@@ -791,21 +381,27 @@ function loadTrack(tIdx) {
   source.src = track.audio;
   player.load();
 
+  const formatDialogue = (txt) => {
+    let out = txt.replace(/\s*—\s*([A-Za-zÀ-ỹ0-9_ .-]{1,25}:)/g, '<br><span class="speaker">$1</span>');
+    out = out.replace(/^((?:\d+\.\s*)?)([A-Za-zÀ-ỹ0-9_ .-]{1,25}:)/, '$1<span class="speaker">$2</span>');
+    return out;
+  };
+
   const passageEl = document.getElementById("passageArea");
   if (track.isNumbered) {
     passageEl.className = "passage numbered-list";
     passageEl.innerHTML = track.sentences.map((s, i) =>
-      `<div class="sent line-sent" id="s-${i}" onclick="showDetail(${i})">${s.en}</div>`
+      `<div class="sent line-sent" id="s-${i}" onclick="showDetail(${i})">${formatDialogue(s.en)}</div>`
     ).join("");
   } else {
     passageEl.className = "passage";
     passageEl.innerHTML = track.sentences.map((s, i) =>
-      `<span class="sent" id="s-${i}" onclick="showDetail(${i})">${s.en}</span>`
+      `<span class="sent" id="s-${i}" onclick="showDetail(${i})">${formatDialogue(s.en)}</span>`
     ).join(" ");
   }
 
   document.getElementById("inspectorArea").innerHTML = `
-    <div style="color:#666; font-size:14.5px; text-align:center; padding-top:45px; line-height:1.6;">
+    <div style="color:#5f6368; font-size:14.5px; text-align:center; padding-top:45px; line-height:1.6;">
       👈 Chạm vào <b>bất kỳ câu tiếng Anh nào</b> bên trái để xem bản dịch tiếng Việt và các cụm từ vựng đắt giá!
     </div>
   `;
@@ -825,9 +421,7 @@ function showDetail(sIdx) {
   const vSection = hasVocab
     ? `<div class="lbl">📚 Cụm từ &amp; Từ vựng cần nắm</div>` + item.vocab.map(v => {
         const parts = v.split(":");
-        return parts.length > 1
-          ? `<div class="vocab-tag">✨ <b>${parts[0]}:</b>${parts.slice(1).join(":")}</div>`
-          : `<div class="vocab-tag">✨ ${v}</div>`;
+        return `<div class="vocab-tag">✨ <b>${parts[0]}:</b>${parts.slice(1).join(":")}</div>`;
       }).join("")
     : "";
 
@@ -848,10 +442,8 @@ function showDetail(sIdx) {
     </div>
   `;
 
-  // Cập nhật cột bên phải cho máy tính
   document.getElementById("inspectorArea").innerHTML = innerContent;
 
-  // Chèn thẻ dịch ngay bên dưới câu vừa bấm cho điện thoại
   const oldCard = document.getElementById("mobileInlineCard");
   if (oldCard) oldCard.remove();
   const activeSent = document.getElementById(`s-${sIdx}`);
@@ -864,9 +456,6 @@ function showDetail(sIdx) {
   }
 }
 
-// ==========================================
-// LOGIC PHẦN 4 (VOCABULARY QUIZ)
-// ==========================================
 let questions = [], qIdx = 0, score = 0, timer, timeLeft = 20;
 const shapes = ["▲", "◆", "●", "■"];
 
@@ -965,14 +554,13 @@ function showResult() {
   document.getElementById("quizApp").innerHTML = `
     <div class="center-screen">
       <h2>🎉 Hoàn thành bài luyện tập!</h2>
-      <p style="font-size:21px; font-weight:700; color:#26890c;">Điểm của bạn: ${score} / ${total} (${pct}%)</p>
-      <p>${pct >= 80 ? "Quá đỉnh! Bạn đã thuộc làu từ vựng House & Home rồi đó!" : "Cố gắng ôn lại các câu sai và thử lại lần nữa nhé!"}</p>
+      <p style="font-size:21px; font-weight:700; color:#1e8e3e;">Điểm của bạn: ${score} / ${total} (${pct}%)</p>
+      <p>${pct >= 80 ? "Quá đỉnh! Bạn đã thuộc làu từ vựng Daily Life rồi đó!" : "Cố gắng ôn lại các câu sai và thử lại lần nữa nhé!"}</p>
       <button class="start-btn" onclick="startQuiz()">🔄 Chơi lại (Đảo câu hỏi mới)</button>
     </div>
   `;
 }
 
-// Khởi chạy toàn bộ trang
 renderAccordions();
 loadTrack(0);
 </script>
