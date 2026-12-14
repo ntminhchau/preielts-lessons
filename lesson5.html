@@ -1,54 +1,27 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>5 - Hobbies, Leisure &amp; Entertainment</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --primary: #1a73e8;
-    --primary-dark: #1557b0;
-    --primary-deep: #0d47a1;
-    --soft: #e8f0fe;
-    --soft-2: #f4f8ff;
-    --border: #c6dafc;
-    --card-border: #e5e7eb;
-    --text: #202124;
-    --muted: #5f6368;
-    --ok: #137333;
-    --ok-bg: #e6f4ea;
-    --warn: #b06000;
-    --warn-bg: #fef7e0;
-    --warn-border: #f3d27a;
-    --err: #c5221f;
-    --err-bg: #fce8e6;
-  }
-
-  * { box-sizing: border-box; }
+  * { box-sizing: border-box; font-family: 'Be Vietnam Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
   html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    font-family: "Be Vietnam Pro", "Noto Sans", Arial, sans-serif;
-    background: #f8fafd;
-    color: var(--text);
-    line-height: 1.65;
-    font-size: 15px;
-    padding-bottom: 56px;
-  }
+  body { margin: 0; padding: 0; background: #ffffff; color: #202124; }
 
   /* Header cho Full Page Embed */
   .page-header {
     background: linear-gradient(135deg, #0d47a1 0%, #1a73e8 60%, #4285f4 100%);
     color: #ffffff;
-    padding: 32px 20px 28px;
+    padding: 26px 20px 24px;
     text-align: center;
-    box-shadow: 0 4px 16px rgba(13, 71, 161, 0.16);
+    box-shadow: 0 3px 14px rgba(13, 71, 161, 0.14);
   }
   .page-header-inner {
-    max-width: 960px;
+    max-width: 1000px;
     margin: 0 auto;
   }
   .lesson-pill {
@@ -56,989 +29,660 @@
     background: rgba(255, 255, 255, 0.18);
     border: 1px solid rgba(255, 255, 255, 0.35);
     color: #ffffff;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.6px;
     text-transform: uppercase;
-    padding: 4px 13px;
+    padding: 3px 12px;
     border-radius: 999px;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
   .page-header h1 {
-    margin: 0 0 8px;
-    font-size: 28px;
+    margin: 0;
+    font-size: 26px;
     font-weight: 700;
     line-height: 1.3;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-  }
-  .page-header p {
-    margin: 0;
-    font-size: 15px;
-    color: rgba(255, 255, 255, 0.92);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
   }
 
-  /* Sticky Top Navigation */
-  .sticky-nav {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: rgba(255, 255, 255, 0.96);
+  /* Thanh điều hướng gọn nhẹ, 4 button cỡ vừa */
+  .top-nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255, 255, 255, 0.98);
     backdrop-filter: blur(8px);
-    border-bottom: 1.5px solid var(--border);
-    box-shadow: 0 2px 10px rgba(26, 115, 232, 0.08);
+    border-bottom: 1px solid #e8eaed;
+    padding: 10px 14px;
   }
   .nav-inner {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 10px 14px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    justify-content: center;
+    max-width: 1000px; margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center;
   }
   .nav-btn {
-    text-decoration: none;
-    color: var(--primary-dark);
-    background: var(--soft);
-    border: 1px solid var(--border);
-    padding: 7px 14px;
-    border-radius: 999px;
-    font-size: 13.8px;
-    font-weight: 600;
-    transition: all 0.15s ease;
+    text-decoration: none; padding: 7px 14px; border-radius: 999px;
+    font-size: 13.8px; font-weight: 600; transition: all 0.18s ease;
+    display: inline-flex; align-items: center; gap: 6px;
   }
-  .nav-btn:hover {
-    background: var(--primary);
-    color: #ffffff;
-    border-color: var(--primary);
+  .btn-outline { background: #e8f0fe; color: #1557b0; border: 1px solid #c6dafc; }
+  .btn-outline:hover { background: #1a73e8; color: #ffffff; border-color: #1a73e8; }
+
+  /* Khung nội dung tràn viền tự nhiên */
+  .container { max-width: 1000px; margin: 0 auto; padding: 22px 14px 50px; }
+  .section-block { margin-bottom: 44px; scroll-margin-top: 66px; }
+  .section-header {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 19.5px; font-weight: 700; color: #1a73e8;
+    margin-bottom: 16px; padding-bottom: 8px;
+    border-bottom: 2px solid #e8f0fe;
+    letter-spacing: 0.2px;
   }
 
-  /* Main Container */
-  .container {
-    max-width: 960px;
-    margin: 24px auto 0;
-    padding: 0 14px;
+  /* Thanh thu gọn (Accordion) tối giản, tinh tế */
+  .acc-item {
+    background: #fff; border: 1px solid #e8eaed; border-radius: 10px;
+    margin-bottom: 8px; overflow: hidden; transition: border-color 0.2s;
   }
+  .acc-item:hover { border-color: #c2d7fa; }
+  .acc-btn {
+    width: 100%; background: #fff; border: none; padding: 14px 18px;
+    text-align: left; font-size: 15.5px; font-weight: 600; color: #202124;
+    cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+  }
+  .acc-btn:hover { background: #f8faff; }
+  .acc-btn .arrow { font-size: 12px; color: #5f6368; transition: transform 0.25s; }
+  .acc-item.open .acc-btn { background: #f1f6fe; color: #1a73e8; font-weight: 700; border-bottom: 1px solid #e8f0fe; }
+  .acc-item.open .arrow { transform: rotate(180deg); color: #1a73e8; }
+  .acc-panel { display: none; padding: 16px 20px; font-size: 14.8px; line-height: 1.65; color: #3c4043; background: #fff; }
+  .acc-item.open .acc-panel { display: block; }
+  .acc-panel ul { margin: 4px 0; padding-left: 20px; }
+  .acc-panel ul.no-bullet { list-style: none; padding-left: 2px; }
+  .acc-panel li { margin-bottom: 8px; }
+  .tip-box {
+    background: #fef7e0; border-left: 4px solid #f9ab00;
+    padding: 10px 14px; border-radius: 6px; margin-bottom: 12px;
+    font-size: 14px; color: #4d3800; line-height: 1.6;
+  }
+  .warn-note {
+    display: block; margin-top: 4px;
+    background: #fef7e0; border-left: 3px solid #f9ab00;
+    padding: 6px 10px; border-radius: 5px;
+    font-size: 13.6px; color: #5c3c00;
+  }
+  .vocab-term { font-weight: 700; color: #1a73e8; }
+  .sym-eq { color: #137333; font-weight: 700; }
+  .sym-opp { color: #c5221f; font-weight: 700; }
 
-  /* Section Card */
-  .section-card {
-    background: #ffffff;
-    border: 1.5px solid var(--card-border);
-    border-radius: 16px;
-    padding: 22px 24px;
-    margin-bottom: 24px;
-    box-shadow: 0 2px 12px rgba(13, 71, 161, 0.04);
-    scroll-margin-top: 72px;
+  /* Khung Transcripts & Audio */
+  .trans-card {
+    background: #fff; border-radius: 12px;
+    padding: 18px; border: 1px solid #e8eaed;
   }
-  .sec-heading {
-    margin: 0 0 16px;
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--primary-deep);
-    padding-bottom: 10px;
-    border-bottom: 2px solid var(--soft);
-    display: flex;
-    align-items: center;
-    gap: 8px;
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid #f1f3f4; }
+  .tab-btn {
+    background: #f1f3f4; border: none; padding: 7px 14px; border-radius: 6px;
+    font-size: 13.5px; font-weight: 600; color: #5f6368; cursor: pointer; transition: 0.15s;
   }
+  .tab-btn:hover { background: #e8eaed; color: #202124; }
+  .tab-btn.active { background: #1a73e8; color: #fff; }
 
-  /* Quick Jump Pills for Exercises */
-  .ex-jump {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-    margin-bottom: 18px;
+  .audio-bar {
+    background: #f8faff; border: 1px solid #d2e3fc; border-radius: 10px;
+    padding: 10px 14px; margin-bottom: 16px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
   }
-  .ex-jump a {
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--primary-dark);
-    background: var(--soft-2);
-    border: 1px solid var(--border);
-    padding: 4px 11px;
-    border-radius: 8px;
-  }
-  .ex-jump a:hover {
-    background: var(--soft);
-  }
+  .audio-label { font-weight: 700; color: #1a73e8; font-size: 14px; }
+  audio { height: 40px; width: 100%; max-width: 100%; display: block; }
 
-  /* Exercise Block */
-  .ex-block {
-    border: 1px solid #e5e7eb;
-    border-radius: 13px;
-    padding: 18px 20px;
-    margin-bottom: 18px;
-    background: #ffffff;
-    scroll-margin-top: 76px;
-  }
-  .ex-block:last-child { margin-bottom: 0; }
-  .ex-title {
-    margin: 0 0 12px;
-    font-size: 16.5px;
-    font-weight: 700;
-    color: var(--primary);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-  }
-  .ex-tag {
-    font-size: 12px;
-    font-weight: 600;
-    background: var(--soft);
-    color: var(--primary-dark);
-    padding: 2px 9px;
-    border-radius: 999px;
-  }
-
-  /* Audio Player Box */
-  .audio-box {
-    background: var(--soft-2);
-    border: 1.5px solid var(--border);
-    border-radius: 12px;
-    padding: 12px 15px;
-    margin-bottom: 14px;
-  }
-  .audio-label {
-    font-size: 13.5px;
-    font-weight: 600;
-    color: var(--primary-dark);
-    margin-bottom: 8px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  audio {
-    width: 100%;
-    height: 38px;
-    outline: none;
-  }
-
-  /* Answer Items */
-  .ans-list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .ans-item {
-    background: #fafcff;
-    border: 1px solid #e5edf8;
-    border-left: 4px solid var(--primary);
-    border-radius: 10px;
-    padding: 11px 14px;
-    font-size: 14.5px;
-  }
-  .ans-num {
-    display: inline-block;
-    font-weight: 700;
-    color: var(--primary-dark);
-    margin-right: 4px;
-  }
-  .ans-key {
-    display: inline-block;
-    background: var(--soft);
-    color: var(--primary-deep);
-    font-weight: 700;
-    padding: 1px 8px;
-    border-radius: 6px;
-  }
-  .ans-key.true {
-    background: var(--ok-bg);
-    color: var(--ok);
-  }
-  .ans-key.false {
-    background: var(--err-bg);
-    color: var(--err);
-  }
-  .evidence {
-    display: block;
-    margin-top: 5px;
-    font-size: 13.8px;
-    color: #374151;
-  }
-  .evidence em {
-    color: #1f2937;
-  }
-
-  /* Inline Warning / Trap Note */
-  .warn-banner {
-    background: var(--warn-bg);
-    border: 1px solid var(--warn-border);
-    border-left: 4px solid var(--warn);
-    border-radius: 10px;
-    padding: 11px 14px;
-    margin-bottom: 14px;
-    font-size: 13.8px;
-    color: #5c3400;
-  }
-  .warn-banner strong { color: #8a4900; }
-  .warn-banner ul {
-    margin: 6px 0 0;
-    padding-left: 18px;
-  }
-  .warn-banner li { margin-bottom: 4px; }
-
-  .inline-trap {
-    margin-top: 7px;
-    background: var(--warn-bg);
-    border: 1px solid var(--warn-border);
-    border-radius: 8px;
-    padding: 7px 11px;
-    font-size: 13.4px;
-    color: #6b3a00;
-  }
-  .inline-trap strong { color: #8a4900; }
-
-  /* Dictation Grid */
-  .dict-item {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    background: #fafcff;
-    border: 1px solid #e5edf8;
-    border-left: 4px solid var(--primary);
-    border-radius: 10px;
-    padding: 10px 14px;
-  }
-  .dict-en { font-weight: 700; color: #111827; font-size: 15px; }
-  .dict-vi { color: var(--muted); font-size: 13.8px; display: block; }
-
-  /* Transcript */
-  .transcript-box {
-    background: var(--soft-2);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 16px 18px;
-    font-size: 14.5px;
-  }
-  .t-line {
-    margin-bottom: 10px;
-    line-height: 1.7;
-  }
-  .t-line:last-child { margin-bottom: 0; }
-  .speaker {
-    font-weight: 700;
-    color: var(--primary-deep);
-    margin-right: 4px;
-  }
-  .t-hl {
-    background: #dbeafe;
-    border-bottom: 2px solid var(--primary);
-    padding: 1px 5px;
-    border-radius: 4px;
-    font-weight: 600;
-    color: #0d47a1;
-  }
-  .t-badge {
-    display: inline-block;
-    background: var(--primary);
-    color: #ffffff;
-    font-size: 11.5px;
-    font-weight: 600;
-    padding: 1px 7px;
-    border-radius: 999px;
-    margin-left: 4px;
-    vertical-align: middle;
-  }
-
-  /* Vocabulary List */
-  .vocab-group {
-    margin-bottom: 18px;
-  }
-  .vocab-group:last-child { margin-bottom: 0; }
-  .vocab-group-title {
-    background: var(--soft);
-    color: var(--primary-deep);
-    font-weight: 700;
-    font-size: 14.5px;
-    padding: 7px 13px;
-    border-radius: 9px;
-    margin-bottom: 10px;
-  }
-  .vocab-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 9px;
-  }
-  .vocab-card {
-    background: #ffffff;
-    border: 1px solid #e5e7eb;
-    border-radius: 10px;
-    padding: 9px 12px;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 8px;
-  }
-  .vocab-word {
-    font-weight: 700;
-    color: #111827;
-    font-size: 14.5px;
-  }
-  .vocab-pos {
-    color: var(--primary);
-    font-weight: 600;
-    font-size: 13px;
-  }
-  .vocab-meaning {
-    font-size: 13.6px;
-    color: #4b5563;
-    margin-top: 2px;
-  }
-  .spk-btn {
-    border: 1px solid var(--border);
-    background: var(--soft);
-    color: var(--primary-dark);
-    border-radius: 50%;
-    width: 28px;
-    height: 28px;
-    flex-shrink: 0;
-    cursor: pointer;
-    font-size: 13px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-  }
-  .spk-btn:hover { background: #d2e3fc; }
-
-  .colloc-list {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .colloc-item {
-    background: var(--soft-2);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 10px 14px;
-    font-size: 14.3px;
-  }
-  .colloc-item strong { color: var(--primary-deep); }
-
-  /* Vocab Quiz (Kahoot-style) */
-  .quiz-box {
-    background: #ffffff;
-    border: 1.5px solid var(--border);
-    border-radius: 14px;
-    padding: 20px;
-    max-width: 740px;
-    margin: 0 auto;
-  }
-  .quiz-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 14px;
-    border-bottom: 2px solid #f0f4f8;
-    padding-bottom: 10px;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .q-badge {
-    background: var(--primary);
-    color: #ffffff;
-    padding: 5px 13px;
-    border-radius: 999px;
-    font-weight: 600;
-    font-size: 13.5px;
-  }
-  .q-timer {
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--err);
-    background: var(--err-bg);
-    padding: 5px 13px;
-    border-radius: 999px;
-    min-width: 60px;
-    text-align: center;
-  }
-  .q-score {
-    font-weight: 700;
-    color: var(--ok);
-    font-size: 14.5px;
-  }
-  .question-text {
-    font-size: 18.5px;
-    font-weight: 700;
-    color: #1e293b;
-    margin: 14px 0 18px;
-    line-height: 1.45;
-  }
-  .options-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 11px;
-  }
-  @media (max-width: 560px) {
-    .options-grid { grid-template-columns: 1fr; }
+  .grid-2 { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; align-items: start; }
+  .mobile-card { display: none; }
+  @media (max-width: 740px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .inspector { display: none; }
     .page-header h1 { font-size: 22px; }
-    .section-card { padding: 16px 14px; }
-    .ex-block { padding: 14px; }
+    .mobile-card {
+      display: block;
+      background: #ffffff;
+      border: 1px solid #d2e3fc;
+      border-left: 4px solid #1a73e8;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 6px 0 10px;
+      box-shadow: 0 3px 10px rgba(26, 115, 232, 0.08);
+      text-align: left;
+    }
   }
-  .opt-btn {
-    border: none;
-    border-radius: 10px;
-    padding: 14px 15px;
-    color: #ffffff;
-    font-family: inherit;
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-    text-align: left;
-    transition: transform 0.1s, opacity 0.2s;
-    display: flex;
-    align-items: center;
-    gap: 10px;
+
+  .passage-wrap { background: #fafbfc; border: 1px solid #e8eaed; border-radius: 10px; padding: 16px; }
+  .passage-hint { font-size: 12.5px; color: #5f6368; margin-bottom: 10px; display: block; font-weight: 600; }
+  .passage { font-size: 15.5px; line-height: 1.8; color: #202124; text-align: justify; }
+  .passage.numbered-list { text-align: left; line-height: 1.55; }
+  .sent { cursor: pointer; padding: 2px 5px; border-radius: 5px; transition: background 0.15s; }
+  .sent.line-sent { display: block; padding: 5px 9px; margin-bottom: 4px; }
+  .sent:hover { background: #e8f0fe; }
+  .sent.active { background: #1a73e8; color: #fff; }
+  .sent.active .speaker { color: #ffffff; }
+  .speaker { font-weight: 700; color: #1a73e8; }
+
+  .inspector {
+    background: #fff; border: 1px solid #d2e3fc; border-top: 4px solid #1a73e8;
+    border-radius: 10px; padding: 16px; min-height: 210px; position: sticky; top: 66px;
   }
-  .opt-btn:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.05); }
-  .opt-btn:disabled { cursor: default; opacity: 0.5; }
-  .c0 { background: #d93025; }
-  .c1 { background: #1a73e8; }
-  .c2 { background: #d98200; }
-  .c3 { background: #188038; }
-  .opt-btn.correct { opacity: 1 !important; outline: 3.5px solid #137333; transform: scale(1.015); }
+  .lbl { font-size: 11.5px; font-weight: 700; color: #1a73e8; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+  .vi-txt { background: #f8faff; border-left: 3px solid #1a73e8; padding: 10px 12px; border-radius: 6px; font-size: 14.3px; color: #202124; line-height: 1.55; margin-bottom: 14px; }
+  .vocab-tag { background: #e6f4ea; color: #137333; padding: 8px 12px; border-radius: 6px; font-size: 13.5px; margin-bottom: 8px; border-left: 3px solid #1e8e3e; line-height: 1.45; }
+  .nav-row { display: flex; justify-content: space-between; margin-top: 12px; padding-top: 10px; border-top: 1px solid #f1f3f4; }
+  .mini-btn { background: #f1f3f4; border: none; padding: 6px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; color: #3c4043; cursor: pointer; }
+  .mini-btn:hover:not(:disabled) { background: #e8eaed; }
+  .mini-btn:disabled { opacity: 0.4; cursor: default; }
+
+  /* Khung Quiz */
+  .quiz-box { background: #fff; width: 100%; max-width: 740px; margin: 0 auto; border-radius: 12px; padding: 22px; border: 1px solid #e8eaed; }
+  .q-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid #f1f3f4; padding-bottom: 12px; }
+  .badge { background: #1a73e8; color: #fff; padding: 5px 12px; border-radius: 6px; font-weight: 700; font-size: 13.5px; }
+  .timer { font-size: 16.5px; font-weight: 700; color: #d93025; background: #fce8e6; padding: 5px 12px; border-radius: 6px; min-width: 60px; text-align: center; }
+  .score { font-weight: 700; color: #1e8e3e; font-size: 14.5px; }
+  .question-text { font-size: 18.5px; font-weight: 700; color: #202124; margin: 14px 0 20px; line-height: 1.4; }
+  .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 550px) { .options-grid { grid-template-columns: 1fr; } }
+  .opt-btn { border: none; border-radius: 8px; padding: 14px 16px; color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; text-align: left; transition: transform 0.1s, opacity 0.2s; display: flex; align-items: center; gap: 10px; }
+  .opt-btn:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.05); }
+  .opt-btn:disabled { cursor: default; opacity: 0.55; }
+  .c0 { background: #e21b3c; }
+  .c1 { background: #1368ce; }
+  .c2 { background: #d89e00; }
+  .c3 { background: #26890c; }
+  .opt-btn.correct { opacity: 1 !important; outline: 3px solid #137333; transform: scale(1.01); }
   .opt-btn.wrong { opacity: 1 !important; background: #5f6368 !important; }
-  .quiz-feedback {
-    margin-top: 15px;
-    padding: 12px 14px;
-    border-radius: 10px;
-    font-size: 14.3px;
-    line-height: 1.5;
-    display: none;
-  }
-  .quiz-feedback.ok { background: var(--ok-bg); color: var(--ok); border-left: 4px solid var(--ok); }
-  .quiz-feedback.no { background: var(--err-bg); color: var(--err); border-left: 4px solid var(--err); }
-  .quiz-btn {
-    margin-top: 15px;
-    width: 100%;
-    padding: 13px;
-    border: none;
-    border-radius: 10px;
-    background: var(--primary);
-    color: #ffffff;
-    font-family: inherit;
-    font-size: 15.5px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .quiz-btn:hover { background: var(--primary-dark); }
-  .center-screen { text-align: center; padding: 14px 8px; }
-  .center-screen h3 { margin: 0 0 8px; color: var(--primary-deep); font-size: 20px; }
-  .center-screen p { margin: 0 0 14px; color: #4b5563; }
+  .feedback { margin-top: 16px; padding: 12px 14px; border-radius: 8px; font-size: 14.3px; line-height: 1.5; display: none; }
+  .feedback.ok { background: #e6f4ea; color: #137333; border-left: 4px solid #1e8e3e; }
+  .feedback.no { background: #fce8e6; color: #c5221f; border-left: 4px solid #d93025; }
+  .next-btn, .start-btn { margin-top: 16px; width: 100%; padding: 13px; border: none; border-radius: 8px; background: #1a73e8; color: #fff; font-size: 15.5px; font-weight: 700; cursor: pointer; }
+  .next-btn:hover, .start-btn:hover { background: #1557b0; }
+  .center-screen { text-align: center; padding: 16px 8px; }
+  .center-screen h2 { color: #1a73e8; margin-bottom: 8px; }
 </style>
 </head>
 <body>
 
-  <!-- HEADER -->
-  <header class="page-header">
-    <div class="page-header-inner">
-      <div class="lesson-pill">Vocabulary · Pre-IELTS</div>
-      <h1>5 - Hobbies, Leisure &amp; Entertainment</h1>
-      <p>Giải thích đáp án chi tiết, lưu ý lỗi sai thường gặp, Transcript, Từ vựng trọng tâm &amp; Quiz ôn tập</p>
-    </div>
-  </header>
+<!-- HEADER TRANG (CHO FULL PAGE EMBED) -->
+<header class="page-header">
+  <div class="page-header-inner">
+    <div class="lesson-pill">Vocabulary · Pre-IELTS</div>
+    <h1>5 - Hobbies, Leisure &amp; Entertainment</h1>
+  </div>
+</header>
 
-  <!-- STICKY NAVIGATION -->
-  <nav class="sticky-nav">
-    <div class="nav-inner">
-      <a class="nav-btn" href="#answers">📝 Giải thích đáp án</a>
-      <a class="nav-btn" href="#transcript">🎧 Transcript (Ex 5)</a>
-      <a class="nav-btn" href="#vocab">📚 Vocab List</a>
-      <a class="nav-btn" href="#quiz">🏅 Vocab Quiz (25 câu)</a>
-    </div>
-  </nav>
+<!-- THANH ĐIỀU HƯỚNG CỐ ĐỊNH TRÊN CÙNG -->
+<nav class="top-nav">
+  <div class="nav-inner">
+    <a class="nav-btn btn-outline" href="#sec-answers">📝 Giải thích đáp án</a>
+    <a class="nav-btn btn-outline" href="#sec-vocab">📚 Vocabulary List</a>
+    <a class="nav-btn btn-outline" href="#sec-transcripts">🎧 Transcripts &amp; Audio</a>
+    <a class="nav-btn btn-outline" href="#sec-quiz">🎯 Vocabulary Quiz</a>
+  </div>
+</nav>
 
-  <main class="container">
+<div class="container">
 
-    <!-- PHẦN 1: GIẢI THÍCH ĐÁP ÁN -->
-    <section class="section-card" id="answers">
-      <h2 class="sec-heading">📝 Giải thích đáp án bài tập</h2>
+  <!-- PHẦN 1: GIẢI THÍCH ĐÁP ÁN BÀI TẬP -->
+  <section id="sec-answers" class="section-block">
+    <div class="section-header">📝 GIẢI THÍCH ĐÁP ÁN BÀI TẬP</div>
+    <div id="answersAccordion"></div>
+  </section>
 
-      <div class="ex-jump">
-        <a href="#ex2">Exercise 2</a>
-        <a href="#ex3">Exercise 3</a>
-        <a href="#ex4">Exercise 4 (Audio)</a>
-        <a href="#ex5">Exercise 5 (Audio)</a>
-        <a href="#ex6">Exercise 6</a>
-        <a href="#ex7">Exercise 7</a>
-      </div>
+  <!-- PHẦN 2: VOCABULARY LIST -->
+  <section id="sec-vocab" class="section-block">
+    <div class="section-header">📚 VOCABULARY LIST</div>
+    <div id="vocabAccordion"></div>
+  </section>
 
-      <!-- EXERCISE 2 -->
-      <div class="ex-block" id="ex2">
-        <h3 class="ex-title">Exercise 2: Từ vựng – Tìm từ khác loại <span class="ex-tag">Odd one out</span></h3>
-        <div class="ans-list">
-          <div class="ans-item">
-            <span class="ans-num">1.</span> Từ khác loại: <span class="ans-key">tennis</span>
-            <span class="evidence">Nhóm chung của các từ còn lại (<em>sailing, swimming, canoeing, windsurfing</em>): <strong>water sports</strong> (các môn thể thao dưới nước).</span>
-          </div>
-          <div class="ans-item">
-            <span class="ans-num">2.</span> Từ khác loại: <span class="ans-key">athletics</span>
-            <span class="evidence">Nhóm chung của các từ còn lại (<em>football, rugby, cricket, baseball</em>): <strong>team sports</strong> (các môn thể thao đồng đội).</span>
-          </div>
-          <div class="ans-item">
-            <span class="ans-num">3.</span> Từ khác loại: <span class="ans-key">lose</span>
-            <span class="evidence">Nhóm chung của các từ còn lại (<em>catch, hit, kick, run</em>): <strong>actions used in sports</strong> (các hành động trong thể thao).</span>
-          </div>
-          <div class="ans-item">
-            <span class="ans-num">4.</span> Từ khác loại: <span class="ans-key">judo</span>
-            <span class="evidence">Nhóm chung của các từ còn lại (<em>match, game, tournament, race</em>): <strong>types of competition</strong> (các loại hình thi đấu).</span>
-          </div>
-          <div class="ans-item">
-            <span class="ans-num">5.</span> Từ khác loại: <span class="ans-key">boxing</span>
-            <span class="evidence">Nhóm chung của các từ còn lại (<em>skiing, climbing, hiking, snowboarding</em>): <strong>mountain sports</strong> (các môn thể thao trên núi).</span>
-          </div>
-          <div class="ans-item">
-            <span class="ans-num">6.</span> Từ khác loại: <span class="ans-key">winner</span>
-            <span class="evidence">Nhóm chung của các từ còn lại (<em>ball, bat, racket, stick</em>): <strong>sports equipment</strong> (dụng cụ thể thao).</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- EXERCISE 3 -->
-      <div class="ex-block" id="ex3">
-        <h3 class="ex-title">Exercise 3: Hoàn thành chỗ trống – Rachel's Letter <span class="ex-tag">Word Limit: ONE word only</span></h3>
-        <div class="warn-banner">
-          <strong>⚠️ Lưu ý giới hạn số từ (Word count limit):</strong> Đề yêu cầu rõ <em>"Write ONE word only in each gap"</em>. Chỉ điền <strong>đúng 1 từ khóa chính</strong> — nếu chép cả cụm dài (như <em>north of England, the south of Spain, not difficult to cycle, very hot</em>) sẽ bị tính 0 điểm.
-        </div>
-        <div class="ans-list">
-          <div class="ans-item">
-            <span class="ans-num">1.</span> Rachel's favourite sport is <span class="ans-key">cycling</span>
-            <span class="evidence">Dẫn chứng: <em>"...but my favourite sport is cycling."</em></span>
-          </div>
-          <div class="ans-item">
-            <span class="ans-num">2.</span> She got her first bike when she was <span class="ans-key">8 / eight</span>
-            <span class="evidence">Dẫn chứng: <em>"I got my first bike when I was 8..."</em></span>
-          </div>
-          <div class="ans-item">
-            <span class="ans-num">3.</span> She often goes cycling with her parents at the <span class="ans-key">weekend</span>
-            <span class="evidence">Dẫn chứng: <em>"At the weekend, I often go cycling in the countryside with my parents..."</em></span>
-            <div class="inline-trap">
-              <strong>⚠️ Bẫy giới từ (Preposition Trap):</strong> Nhiều bạn thấy cụm <em>go cycling with her parents</em> liền bốc ngay chữ <em>countryside</em> điền vào. Nhưng <em>countryside</em> đi với giới từ <strong>in the</strong>, còn đề bài cho sẵn <strong>at the</strong> ➔ từ duy nhất khớp ngữ pháp là <strong>weekend</strong> (<em>at the weekend</em>).
-            </div>
-          </div>
-          <div class="ans-item">
-            <span class="ans-num">4.</span> In the summer, Rachel's family normally go cycling in <span class="ans-key">Spain</span>
-            <span class="evidence">Dẫn chứng: <em>"...but last summer, we went to the mountains in the south of Spain."</em></span>
-            <div class="inline-trap">
-              <strong>⚠️ Lưu ý định vị &amp; giới hạn từ:</strong> Đừng đọc lướt đầu đoạn 2 rồi chọn nhầm <em>England</em>; vế sau mới nhắc cụ thể về mùa hè (<em>last summer... Spain</em>). Nhớ chỉ điền 1 từ <strong>Spain</strong> (không viết <em>the south of Spain</em>).
-            </div>
-          </div>
-          <div class="ans-item">
-            <span class="ans-num">5.</span> It was sometimes difficult to cycle in Spain because it was <span class="ans-key">hot</span>
-            <span class="evidence">Dẫn chứng: <em>"It was not difficult to cycle in the mountains... but the weather was very hot, so we got quite tired."</em></span>
-            <div class="inline-trap">
-              <strong>⚠️ Lưu ý giới hạn từ:</strong> Chỉ điền 1 từ <strong>hot</strong> (không ghi <em>very hot</em>).
-            </div>
-          </div>
-          <div class="ans-item">
-            <span class="ans-num">6.</span> She is on the cycling <span class="ans-key">team</span> at school.
-            <span class="evidence">Dẫn chứng: <em>"I also cycle for my school team."</em></span>
-          </div>
-          <div class="ans-item">
-            <span class="ans-num">7.</span> Rachel would like to know about the <span class="ans-key">sport / sports</span> Susie likes.
-            <span class="evidence">Dẫn chứng: <em>"...please tell me about the sports you like."</em></span>
-          </div>
-          <div class="ans-item">
-            <span class="ans-num">8.</span> She would also like to know if Susie is in a <span class="ans-key">team</span>.
-            <span class="evidence">Dẫn chứng: <em>"Are you in a team?"</em></span>
-          </div>
-        </div>
-      </div>
-
-      <!-- EXERCISE 4 -->
-      <div class="ex-block" id="ex4">
-        <h3 class="ex-title">Exercise 4: Nghe chép chính tả <span class="ex-tag">Dictation</span></h3>
-
-        <div class="audio-box">
-          <div class="audio-label">🔊 File nghe Exercise 4</div>
-          <audio controls preload="none">
-            <source src="https://ntminhchau.github.io/preielts-lessons/lesson5/Exercise%204.mp3" type="audio/mpeg">
-            Trình duyệt của bạn không hỗ trợ phát audio trực tiếp.
-          </audio>
-        </div>
-
-        <div class="warn-banner">
-          <strong>⚠️ Lỗi ngữ pháp &amp; cấu trúc rất hay sai khi nghe chép chính tả:</strong>
-          <ul>
-            <li><strong>Nghe nhầm đại từ (Pronouns):</strong> <strong>We're</strong> (chúng tôi đang) dễ bị viết nhầm thành <em>Where / Where's</em>; <strong>They're</strong> (họ đang) dễ bị viết nhầm thành <em>There / There are / There're</em>.</li>
-            <li><strong>Quên động từ "to be":</strong> Thì Hiện tại tiếp diễn luôn phải có <em>am / is / are</em> (ví dụ: <strong>She's cooking</strong> hoặc <strong>She is cooking</strong>, không viết <em>she cooking</em>).</li>
-            <li><strong>Mẹo tự kiểm tra:</strong> Sau khi chép xong, nhẩm lại nghĩa và cấu trúc — ví dụ thấy <em>"Where doing karate"</em> sẽ biết ngay sai chủ ngữ ➔ sửa thành <strong>We're doing karate</strong>.</li>
-          </ul>
-        </div>
-
-        <div class="ans-list">
-          <div class="dict-item">
-            <div><span class="ans-num">1.</span> <span class="dict-en">We're doing karate.</span><span class="dict-vi">Chúng tôi đang tập karate.</span></div>
-          </div>
-          <div class="dict-item">
-            <div><span class="ans-num">2.</span> <span class="dict-en">They're cycling in the country.</span><span class="dict-vi">Họ đang đạp xe ở vùng nông thôn.</span></div>
-          </div>
-          <div class="dict-item">
-            <div><span class="ans-num">3.</span> <span class="dict-en">He's skiing in the mountains.</span><span class="dict-vi">Anh ấy đang trượt tuyết trên núi.</span></div>
-          </div>
-          <div class="dict-item">
-            <div><span class="ans-num">4.</span> <span class="dict-en">They're playing basketball in the park.</span><span class="dict-vi">Họ đang chơi bóng rổ trong công viên.</span></div>
-          </div>
-          <div class="dict-item">
-            <div><span class="ans-num">5.</span> <span class="dict-en">We're canoeing on the river.</span><span class="dict-vi">Chúng tôi đang chèo xuồng trên sông.</span></div>
-          </div>
-          <div class="dict-item">
-            <div><span class="ans-num">6.</span> <span class="dict-en">They're hiking in the mountains.</span><span class="dict-vi">Họ đang đi bộ leo núi.</span></div>
-          </div>
-          <div class="dict-item">
-            <div><span class="ans-num">7.</span> <span class="dict-en">She's cooking in the kitchen.</span><span class="dict-vi">Cô ấy đang nấu ăn trong bếp.</span></div>
-          </div>
-          <div class="dict-item">
-            <div><span class="ans-num">8.</span> <span class="dict-en">They're sailing on the sea.</span><span class="dict-vi">Họ đang chèo thuyền trên biển.</span></div>
-          </div>
-          <div class="dict-item">
-            <div><span class="ans-num">9.</span> <span class="dict-en">We're shopping in the supermarket.</span><span class="dict-vi">Chúng tôi đang mua sắm trong siêu thị.</span></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- EXERCISE 5 -->
-      <div class="ex-block" id="ex5">
-        <h3 class="ex-title">Exercise 5: Listening – Peter &amp; Susan <span class="ex-tag">Multiple Choice</span></h3>
-
-        <div class="audio-box">
-          <div class="audio-label">🔊 File nghe Exercise 5</div>
-          <audio controls preload="none">
-            <source src="https://ntminhchau.github.io/preielts-lessons/lesson5/Exercise%205.mp3" type="audio/mpeg">
-            Trình duyệt của bạn không hỗ trợ phát audio trực tiếp.
-          </audio>
-        </div>
-
-        <div class="ans-list">
-          <div class="ans-item">
-            <span class="ans-num">Câu 1:</span> <span class="ans-key">A. a guest house</span>
-            <span class="evidence">Peter nói rõ: <em>"I’m staying with my friends at a guest house"</em> (Tớ đang ở cùng bạn tại một nhà khách).</span>
-            <div class="inline-trap">
-              <strong>⚠️ Lưu ý:</strong> Dễ chọn nhầm <em>the activity center</em> vì nghe thấy cụm này ở vế sau, nhưng Peter chỉ nói nhà khách <strong>gần (close to)</strong> trung tâm hoạt động chứ không ở ngay trong đó.
-            </div>
-          </div>
-          <div class="ans-item">
-            <span class="ans-num">Câu 2:</span> <span class="ans-key">B. not very good</span>
-            <span class="evidence">Dẫn chứng: <em>"...but the food’s not very good!"</em> (Nó thoải mái, nhưng đồ ăn thì không ngon lắm).</span>
-          </div>
-          <div class="ans-item">
-            <span class="ans-num">Câu 3:</span> <span class="ans-key">C. resting</span>
-            <span class="evidence">Dẫn chứng: <em>"At the moment I’m resting because I’m exhausted."</em> (Ngay lúc này tớ đang nghỉ ngơi vì tớ kiệt sức rồi). Các hành động <em>swimming</em> hay <em>cooking</em> là của bạn Peter (John, Steven, Martin).</span>
-          </div>
-          <div class="ans-item">
-            <span class="ans-num">Câu 4:</span> <span class="ans-key">B. he's not really fit</span>
-            <div class="inline-trap">
-              <strong>⚠️ Lỗi sai phổ biến:</strong> Đa số hay chọn nhầm A (<em>he's doing too many activities</em>). Đúng là Peter tham gia nhiều hoạt động, nhưng khi Susan hỏi lý do quá mệt, cậu ấy giải thích dù ngủ 10 tiếng một đêm nhưng các hoạt động rất mất sức và <em>"I’m not really fit!"</em> (Tớ không thực sự sung sức/khỏe). Thiếu thể lực mới là nguyên nhân gốc rễ.
-            </div>
-          </div>
-          <div class="ans-item">
-            <span class="ans-num">Câu 5:</span> <span class="ans-key">B. a lake</span>
-            <div class="inline-trap">
-              <strong>⚠️ Bẫy khoảng cách (Distance Trap):</strong> Nhiều bạn chọn nhầm A (<em>a big river</em>). Thực tế con sông lớn cách đó khoảng 20km (<em>"about twenty kilometers away"</em>). Nơi nằm <strong>ngay gần đó (nearby / close to)</strong> là một cái hồ: <em>"...there’s a lake nearby..."</em>.
-            </div>
-          </div>
-          <div class="ans-item">
-            <span class="ans-num">Câu 6:</span> <span class="ans-key">A. They can do it at home</span>
-            <span class="evidence">Dẫn chứng: <em>"...we’re not going cycling; we like it, but we can do it at home."</em> (Bọn tớ không đi đạp xe; thích thì có thích, nhưng có thể đạp ở nhà được).</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- EXERCISE 6 -->
-      <div class="ex-block" id="ex6">
-        <h3 class="ex-title">Exercise 6: Reading – College Clubs <span class="ex-tag">Matching</span></h3>
-        <div class="ans-list">
-          <div class="ans-item">
-            <span class="ans-num">1.</span> This club meets once in a week. ➔ <span class="ans-key">C. Photography club</span>
-            <span class="evidence">Dẫn chứng: <em>"We meet every week..."</em></span>
-            <div class="inline-trap">
-              <strong>⚠️ Lỗi định vị (Scanning):</strong> Rất dễ nhầm với CLB D (Cooking club) vì thấy chữ <em>once a month</em> (1 lần/tháng). Đề hỏi <strong>once in a week</strong> (1 lần/tuần) = <strong>every week</strong> ➔ chọn C.
-            </div>
-          </div>
-          <div class="ans-item">
-            <span class="ans-num">2.</span> This club meets in a café. ➔ <span class="ans-key">B. Book club</span>
-            <span class="evidence">Dẫn chứng: <em>"...in the college café..."</em></span>
-          </div>
-          <div class="ans-item">
-            <span class="ans-num">3.</span> People need to bring food to this club. ➔ <span class="ans-key">D. Cooking club</span>
-            <span class="evidence">Dẫn chứng: <em>"Please see the cooking club poster to find out what food to bring."</em></span>
-          </div>
-          <div class="ans-item">
-            <span class="ans-num">4.</span> This club has a competition every year. ➔ <span class="ans-key">C. Photography club</span>
-            <span class="evidence">Dẫn chứng: <em>"We hold a popular photography competition every year..."</em></span>
-          </div>
-          <div class="ans-item">
-            <span class="ans-num">5.</span> This club meets twice a week. ➔ <span class="ans-key">A. Computer game club</span>
-            <span class="evidence">Dẫn chứng: <em>"...meets every Monday and Wednesday..."</em> (= 2 lần/tuần).</span>
-          </div>
-          <div class="ans-item">
-            <span class="ans-num">6.</span> Once a year, this club has an event which lasts a whole day. ➔ <span class="ans-key">A. Computer game club</span>
-            <span class="evidence">Dẫn chứng: <em>"Once a year, we have a 24-hour games meeting..."</em> (24 giờ = cả ngày).</span>
-          </div>
-          <div class="ans-item">
-            <span class="ans-num">7.</span> There are a lot of new people in this club. ➔ <span class="ans-key">B. Book club</span>
-            <span class="evidence">Dẫn chứng: <em>"We have many new members this year..."</em></span>
-          </div>
-          <div class="ans-item">
-            <span class="ans-num">8.</span> This club meets near the big hall. ➔ <span class="ans-key">D. Cooking club</span>
-            <span class="evidence">Dẫn chứng: <em>"...in the college kitchen near the big hall..."</em></span>
-          </div>
-        </div>
-      </div>
-
-      <!-- EXERCISE 7 -->
-      <div class="ex-block" id="ex7">
-        <h3 class="ex-title">Exercise 7: Reading – Adam Jones <span class="ex-tag">True / False</span></h3>
-        <div class="ans-list">
-          <div class="ans-item">
-            <span class="ans-num">1.</span> Adam likes cooking more than playing football. ➔ <span class="ans-key true">TRUE</span>
-            <span class="evidence">Dẫn chứng: <em>"Most of his friends like to spend their time playing sports like football... but Adam prefers to cook."</em></span>
-          </div>
-          <div class="ans-item">
-            <span class="ans-num">2.</span> Adam learned how to cook from watching programs on television. ➔ <span class="ans-key false">FALSE</span>
-            <span class="evidence">Dẫn chứng: <em>"Adam first became interested in food from watching cookery programs... but he learned how to cook from his father..."</em> (Xem TV chỉ làm cậu ấy thích, còn học nấu ăn là từ bố).</span>
-          </div>
-          <div class="ans-item">
-            <span class="ans-num">3.</span> Adam now cooks most of his family's meals. ➔ <span class="ans-key true">TRUE</span>
-            <span class="evidence">Dẫn chứng: <em>"...now Adam cooks most of the family meals."</em></span>
-          </div>
-          <div class="ans-item">
-            <span class="ans-num">4.</span> Adam only likes cooking Italian, Indian or Thai food. ➔ <span class="ans-key false">FALSE</span>
-            <span class="evidence">Dẫn chứng: <em>"Adam likes cooking food from all over the world, but especially Italian..."</em> (Thích nấu đồ ăn khắp thế giới, không phải <strong>CHỈ [only]</strong> 3 nước này).</span>
-          </div>
-          <div class="ans-item">
-            <span class="ans-num">5.</span> Adam went to China with his family last year. ➔ <span class="ans-key false">FALSE</span>
-            <span class="evidence">Dẫn chứng: <em>"Last year, he went on holiday to India and Thailand... Next year, he is going to travel to China..."</em> (Năm ngoái đi Ấn Độ &amp; Thái Lan, năm sau mới đi Trung Quốc).</span>
-          </div>
-          <div class="ans-item">
-            <span class="ans-num">6.</span> Adam made his website for a school project. ➔ <span class="ans-key true">TRUE</span>
-            <span class="evidence">Dẫn chứng: <em>"He first made the website as part of a school project..."</em></span>
-          </div>
-          <div class="ans-item">
-            <span class="ans-num">7.</span> Adam's father allows him to work at the restaurant on any night of the week. ➔ <span class="ans-key false">FALSE</span>
-            <span class="evidence">Dẫn chứng: <em>"Adam's father is happy for him to work there, but only at the weekends..."</em> (Chỉ cho làm cuối tuần, không phải tối nào trong tuần cũng được).</span>
-          </div>
-          <div class="ans-item">
-            <span class="ans-num">8.</span> Adam now has his own cookery show on television. ➔ <span class="ans-key false">FALSE</span>
-            <span class="evidence">Dẫn chứng: <em>"In the future... He would also like to have his own cookery show on TV..."</em> (Đây là ước muốn trong tương lai, hiện tại chưa có).</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PHẦN 2: TRANSCRIPT -->
-    <section class="section-card" id="transcript">
-      <h2 class="sec-heading">🎧 Transcript – Exercise 5 (Peter &amp; Susan)</h2>
-      <div class="audio-box">
-        <div class="audio-label">🔊 Nghe lại kết hợp dò Transcript</div>
-        <audio controls preload="none">
-          <source src="https://ntminhchau.github.io/preielts-lessons/lesson5/Exercise%205.mp3" type="audio/mpeg">
-          Trình duyệt của bạn không hỗ trợ phát audio trực tiếp.
+  <!-- PHẦN 3: TRANSCRIPTS BÀI NGHE + AUDIO -->
+  <section id="sec-transcripts" class="section-block">
+    <div class="section-header">🎧 TRANSCRIPTS BÀI NGHE (KÈM AUDIO &amp; DỊCH TỪNG CÂU)</div>
+    <div class="trans-card">
+      <div class="tabs" id="tabBar"></div>
+      <div class="audio-bar">
+        <span class="audio-label" id="audioTitle">🔊 Audio: Exercise 4</span>
+        <audio id="audioPlayer" controls preload="metadata">
+          <source id="audioSource" src="" type="audio/mpeg">
+          Trình duyệt của bạn không hỗ trợ phát âm thanh.
         </audio>
       </div>
-      <div class="transcript-box">
-        <div class="t-line"><span class="speaker">Susan:</span> Hi Peter!</div>
-        <div class="t-line"><span class="speaker">Peter:</span> Hi Susan! How are you?</div>
-        <div class="t-line"><span class="speaker">Susan:</span> I’m fine, thanks. And how are you? How’s your holiday?</div>
-        <div class="t-line"><span class="speaker">Peter:</span> It’s fantastic. I’m having a wonderful time! <span class="t-hl">I’m staying with my friends at a guest house</span><span class="t-badge">Câu 1 - A</span> – it’s close to the activity center and it’s cheaper than a hotel. It’s comfortable, <span class="t-hl">but the food’s not very good!</span><span class="t-badge">Câu 2 - B</span> But the staff are very friendly!</div>
-        <div class="t-line"><span class="speaker">Susan:</span> And what about the activities?</div>
-        <div class="t-line"><span class="speaker">Peter:</span> Every morning, we get up early and we usually go to the center. John and Steven are there now. They’re swimming. And Martin’s in the kitchen, having fun, cooking with the chef, they’re preparing a picnic because we’re going hiking later. <span class="t-hl">At the moment I’m resting because I’m exhausted.</span><span class="t-badge">Câu 3 - C</span></div>
-        <div class="t-line"><span class="speaker">Susan:</span> Why are you so tired?</div>
-        <div class="t-line"><span class="speaker">Peter:</span> There are so many activities and I’m doing lots of them, I’m sleeping ten hours a night <span class="t-hl">but the activities are hard work and I’m not really fit!</span><span class="t-badge">Câu 4 - B</span> I’m sailing, I’m canoeing …</div>
-        <div class="t-line"><span class="speaker">Susan:</span> So the center is close to the sea?</div>
-        <div class="t-line"><span class="speaker">Peter:</span> It’s not close to the sea, <span class="t-hl">but there’s a lake nearby</span><span class="t-badge">Câu 5 - B</span>, where we go sailing and canoeing, and there’s a big river about twenty kilometers away where we go white water rafting.</div>
-        <div class="t-line"><span class="speaker">Susan:</span> White water rafting! Are you going white water rafting?</div>
-        <div class="t-line"><span class="speaker">Peter:</span> Well, we’ve been once. It’s scary, but we enjoyed it. We’re going again tomorrow.</div>
-        <div class="t-line"><span class="speaker">Susan:</span> And what other things are there?</div>
-        <div class="t-line"><span class="speaker">Peter:</span> There’s cycling too, <span class="t-hl">but we’re not going cycling; we like it, but we can do it at home.</span><span class="t-badge">Câu 6 - A</span> But there’s mountain climbing and we definitely want to do that.</div>
-        <div class="t-line"><span class="speaker">Susan:</span> Isn’t that dangerous?</div>
-        <div class="t-line"><span class="speaker">Peter:</span> Yes, but the guides look after us really well. And what are you doing, Susan?</div>
-        <div class="t-line"><span class="speaker">Susan:</span> I’m studying as usual, and this afternoon I’m going shopping with Mary and Patricia.</div>
-        <div class="t-line"><span class="speaker">Peter:</span> Shopping!?! That’s so boring …</div>
-        <div class="t-line"><span class="speaker">Susan:</span> Maybe for you, but I love it …</div>
-      </div>
-    </section>
-
-    <!-- PHẦN 3: VOCAB LIST -->
-    <section class="section-card" id="vocab">
-      <h2 class="sec-heading">📚 Vocabulary List – Hobbies, Leisure &amp; Entertainment</h2>
-      <div id="vocabContainer"></div>
-    </section>
-
-    <!-- PHẦN 4: VOCAB QUIZ -->
-    <section class="section-card" id="quiz">
-      <h2 class="sec-heading">🏅 Vocab Quiz – Ôn tập từ vựng (25 câu)</h2>
-      <div class="quiz-box" id="quizApp">
-        <div class="center-screen">
-          <h3>🏅 Hobbies &amp; Sports Vocabulary Quiz</h3>
-          <p>25 câu hỏi trắc nghiệm trộn ngẫu nhiên (20 giây/câu). Sẵn sàng chưa nào?</p>
-          <button class="quiz-btn" type="button" onclick="startQuiz()">Bắt đầu làm bài (Start)</button>
+      <div class="grid-2">
+        <div class="passage-wrap">
+          <span class="passage-hint">👆 Bấm vào từng câu tiếng Anh bên dưới để xem nghĩa tiếng Việt &amp; cụm từ cần lưu ý:</span>
+          <div class="passage" id="passageArea"></div>
+        </div>
+        <div class="inspector" id="inspectorArea">
+          <div style="color:#666; font-size:14.5px; text-align:center; padding-top:45px; line-height:1.6;">
+            👈 Chạm vào <b>bất kỳ câu tiếng Anh nào</b> bên trái để xem bản dịch tiếng Việt và các cụm từ vựng đắt giá!
+          </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-  </main>
+  <!-- PHẦN 4: VOCABULARY QUIZ -->
+  <section id="sec-quiz" class="section-block">
+    <div class="section-header">🎯 VOCABULARY QUIZ</div>
+    <div class="quiz-box" id="quizApp">
+      <div class="center-screen">
+        <h2>🏅 Hobbies &amp; Sports Vocabulary Quiz</h2>
+        <p>25 câu hỏi trắc nghiệm trộn ngẫu nhiên (20 giây/câu). Sẵn sàng chưa nào?</p>
+        <button class="start-btn" onclick="startQuiz()">Bắt đầu làm bài (Start)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER NẰM LIỀN KỀ NGAY DƯỚI QUIZ -->
+  <footer style="margin-top: 32px; border-top: 1px solid #e8eaed; background: #f8faff; padding: 20px 16px; text-align: center; border-radius: 12px;">
+    <div style="display: inline-block; background: #ffffff; border: 1px solid #d2e3fc; color: #1a73e8; font-size: 14.5px; font-weight: 600; padding: 8px 18px; border-radius: 20px; margin-bottom: 10px; box-shadow: 0 2px 6px rgba(26, 115, 232, 0.06);">
+      👀 Kéo tới đây rồi thì nhớ làm nốt Vocabulary Quiz trước khi đóng tab nha!
+    </div>
+    <div style="font-size: 13.5px; color: #5f6368; font-weight: 500;">
+      <strong style="color: #1a73e8; font-weight: 700;">Pre-IELTS Corner</strong> &bull; Made by Ms. Châu with 🧋 &amp; ❤️
+    </div>
+  </footer>
+</div>
 
 <script>
-/* ===== PHÁT ÂM TỪ VỰNG ===== */
-function speakWord(text) {
-  if (!("speechSynthesis" in window)) return;
-  window.speechSynthesis.cancel();
-  const utter = new SpeechSynthesisUtterance(text);
-  utter.lang = "en-GB";
-  utter.rate = 0.88;
-  window.speechSynthesis.speak(utter);
-}
-
-/* ===== RENDER VOCAB LIST (7 NHÓM TỪ FILE GỐC) ===== */
-const vocabSections = [
+// ==========================================
+// DỮ LIỆU PHẦN 1: GIẢI THÍCH ĐÁP ÁN (EX 2 - 7)
+// ==========================================
+const answersData = [
   {
-    type: "grid",
-    title: "1. Các môn thể thao & hoạt động (Sports & Activities)",
+    title: "Exercise 2: Từ vựng – Tìm từ khác loại (Odd one out)",
+    numbered: true,
     items: [
-      { w: "Athletics", pos: "(n)", m: "Điền kinh" },
-      { w: "Badminton", pos: "(n)", m: "Cầu lông" },
-      { w: "Basketball", pos: "(n)", m: "Bóng rổ" },
-      { w: "Canoeing", pos: "(n)", m: "Chèo xuồng" },
-      { w: "Cycling", pos: "(n)", m: "Đạp xe" },
-      { w: "Gymnastics", pos: "(n)", m: "Thể dục dụng cụ" },
-      { w: "Hockey", pos: "(n)", m: "Khúc côn cầu" },
-      { w: "Ice skating", pos: "(n)", m: "Trượt băng" },
-      { w: "Karate", pos: "(n)", m: "Võ karate" },
-      { w: "Roller skating", pos: "(n)", m: "Trượt patin (giày 4 bánh)" },
-      { w: "Rugby", pos: "(n)", m: "Bóng bầu dục" },
-      { w: "Sailing", pos: "(n)", m: "Chèo thuyền, đi thuyền buồm" },
-      { w: "Skateboarding", pos: "(n)", m: "Trượt ván" },
-      { w: "Skiing", pos: "(n)", m: "Trượt tuyết" },
-      { w: "Table tennis", pos: "(n)", m: "Bóng bàn" },
-      { w: "Volleyball", pos: "(n)", m: "Bóng chuyền" },
-      { w: "Windsurfing", pos: "(n)", m: "Lướt ván buồm" },
-      { w: "White water rafting", pos: "(n)", m: "Chèo thuyền vượt thác" },
-      { w: "Mountain climbing", pos: "(n)", m: "Leo núi" }
+      "<b>1. tennis:</b> Nhóm chung của 4 từ còn lại (<i>sailing, swimming, canoeing, windsurfing</i>) đều là <b>water sports</b> (các môn thể thao dưới nước).",
+      "<b>2. athletics:</b> Nhóm chung của 4 từ còn lại (<i>football, rugby, cricket, baseball</i>) đều là <b>team sports</b> (các môn thể thao đồng đội).",
+      "<b>3. lose:</b> Nhóm chung của 4 từ còn lại (<i>catch, hit, kick, run</i>) đều là <b>actions used in sports</b> (các hành động trong thể thao).",
+      "<b>4. judo:</b> Nhóm chung của 4 từ còn lại (<i>match, game, tournament, race</i>) đều là <b>types of competition</b> (các loại hình thi đấu).",
+      "<b>5. boxing:</b> Nhóm chung của 4 từ còn lại (<i>skiing, climbing, hiking, snowboarding</i>) đều là <b>mountain sports</b> (các môn thể thao trên núi).",
+      "<b>6. winner:</b> Nhóm chung của 4 từ còn lại (<i>ball, bat, racket, stick</i>) đều là <b>sports equipment</b> (dụng cụ thể thao)."
     ]
   },
   {
-    type: "colloc",
-    title: "2. Sự kết hợp từ với Play / Go / Do (Collocations)",
+    title: "Exercise 3: Hoàn thành chỗ trống – Rachel's Letter (Word Limit: 1 word)",
+    numbered: true,
+    tip: "<b>Lỗi điền thừa từ (Word count limit):</b> Đề bài yêu cầu rõ <i>\"Write ONE word only in each gap\"</i> (chỉ điền <b>1 từ duy nhất</b>). Tránh bưng cả cụm dài như <i>north of England, the south of Spain, not difficult to cycle</i> hay <i>very hot</i> vì điền thừa từ sẽ bị chấm 0 điểm.",
     items: [
-      "<strong>Play</strong> + [môn thể thao đồng đội hoặc chơi với bóng]: <em>play football, play hockey, play tennis</em>.",
-      "<strong>Go</strong> + [môn thể thao / hoạt động tận cùng bằng -ing]: <em>go cycling, go hiking, go snowboarding, go shopping</em>.",
-      "<strong>Do</strong> + [môn võ thuật hoặc thể thao cá nhân không bóng]: <em>do yoga, do judo, do karate</em>."
+      "<b>1. cycling:</b> Rachel's favourite sport is <b>cycling</b>. (Dẫn chứng: <i>\"...but my favourite sport is cycling\"</i>).",
+      "<b>2. 8 / eight:</b> She got her first bike when she was <b>8 / eight</b>. (Dẫn chứng: <i>\"I got my first bike when I was 8...\"</i>).",
+      "<b>3. weekend:</b> She often goes cycling with her parents at the <b>weekend</b>. (Dẫn chứng: <i>\"At the weekend, I often go cycling in the countryside with my parents...\"</i>).<span class='warn-note'>⚠️ <b>Bẫy giới từ (Preposition Trap):</b> Rất dễ dò thấy <i>go cycling with her parents</i> rồi vội điền <i>countryside</i>. Nhưng <i>countryside</i> đi với giới từ <b>in the</b>, còn đề cho sẵn <b>at the</b> ➔ từ duy nhất khớp ngữ pháp là <b>weekend</b> (<i>at the weekend</i>).</span>",
+      "<b>4. Spain:</b> In the summer, Rachel's family normally go cycling in <b>Spain</b>. (Dẫn chứng: <i>\"...but last summer, we went to the mountains in the south of Spain.\"</i>).<span class='warn-note'>⚠️ <b>Lỗi định vị (Scanning) &amp; giới hạn từ:</b> Đừng đọc vội đầu đoạn 2 rồi chọn <i>England</i>; vế sau mới nhắc cụ thể về mùa hè (<i>last summer... Spain</i>). Nhớ chỉ điền 1 từ <b>Spain</b>.</span>",
+      "<b>5. hot:</b> It was sometimes difficult to cycle in Spain because it was <b>hot</b>. (Dẫn chứng: <i>\"It was not difficult to cycle in the mountains... but the weather was very hot, so we got quite tired.\"</i>).<span class='warn-note'>⚠️ <b>Lưu ý:</b> Chỉ điền đúng 1 từ <b>hot</b> (không ghi <i>very hot</i>).</span>",
+      "<b>6. team:</b> She is on the cycling <b>team</b> at school. (Dẫn chứng: <i>\"I also cycle for my school team.\"</i>).",
+      "<b>7. sport / sports:</b> Rachel would like to know about the <b>sport / sports</b> Susie likes. (Dẫn chứng: <i>\"...please tell me about the sports you like.\"</i>).",
+      "<b>8. team:</b> She would also like to know if Susie is in a <b>team</b>. (Dẫn chứng: <i>\"Are you in a team?\"</i>)."
     ]
   },
   {
-    type: "grid",
-    title: "3. Động từ hành động trong thể thao (Action Verbs)",
+    title: "Exercise 4: Nghe chép chính tả (Dictation)",
+    numbered: true,
+    tip: "<b>Lỗi ngữ pháp &amp; cấu trúc khi nghe chép chính tả:</b><br>• <b>Nghe nhầm đại từ:</b> <b>We're</b> (Chúng tôi đang) rất dễ ghi nhầm thành <i>Where / Where's</i>; <b>They're</b> (Họ đang) dễ nhầm thành <i>There / There are / There're</i>.<br>• <b>Bỏ sót động từ \"to be\":</b> Thì Hiện tại tiếp diễn luôn phải có <i>to be</i> (<b>She's cooking</b> / <b>She is cooking</b>, không ghi <i>she cooking</i>).<br>• <b>Mẹo tự kiểm tra:</b> Sau khi nghe xong, hãy nhẩm lại ngữ pháp — nếu thấy <i>\"Where doing karate\"</i> là biết ngay sai cấu trúc ➔ suy ra phải là <b>We're doing karate</b>.",
     items: [
-      { w: "Catch (a ball)", speak: "catch a ball", pos: "(v)", m: "Bắt (bóng) >< Throw / Miss" },
-      { w: "Throw (a ball)", speak: "throw a ball", pos: "(v)", m: "Ném (bóng)" },
-      { w: "Kick (a ball)", speak: "kick a ball", pos: "(v)", m: "Đá (bóng)" },
-      { w: "Hit (a ball)", speak: "hit a ball", pos: "(v)", m: "Đánh (bóng)" },
-      { w: "Score (a goal)", speak: "score a goal", pos: "(v)", m: "Ghi bàn" },
-      { w: "Win (a match)", speak: "win a match", pos: "(v)", m: "Giành chiến thắng = Beat (Đánh bại đối thủ) >< Lose (Thua cuộc)" },
-      { w: "Pass", pos: "(v)", m: "Chuyền (bóng)" },
-      { w: "Hold", pos: "(v)", m: "Giữ, cầm (bóng)" },
-      { w: "Race against (someone)", speak: "race against", pos: "(v)", m: "Thi đấu / chạy đua với ai = Compete against" }
+      "<b>1. We're doing karate.</b> (Chúng tôi đang tập karate.)",
+      "<b>2. They're cycling in the country.</b> (Họ đang đạp xe ở vùng nông thôn.)",
+      "<b>3. He's skiing in the mountains.</b> (Anh ấy đang trượt tuyết trên núi.)",
+      "<b>4. They're playing basketball in the park.</b> (Họ đang chơi bóng rổ trong công viên.)",
+      "<b>5. We're canoeing on the river.</b> (Chúng tôi đang chèo xuồng trên sông.)",
+      "<b>6. They're hiking in the mountains.</b> (Họ đang đi bộ leo núi.)",
+      "<b>7. She's cooking in the kitchen.</b> (Cô ấy đang nấu ăn trong bếp.)",
+      "<b>8. They're sailing on the sea.</b> (Họ đang chèo thuyền trên biển.)",
+      "<b>9. We're shopping in the supermarket.</b> (Chúng tôi đang mua sắm trong siêu thị.)"
     ]
   },
   {
-    type: "grid",
-    title: "4. Dụng cụ & thuật ngữ thể thao (Equipment & Terminology)",
+    title: "Exercise 5: Listening – Peter & Susan (Multiple Choice)",
+    numbered: true,
     items: [
-      { w: "Tournament", pos: "(n)", m: "Giải đấu = Competition / Championship" },
-      { w: "Match", pos: "(n)", m: "Trận đấu = Game" },
-      { w: "Racket", pos: "(n)", m: "Cây vợt (dùng trong tennis, badminton)" },
-      { w: "Bat", pos: "(n)", m: "Gậy (dùng trong bóng chày, bóng bàn)" },
-      { w: "Stick", pos: "(n)", m: "Gậy (dùng trong hockey)" },
-      { w: "Glove", pos: "(n)", m: "Găng tay (dùng để bắt bóng)" },
-      { w: "Water sports", pos: "(n)", m: "Thể thao dưới nước" },
-      { w: "Mountain sports", pos: "(n)", m: "Thể thao trên núi" },
-      { w: "Team sports", pos: "(n)", m: "Thể thao đồng đội" },
-      { w: "Types of competition", pos: "(n)", m: "Các loại hình thi đấu" }
+      "<b>1. A (a guest house):</b> Peter nói rõ <i>\"I'm staying with my friends at a guest house\"</i> (Tớ đang ở cùng bạn tại một nhà khách).<span class='warn-note'>⚠️ <b>Lưu ý:</b> Dễ chọn nhầm <i>the activity center</i> vì nghe thấy cụm này ở phía sau, nhưng Peter chỉ nói nhà khách <b>gần (close to)</b> trung tâm hoạt động chứ không ở ngay đó.</span>",
+      "<b>2. B (not very good):</b> Dẫn chứng: <i>\"...but the food's not very good!\"</i> (Nó thoải mái, nhưng đồ ăn thì không ngon lắm).",
+      "<b>3. C (resting):</b> Dẫn chứng: <i>\"At the moment I'm resting because I'm exhausted.\"</i> (Ngay lúc này tớ đang nghỉ ngơi vì tớ kiệt sức rồi). Các hành động <i>swimming</i> hay <i>cooking</i> là của những người bạn khác (John, Steven, Martin).",
+      "<b>4. B (he's not really fit):</b> Peter giải thích dù ngủ 10 tiếng một đêm nhưng các hoạt động rất mất sức và <i>\"I'm not really fit!\"</i> (Tớ không thực sự sung sức/khỏe).<span class='warn-note'>⚠️ <b>Lỗi sai phổ biến:</b> Đa số hay chọn nhầm A (<i>he's doing too many activities</i>). Việc tham gia nhiều hoạt động có được nhắc tới, nhưng <b>thiếu thể lực</b> mới là nguyên nhân gốc rễ khiến cậu ấy kiệt sức.</span>",
+      "<b>5. B (a lake):</b> Dẫn chứng: <i>\"...there's a lake nearby...\"</i> (có một cái hồ ngay gần đó).<span class='warn-note'>⚠️ <b>Bẫy định vị khoảng cách (Distance Trap):</b> Nhiều bạn chọn nhầm A (<i>a big river</i>), nhưng thực tế con sông lớn cách đó tới khoảng 20km (<i>\"about twenty kilometers away\"</i>), không phải ở gần.</span>",
+      "<b>6. A (They can do it at home):</b> Dẫn chứng: <i>\"...we're not going cycling; we like it, but we can do it at home.\"</i> (Bọn tớ không đi đạp xe; bọn tớ thích nó, nhưng có thể làm việc đó ở nhà)."
     ]
   },
   {
-    type: "grid",
-    title: "5. Cụm từ ghép thông dụng (Useful Phrases)",
+    title: "Exercise 6: Reading – College Clubs (Matching)",
+    numbered: true,
     items: [
-      { w: "Get fit", pos: "(v)", m: "Rèn luyện sức khỏe, giữ dáng = Stay healthy / Keep in shape" },
-      { w: "Relax your mind", pos: "(v)", m: "Thư giãn đầu óc = Unwind / Chill out >< Stress out" },
-      { w: "Move a piece", pos: "(v)", m: "Di chuyển quân cờ (trong môn cờ vua)" },
-      { w: "Take a picnic", pos: "(v)", m: "Đi dã ngoại" },
-      { w: "Make new friends", pos: "(v)", m: "Kết bạn mới" },
-      { w: "Put up pictures", pos: "(v)", m: "Treo / dán ảnh" },
-      { w: "Take photographs / pictures", speak: "take photographs", pos: "(v)", m: "Chụp ảnh" }
+      "<b>1. C (Photography club):</b> This club meets once in a week. (Dẫn chứng: <i>\"We meet every week...\"</i>).<span class='warn-note'>⚠️ <b>Lỗi định vị (Scanning):</b> Rất dễ chọn nhầm CLB D (Cooking club) vì thấy chữ <i>once a month</i> (1 lần/tháng). Đề hỏi <b>once in a week</b> (1 lần/tuần) = <b>every week</b> ➔ chọn C.</span>",
+      "<b>2. B (Book club):</b> This club meets in a café. (Dẫn chứng: <i>\"...in the college café...\"</i>).",
+      "<b>3. D (Cooking club):</b> People need to bring food to this club. (Dẫn chứng: <i>\"Please see the cooking club poster to find out what food to bring.\"</i>).",
+      "<b>4. C (Photography club):</b> This club has a competition every year. (Dẫn chứng: <i>\"We hold a popular photography competition every year...\"</i>).",
+      "<b>5. A (Computer game club):</b> This club meets twice a week. (Dẫn chứng: <i>\"...meets every Monday and Wednesday...\"</i> = 2 lần/tuần).",
+      "<b>6. A (Computer game club):</b> Once a year, this club has an event which lasts a whole day. (Dẫn chứng: <i>\"Once a year, we have a 24-hour games meeting...\"</i> — 24 giờ = cả ngày).",
+      "<b>7. B (Book club):</b> There are a lot of new people in this club. (Dẫn chứng: <i>\"We have many new members this year...\"</i>).",
+      "<b>8. D (Cooking club):</b> This club meets near the big hall. (Dẫn chứng: <i>\"...in the college kitchen near the big hall...\"</i>)."
     ]
   },
   {
-    type: "grid",
-    title: "6. Tính từ miêu tả cảm giác & tính chất (Adjectives)",
+    title: "Exercise 7: Reading – True / False (Adam Jones)",
+    numbered: true,
     items: [
-      { w: "Exhausted", pos: "(adj)", m: "Kiệt sức = Very tired / Worn out >< Energetic" },
-      { w: "Fit", pos: "(adj)", m: "Cân đối, sung sức, khỏe mạnh = Healthy / In good shape >< Unfit / Out of shape" },
-      { w: "Scary", pos: "(adj)", m: "Đáng sợ = Frightening / Terrifying" },
-      { w: "Dangerous", pos: "(adj)", m: "Nguy hiểm >< Safe" },
-      { w: "Unusual", pos: "(adj)", m: "Khác thường, độc đáo = Unique / Strange >< Usual / Common / Normal" },
-      { w: "Popular", pos: "(adj)", m: "Phổ biến, được yêu thích = Famous / Well-known >< Unpopular / Unknown" }
-    ]
-  },
-  {
-    type: "grid",
-    title: "7. Từ vựng mở rộng (Đời sống & Nấu ăn)",
-    items: [
-      { w: "Chef", pos: "(n)", m: "Đầu bếp chuyên nghiệp (phân biệt với cook là người nấu ăn nói chung)" },
-      { w: "Recipe", pos: "(n)", m: "Công thức nấu ăn = Cooking instructions" },
-      { w: "Dessert", pos: "(n)", m: "Món tráng miệng >< Appetizer / Starter (Món khai vị)" },
-      { w: "Cookery program", pos: "(n)", m: "Chương trình dạy nấu ăn trên TV" },
-      { w: "Part-time job", pos: "(n)", m: "Công việc bán thời gian >< Full-time job" },
-      { w: "Guest house", pos: "(n)", m: "Nhà khách (thường nhỏ và rẻ hơn hotel)" },
-      { w: "Ghost stories", pos: "(n)", m: "Truyện ma" },
-      { w: "Outdoors", pos: "(adv)", m: "Ngoài trời >< Indoors" },
-      { w: "Prefer", pos: "(v)", m: "Thích hơn = Favor / Like better" }
+      "<b>1. TRUE:</b> Adam likes cooking more than playing football. (Dẫn chứng: <i>\"Most of his friends like to spend their time playing sports like football... but Adam prefers to cook.\"</i>).",
+      "<b>2. FALSE:</b> Adam learned how to cook from watching programs on television. (Dẫn chứng: <i>\"Adam first became interested in food from watching cookery programs... but he learned how to cook from his father...\"</i> — Xem TV chỉ tạo hứng thú, còn học nấu ăn là từ bố).",
+      "<b>3. TRUE:</b> Adam now cooks most of his family's meals. (Dẫn chứng: <i>\"...now Adam cooks most of the family meals.\"</i>).",
+      "<b>4. FALSE:</b> Adam only likes cooking Italian, Indian or Thai food. (Dẫn chứng: <i>\"Adam likes cooking food from all over the world, but especially Italian...\"</i> — Thích nấu đồ ăn khắp thế giới, không phải <b>CHỈ [only]</b> 3 nước này).",
+      "<b>5. FALSE:</b> Adam went to China with his family last year. (Dẫn chứng: <i>\"Last year, he went on holiday to India and Thailand... Next year, he is going to travel to China...\"</i>).",
+      "<b>6. TRUE:</b> Adam made his website for a school project. (Dẫn chứng: <i>\"He first made the website as part of a school project...\"</i>).",
+      "<b>7. FALSE:</b> Adam's father allows him to work at the restaurant on any night of the week. (Dẫn chứng: <i>\"Adam's father is happy for him to work there, but only at the weekends...\"</i> — Bố chỉ cho làm cuối tuần, không phải tối nào cũng được).",
+      "<b>8. FALSE:</b> Adam now has his own cookery show on television. (Dẫn chứng: <i>\"In the future... He would also like to have his own cookery show on TV...\"</i> — Đây là ước muốn tương lai, hiện tại anh ấy chưa có)."
     ]
   }
 ];
 
-function renderVocab() {
-  const wrap = document.getElementById("vocabContainer");
-  wrap.innerHTML = vocabSections.map(sec => {
-    if (sec.type === "colloc") {
-      return `
-        <div class="vocab-group">
-          <div class="vocab-group-title">${sec.title}</div>
-          <div class="colloc-list">
-            ${sec.items.map(line => `<div class="colloc-item">${line}</div>`).join("")}
-          </div>
-        </div>
-      `;
-    }
-    return `
-      <div class="vocab-group">
-        <div class="vocab-group-title">${sec.title}</div>
-        <div class="vocab-grid">
-          ${sec.items.map(item => {
-            const spk = (item.speak || item.w).replace(/'/g, "\\'");
-            return `
-              <div class="vocab-card">
-                <div>
-                  <div class="vocab-word">${item.w} <span class="vocab-pos">${item.pos}</span></div>
-                  <div class="vocab-meaning">${item.m}</div>
-                </div>
-                <button class="spk-btn" type="button" onclick="speakWord('${spk}')" title="Nghe phát âm">🔊</button>
-              </div>
-            `;
-          }).join("")}
-        </div>
-      </div>
-    `;
-  }).join("");
-}
+// ==========================================
+// DỮ LIỆU PHẦN 2: VOCABULARY LIST (7 NHÓM)
+// ==========================================
+const vocabListData = [
+  {
+    title: "1. Các môn thể thao & hoạt động (Sports & Activities)",
+    words: [
+      "<span class='vocab-term'>Athletics</span> (n): Điền kinh.",
+      "<span class='vocab-term'>Badminton</span> (n): Cầu lông.",
+      "<span class='vocab-term'>Basketball</span> (n): Bóng rổ.",
+      "<span class='vocab-term'>Canoeing</span> (n): Chèo xuồng.",
+      "<span class='vocab-term'>Cycling</span> (n): Đạp xe.",
+      "<span class='vocab-term'>Gymnastics</span> (n): Thể dục dụng cụ.",
+      "<span class='vocab-term'>Hockey</span> (n): Khúc côn cầu.",
+      "<span class='vocab-term'>Ice skating</span> (n): Trượt băng.",
+      "<span class='vocab-term'>Karate</span> (n): Võ karate.",
+      "<span class='vocab-term'>Roller skating</span> (n): Trượt patin (giày 4 bánh).",
+      "<span class='vocab-term'>Rugby</span> (n): Bóng bầu dục.",
+      "<span class='vocab-term'>Sailing</span> (n): Chèo thuyền, đi thuyền buồm.",
+      "<span class='vocab-term'>Skateboarding</span> (n): Trượt ván.",
+      "<span class='vocab-term'>Skiing</span> (n): Trượt tuyết.",
+      "<span class='vocab-term'>Table tennis</span> (n): Bóng bàn.",
+      "<span class='vocab-term'>Volleyball</span> (n): Bóng chuyền.",
+      "<span class='vocab-term'>Windsurfing</span> (n): Lướt ván buồm.",
+      "<span class='vocab-term'>White water rafting</span> (n): Chèo thuyền vượt thác.",
+      "<span class='vocab-term'>Mountain climbing</span> (n): Leo núi."
+    ]
+  },
+  {
+    title: "2. Sự kết hợp từ với Play / Go / Do (Collocations)",
+    words: [
+      "<span class='vocab-term'>Play</span> + [môn thể thao đồng đội hoặc chơi với bóng]: <i>play football, play hockey, play tennis</i>.",
+      "<span class='vocab-term'>Go</span> + [môn thể thao / hoạt động tận cùng bằng -ing]: <i>go cycling, go hiking, go snowboarding, go shopping</i>.",
+      "<span class='vocab-term'>Do</span> + [môn võ thuật hoặc thể thao cá nhân không bóng]: <i>do yoga, do judo, do karate</i>."
+    ]
+  },
+  {
+    title: "3. Động từ hành động trong thể thao (Action Verbs)",
+    words: [
+      "<span class='vocab-term'>Catch (a ball)</span> (v): Bắt (bóng) <span class='sym-opp'>><</span> <span class='vocab-term'>Throw / Miss</span>.",
+      "<span class='vocab-term'>Throw (a ball)</span> (v): Ném (bóng).",
+      "<span class='vocab-term'>Kick (a ball)</span> (v): Đá (bóng).",
+      "<span class='vocab-term'>Hit (a ball)</span> (v): Đánh (bóng).",
+      "<span class='vocab-term'>Score (a goal)</span> (v): Ghi bàn.",
+      "<span class='vocab-term'>Win (a match)</span> (v): Giành chiến thắng <span class='sym-eq'>=</span> <span class='vocab-term'>Beat</span> (Đánh bại đối thủ) <span class='sym-opp'>><</span> <span class='vocab-term'>Lose</span> (Thua cuộc).",
+      "<span class='vocab-term'>Pass</span> (v): Chuyền (bóng).",
+      "<span class='vocab-term'>Hold</span> (v): Giữ, cầm (bóng).",
+      "<span class='vocab-term'>Race against (someone)</span> (v): Thi đấu / chạy đua với ai <span class='sym-eq'>=</span> <span class='vocab-term'>Compete against</span>."
+    ]
+  },
+  {
+    title: "4. Dụng cụ & thuật ngữ thể thao (Equipment & Terminology)",
+    words: [
+      "<span class='vocab-term'>Tournament</span> (n): Giải đấu <span class='sym-eq'>=</span> <span class='vocab-term'>Competition / Championship</span>.",
+      "<span class='vocab-term'>Match</span> (n): Trận đấu <span class='sym-eq'>=</span> <span class='vocab-term'>Game</span>.",
+      "<span class='vocab-term'>Racket</span> (n): Cây vợt (dùng trong tennis, badminton).",
+      "<span class='vocab-term'>Bat</span> (n): Gậy (dùng trong bóng chày, bóng bàn).",
+      "<span class='vocab-term'>Stick</span> (n): Gậy (dùng trong hockey).",
+      "<span class='vocab-term'>Glove</span> (n): Găng tay (dùng để bắt bóng).",
+      "<span class='vocab-term'>Water sports</span> (n): Thể thao dưới nước.",
+      "<span class='vocab-term'>Mountain sports</span> (n): Thể thao trên núi.",
+      "<span class='vocab-term'>Team sports</span> (n): Thể thao đồng đội.",
+      "<span class='vocab-term'>Types of competition</span> (n): Các loại hình thi đấu."
+    ]
+  },
+  {
+    title: "5. Cụm từ ghép thông dụng (Useful Phrases)",
+    words: [
+      "<span class='vocab-term'>Get fit</span> (v): Rèn luyện sức khỏe, giữ dáng <span class='sym-eq'>=</span> <span class='vocab-term'>Stay healthy / Keep in shape</span>.",
+      "<span class='vocab-term'>Relax your mind</span> (v): Thư giãn đầu óc <span class='sym-eq'>=</span> <span class='vocab-term'>Unwind / Chill out</span> <span class='sym-opp'>><</span> <span class='vocab-term'>Stress out</span>.",
+      "<span class='vocab-term'>Move a piece</span> (v): Di chuyển quân cờ (trong môn cờ vua).",
+      "<span class='vocab-term'>Take a picnic</span> (v): Đi dã ngoại.",
+      "<span class='vocab-term'>Make new friends</span> (v): Kết bạn mới.",
+      "<span class='vocab-term'>Put up pictures</span> (v): Treo / dán ảnh.",
+      "<span class='vocab-term'>Take photographs / pictures</span> (v): Chụp ảnh."
+    ]
+  },
+  {
+    title: "6. Tính từ miêu tả cảm giác & tính chất (Adjectives)",
+    words: [
+      "<span class='vocab-term'>Exhausted</span> (adj): Kiệt sức <span class='sym-eq'>=</span> <span class='vocab-term'>Very tired / Worn out</span> <span class='sym-opp'>><</span> <span class='vocab-term'>Energetic</span>.",
+      "<span class='vocab-term'>Fit</span> (adj): Cân đối, sung sức, khỏe mạnh <span class='sym-eq'>=</span> <span class='vocab-term'>Healthy / In good shape</span> <span class='sym-opp'>><</span> <span class='vocab-term'>Unfit / Out of shape</span>.",
+      "<span class='vocab-term'>Scary</span> (adj): Đáng sợ <span class='sym-eq'>=</span> <span class='vocab-term'>Frightening / Terrifying</span>.",
+      "<span class='vocab-term'>Dangerous</span> (adj): Nguy hiểm <span class='sym-opp'>><</span> <span class='vocab-term'>Safe</span>.",
+      "<span class='vocab-term'>Unusual</span> (adj): Khác thường, độc đáo <span class='sym-eq'>=</span> <span class='vocab-term'>Unique / Strange</span> <span class='sym-opp'>><</span> <span class='vocab-term'>Usual / Common / Normal</span>.",
+      "<span class='vocab-term'>Popular</span> (adj): Phổ biến, được yêu thích <span class='sym-eq'>=</span> <span class='vocab-term'>Famous / Well-known</span> <span class='sym-opp'>><</span> <span class='vocab-term'>Unpopular / Unknown</span>."
+    ]
+  },
+  {
+    title: "7. Từ vựng mở rộng (Đời sống & Nấu ăn)",
+    words: [
+      "<span class='vocab-term'>Chef</span> (n): Đầu bếp chuyên nghiệp (phân biệt với <i>cook</i> là người nấu ăn nói chung).",
+      "<span class='vocab-term'>Recipe</span> (n): Công thức nấu ăn <span class='sym-eq'>=</span> <span class='vocab-term'>Cooking instructions</span>.",
+      "<span class='vocab-term'>Dessert</span> (n): Món tráng miệng <span class='sym-opp'>><</span> <span class='vocab-term'>Appetizer / Starter</span> (Món khai vị).",
+      "<span class='vocab-term'>Cookery program</span> (n): Chương trình dạy nấu ăn trên TV.",
+      "<span class='vocab-term'>Part-time job</span> (n): Công việc bán thời gian <span class='sym-opp'>><</span> <span class='vocab-term'>Full-time job</span>.",
+      "<span class='vocab-term'>Guest house</span> (n): Nhà khách (thường nhỏ và rẻ hơn <i>hotel</i>).",
+      "<span class='vocab-term'>Ghost stories</span> (n): Truyện ma.",
+      "<span class='vocab-term'>Outdoors</span> (adv): Ngoài trời <span class='sym-opp'>><</span> <span class='vocab-term'>Indoors</span>.",
+      "<span class='vocab-term'>Prefer</span> (v): Thích hơn <span class='sym-eq'>=</span> <span class='vocab-term'>Favor / Like better</span>."
+    ]
+  }
+];
 
-/* ===== VOCAB QUIZ (25 CÂU) ===== */
+// ==========================================
+// DỮ LIỆU PHẦN 3: TRANSCRIPTS + AUDIO (EX 4 & EX 5)
+// ==========================================
+const baseAudioUrl = "https://ntminhchau.github.io/preielts-lessons/lesson5/";
+const tracks = [
+  {
+    title: "Ex 4: Dictation",
+    audio: baseAudioUrl + "Exercise%204.mp3",
+    isNumbered: true,
+    sentences: [
+      {
+        en: "1. We're doing karate.",
+        vi: "1. Chúng tôi đang tập karate.",
+        vocab: [
+          "We're (= We are): cẩn thận đừng nghe nhầm thành 'Where' hay 'Where's'",
+          "do karate: tập võ karate (dùng 'do' với các môn võ thuật)"
+        ]
+      },
+      {
+        en: "2. They're cycling in the country.",
+        vi: "2. Họ đang đạp xe ở vùng nông thôn.",
+        vocab: [
+          "They're (= They are): tránh viết nhầm thành 'There' hoặc 'There are'",
+          "in the country: ở vùng nông thôn (= in the countryside)"
+        ]
+      },
+      {
+        en: "3. He's skiing in the mountains.",
+        vi: "3. Anh ấy đang trượt tuyết trên núi.",
+        vocab: [
+          "ski (V-ing: skiing): trượt tuyết (giữ nguyên chữ 'i' rồi thêm -ing)",
+          "in the mountains: ở vùng núi / trên núi"
+        ]
+      },
+      {
+        en: "4. They're playing basketball in the park.",
+        vi: "4. Họ đang chơi bóng rổ trong công viên.",
+        vocab: [
+          "play basketball: chơi bóng rổ (dùng 'play' với môn thể thao dùng bóng)",
+          "in the park: trong công viên"
+        ]
+      },
+      {
+        en: "5. We're canoeing on the river.",
+        vi: "5. Chúng tôi đang chèo xuồng trên sông.",
+        vocab: [
+          "canoe (V-ing: canoeing): chèo xuồng / ca-nô",
+          "on the river: trên mặt sông (dùng giới từ 'on' với mặt nước)"
+        ]
+      },
+      {
+        en: "6. They're hiking in the mountains.",
+        vi: "6. Họ đang đi bộ leo núi.",
+        vocab: [
+          "hike (V-ing: hiking): đi bộ đường dài / đi bộ leo núi (bỏ 'e' khi thêm -ing)",
+          "They're + V-ing: luôn kiểm tra đủ động từ 'to be'"
+        ]
+      },
+      {
+        en: "7. She's cooking in the kitchen.",
+        vi: "7. Cô ấy đang nấu ăn trong bếp.",
+        vocab: [
+          "She's (= She is): chú ý không bỏ sót động từ 'to be' (tránh ghi 'she cooking')",
+          "in the kitchen: trong nhà bếp"
+        ]
+      },
+      {
+        en: "8. They're sailing on the sea.",
+        vi: "8. Họ đang chèo thuyền trên biển.",
+        vocab: [
+          "sail (V-ing: sailing): chèo thuyền buồm, đi thuyền",
+          "on the sea: trên biển"
+        ]
+      },
+      {
+        en: "9. We're shopping in the supermarket.",
+        vi: "9. Chúng tôi đang mua sắm trong siêu thị.",
+        vocab: [
+          "shop (V-ing: shopping): mua sắm (gấp đôi phụ âm 'p' khi thêm -ing)",
+          "in the supermarket: trong siêu thị"
+        ]
+      }
+    ]
+  },
+  {
+    title: "Ex 5: Peter & Susan",
+    audio: baseAudioUrl + "Exercise%205.mp3",
+    isNumbered: true,
+    sentences: [
+      {
+        en: "Susan: Hi Peter! — Peter: Hi Susan! How are you? — Susan: I’m fine, thanks. And how are you? How’s your holiday?",
+        vi: "Susan: Chào Peter! — Peter: Chào Susan! Cậu khỏe không? — Susan: Tớ khỏe, cảm ơn cậu. Còn cậu thế nào? Kỳ nghỉ của cậu ra sao rồi?",
+        vocab: [
+          "How's your holiday?: Kỳ nghỉ của cậu thế nào rồi? (cách hỏi thăm thân mật)"
+        ]
+      },
+      {
+        en: "Peter: It’s fantastic. I’m having a wonderful time! I’m staying with my friends at a guest house – it’s close to the activity center and it’s cheaper than a hotel.",
+        vi: "Peter: Tuyệt vời lắm. Tớ đang có khoảng thời gian cực kỳ vui! Tớ đang ở cùng bạn tại một nhà khách – nó nằm gần trung tâm hoạt động và rẻ hơn khách sạn.",
+        vocab: [
+          "have a wonderful time: có một khoảng thời gian tuyệt vời",
+          "guest house: nhà khách (Đáp án Câu 1 - A; lưu ý 'close to the activity center' chỉ là ở gần chứ không phải ở ngay trong trung tâm)",
+          "be close to + địa điểm: nằm gần nơi nào đó (= be near)"
+        ]
+      },
+      {
+        en: "Peter: It’s comfortable, but the food’s not very good! But the staff are very friendly!",
+        vi: "Peter: Chỗ ở thì thoải mái, nhưng đồ ăn thì không ngon lắm! Tuy nhiên nhân viên ở đây rất thân thiện!",
+        vocab: [
+          "the food's not very good: đồ ăn không ngon lắm (Đáp án Câu 2 - B)",
+          "staff (n): đội ngũ nhân viên (ở Anh - Anh thường chia động từ số nhiều: the staff are...)"
+        ]
+      },
+      {
+        en: "Susan: And what about the activities?",
+        vi: "Susan: Thế còn các hoạt động thì sao?",
+        vocab: [
+          "What about + N?: Thế còn... thì sao? (dùng để chuyển chủ đề câu chuyện)"
+        ]
+      },
+      {
+        en: "Peter: Every morning, we get up early and we usually go to the center. John and Steven are there now. They’re swimming.",
+        vi: "Peter: Sáng nào bọn tớ cũng dậy sớm và thường tới trung tâm. John và Steven đang ở đó ngay lúc này. Họ đang bơi.",
+        vocab: [
+          "get up early: thức dậy sớm",
+          "Lưu ý bẫy Câu 3: hành động 'swimming' là của John và Steven, không phải của Peter"
+        ]
+      },
+      {
+        en: "Peter: And Martin’s in the kitchen, having fun, cooking with the chef, they’re preparing a picnic because we’re going hiking later.",
+        vi: "Peter: Còn Martin đang ở trong bếp, rất vui vẻ nấu ăn cùng đầu bếp, họ đang chuẩn bị đồ dã ngoại vì lát nữa bọn tớ sẽ đi bộ leo núi.",
+        vocab: [
+          "chef (n): đầu bếp chuyên nghiệp",
+          "prepare a picnic: chuẩn bị bữa ăn dã ngoại",
+          "go hiking: đi bộ leo núi / đi bộ đường dài (chú ý 'cooking' là Martin, 'hiking' là lát nữa mới đi)"
+        ]
+      },
+      {
+        en: "Peter: At the moment I’m resting because I’m exhausted.",
+        vi: "Peter: Ngay lúc này thì tớ đang nghỉ ngơi vì tớ kiệt sức rồi.",
+        vocab: [
+          "at the moment: ngay lúc này (= right now, dấu hiệu thì Hiện tại tiếp diễn)",
+          "rest (v): nghỉ ngơi (Đáp án Câu 3 - C)",
+          "exhausted (adj): kiệt sức, mệt rã rời (= very tired / worn out)"
+        ]
+      },
+      {
+        en: "Susan: Why are you so tired? — Peter: There are so many activities and I’m doing lots of them, I’m sleeping ten hours a night but the activities are hard work and I’m not really fit! I’m sailing, I’m canoeing …",
+        vi: "Susan: Sao cậu lại mệt đến thế? — Peter: Có quá nhiều hoạt động và tớ tham gia rất nhiều, tớ ngủ 10 tiếng mỗi đêm nhưng các hoạt động rất tốn sức mà tớ thì không thực sự sung sức! Tớ đi thuyền buồm, chèo xuồng…",
+        vocab: [
+          "hard work: việc nặng nhọc, đòi hỏi nhiều công sức",
+          "not really fit: không thực sự khỏe / sung sức (Đáp án Câu 4 - B — nguyên nhân gốc rễ khiến Peter mệt dù ngủ 10 tiếng/đêm)"
+        ]
+      },
+      {
+        en: "Susan: So the center is close to the sea? — Peter: It’s not close to the sea, but there’s a lake nearby, where we go sailing and canoeing, and there’s a big river about twenty kilometers away where we go white water rafting.",
+        vi: "Susan: Vậy trung tâm nằm gần biển à? — Peter: Không gần biển đâu, nhưng có một cái hồ ngay gần đó để bọn tớ đi thuyền buồm và chèo xuồng, còn có một con sông lớn cách đó khoảng 20 km, nơi bọn tớ chơi chèo thuyền vượt thác.",
+        vocab: [
+          "nearby (adv): ngay gần đó (Đáp án Câu 5 - B: a lake)",
+          "about twenty kilometers away: cách đó khoảng 20 km (bẫy khoảng cách để loại đáp án A 'a big river')",
+          "white water rafting: môn chèo thuyền vượt thác"
+        ]
+      },
+      {
+        en: "Susan: White water rafting! Are you going white water rafting? — Peter: Well, we’ve been once. It’s scary, but we enjoyed it. We’re going again tomorrow.",
+        vi: "Susan: Chèo thuyền vượt thác á! Cậu có đi chèo thuyền vượt thác không? — Peter: À, bọn tớ đã đi một lần rồi. Hơi đáng sợ nhưng bọn tớ rất thích. Ngày mai bọn tớ sẽ đi lần nữa.",
+        vocab: [
+          "we've been once: bọn tớ đã đi một lần rồi (thì Hiện tại hoàn thành chỉ trải nghiệm)",
+          "scary (adj): đáng sợ (= frightening / terrifying)"
+        ]
+      },
+      {
+        en: "Susan: And what other things are there? — Peter: There’s cycling too, but we’re not going cycling; we like it, but we can do it at home. But there’s mountain climbing and we definitely want to do that.",
+        vi: "Susan: Còn những hoạt động nào khác nữa không? — Peter: Có đạp xe nữa, nhưng bọn tớ không đi đạp xe đâu; thích thì có thích, nhưng bọn tớ có thể đạp xe ở nhà. Có môn leo núi nữa và bọn tớ chắc chắn muốn thử môn đó.",
+        vocab: [
+          "we can do it at home: bọn tớ có thể làm việc đó ở nhà (Đáp án Câu 6 - A)",
+          "mountain climbing: môn leo núi",
+          "definitely (adv): chắc chắn, nhất định"
+        ]
+      },
+      {
+        en: "Susan: Isn’t that dangerous? — Peter: Yes, but the guides look after us really well. And what are you doing, Susan?",
+        vi: "Susan: Môn đó không nguy hiểm à? — Peter: Có chứ, nhưng các hướng dẫn viên chăm sóc tụi tớ rất chu đáo. Còn cậu đang làm gì thế, Susan?",
+        vocab: [
+          "dangerous (adj): nguy hiểm (>< safe)",
+          "guide (n): hướng dẫn viên",
+          "look after (someone): chăm sóc, trông nom ai (= take care of)"
+        ]
+      },
+      {
+        en: "Susan: I’m studying as usual, and this afternoon I’m going shopping with Mary and Patricia. — Peter: Shopping!?! That’s so boring … — Susan: Maybe for you, but I love it …",
+        vi: "Susan: Tớ đang học bài như thường lệ, còn chiều nay tớ sẽ đi mua sắm với Mary và Patricia. — Peter: Đi mua sắm á!?! Chán ngắt… — Susan: Có thể với cậu là vậy, nhưng tớ mê lắm…",
+        vocab: [
+          "as usual: như thường lệ, như mọi khi",
+          "go shopping: đi mua sắm (dùng 'go + V-ing')",
+          "boring (adj): nhàm chán (mô tả tính chất của sự vật/hoạt động)"
+        ]
+      }
+    ]
+  }
+];
+
+// ==========================================
+// DỮ LIỆU PHẦN 4: VOCABULARY QUIZ (25 CÂU)
+// ==========================================
 const rawQuestions = [
   { q: "Môn 'điền kinh' trong tiếng Anh là gì?", opts: ["Gymnastics", "Athletics", "Aerobics", "Marathon"], a: 1, exp: "Athletics = điền kinh (chạy, nhảy, ném...); Gymnastics = thể dục dụng cụ." },
   { q: "Môn 'cầu lông' tiếng Anh là gì?", opts: ["Badminton", "Tennis", "Volleyball", "Table tennis"], a: 0, exp: "Badminton = cầu lông; Table tennis = bóng bàn." },
@@ -1067,7 +711,140 @@ const rawQuestions = [
   { q: "'Công việc bán thời gian' tiếng Anh là...", opts: ["Part-time job", "Full-time job", "Freelance", "Overtime"], a: 0, exp: "Part-time job = việc làm bán thời gian >< Full-time job = toàn thời gian." }
 ];
 
-let questions = [], idx = 0, score = 0, timer, timeLeft = 20;
+// ==========================================
+// RENDER PHẦN 1 & 2 (ACCORDIONS)
+// ==========================================
+function renderAccordions() {
+  document.getElementById("answersAccordion").innerHTML = answersData.map((sec, idx) => `
+    <div class="acc-item" id="ans-${idx}">
+      <button class="acc-btn" onclick="toggleAcc('ans-${idx}')">
+        <span>${sec.title}</span>
+        <span class="arrow">▼</span>
+      </button>
+      <div class="acc-panel">
+        ${sec.tip ? `<div class="tip-box">💡 ${sec.tip}</div>` : ""}
+        <ul class="${sec.numbered ? 'no-bullet' : ''}">${sec.items.map(it => `<li>${it}</li>`).join("")}</ul>
+      </div>
+    </div>
+  `).join("");
+
+  document.getElementById("vocabAccordion").innerHTML = vocabListData.map((grp, idx) => `
+    <div class="acc-item ${idx === 0 ? 'open' : ''}" id="voc-${idx}">
+      <button class="acc-btn" onclick="toggleAcc('voc-${idx}')">
+        <span>${grp.title}</span>
+        <span class="arrow">▼</span>
+      </button>
+      <div class="acc-panel">
+        <ul>${grp.words.map(w => `<li>${w}</li>`).join("")}</ul>
+      </div>
+    </div>
+  `).join("");
+}
+
+function toggleAcc(id) {
+  document.getElementById(id).classList.toggle("open");
+}
+
+// ==========================================
+// RENDER PHẦN 3 (TRANSCRIPTS & AUDIO)
+// ==========================================
+let curTrack = 0;
+
+function formatSpeakerText(text) {
+  return text
+    .replace(/\s*—\s*([A-Za-zÀ-ỹ0-9_ .-]{1,25}:)/g, '<br><span class="speaker">$1</span>')
+    .replace(/^((?:\d+\.\s*)?)([A-Za-zÀ-ỹ0-9_ .-]{1,25}:)/, '$1<span class="speaker">$2</span>');
+}
+
+function loadTrack(tIdx) {
+  curTrack = tIdx;
+  const track = tracks[tIdx];
+
+  document.getElementById("tabBar").innerHTML = tracks.map((t, i) =>
+    `<button class="tab-btn ${i === tIdx ? 'active' : ''}" onclick="loadTrack(${i})">${t.title}</button>`
+  ).join("");
+
+  document.getElementById("audioTitle").innerText = "🔊 Audio: " + track.title;
+  const player = document.getElementById("audioPlayer");
+  const source = document.getElementById("audioSource");
+  source.src = track.audio;
+  player.load();
+
+  const passageEl = document.getElementById("passageArea");
+  if (track.isNumbered) {
+    passageEl.className = "passage numbered-list";
+    passageEl.innerHTML = track.sentences.map((s, i) =>
+      `<div class="sent line-sent" id="s-${i}" onclick="showDetail(${i})">${formatSpeakerText(s.en)}</div>`
+    ).join("");
+  } else {
+    passageEl.className = "passage";
+    passageEl.innerHTML = track.sentences.map((s, i) =>
+      `<span class="sent" id="s-${i}" onclick="showDetail(${i})">${s.en}</span>`
+    ).join(" ");
+  }
+
+  document.getElementById("inspectorArea").innerHTML = `
+    <div style="color:#666; font-size:14.5px; text-align:center; padding-top:45px; line-height:1.6;">
+      👈 Chạm vào <b>bất kỳ câu tiếng Anh nào</b> bên trái để xem bản dịch tiếng Việt và các cụm từ vựng đắt giá!
+    </div>
+  `;
+}
+
+function closeMobileCard() {
+  const oldCard = document.getElementById("mobileInlineCard");
+  if (oldCard) oldCard.remove();
+  document.querySelectorAll(".sent").forEach(el => el.classList.remove("active"));
+}
+
+function showDetail(sIdx) {
+  document.querySelectorAll(".sent").forEach((el, i) => el.classList.toggle("active", i === sIdx));
+  const track = tracks[curTrack];
+  const item = track.sentences[sIdx];
+  const hasVocab = item.vocab && item.vocab.length > 0;
+  const vSection = hasVocab
+    ? `<div class="lbl">📚 Cụm từ &amp; Từ vựng cần nắm</div>` + item.vocab.map(v => {
+        const parts = v.split(":");
+        return parts.length > 1
+          ? `<div class="vocab-tag">✨ <b>${parts[0]}:</b>${parts.slice(1).join(":")}</div>`
+          : `<div class="vocab-tag">✨ ${v}</div>`;
+      }).join("")
+    : "";
+
+  const formattedVi = formatSpeakerText(item.vi);
+
+  const innerContent = `
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+      <div class="lbl" style="margin-bottom:0;">🇻🇳 Nghĩa tiếng Việt (Câu ${sIdx + 1}/${track.sentences.length})</div>
+      <button class="mini-btn" style="padding:2px 8px;" onclick="closeMobileCard()">✕</button>
+    </div>
+    <div class="vi-txt">${formattedVi}</div>
+    ${vSection}
+    <div class="nav-row">
+      <button class="mini-btn" onclick="showDetail(${sIdx - 1})" ${sIdx === 0 ? "disabled" : ""}>⬅ Câu trước</button>
+      <button class="mini-btn" onclick="showDetail(${sIdx + 1})" ${sIdx === track.sentences.length - 1 ? "disabled" : ""}>Câu sau ➔</button>
+    </div>
+  `;
+
+  // Cập nhật cột bên phải cho máy tính
+  document.getElementById("inspectorArea").innerHTML = innerContent;
+
+  // Chèn thẻ dịch ngay bên dưới câu vừa bấm cho điện thoại
+  const oldCard = document.getElementById("mobileInlineCard");
+  if (oldCard) oldCard.remove();
+  const activeSent = document.getElementById(`s-${sIdx}`);
+  if (activeSent) {
+    const mCard = document.createElement("div");
+    mCard.id = "mobileInlineCard";
+    mCard.className = "mobile-card";
+    mCard.innerHTML = innerContent;
+    activeSent.insertAdjacentElement("afterend", mCard);
+  }
+}
+
+// ==========================================
+// LOGIC PHẦN 4 (VOCABULARY QUIZ)
+// ==========================================
+let questions = [], qIdx = 0, score = 0, timer, timeLeft = 20;
 const shapes = ["▲", "◆", "●", "■"];
 
 function shuffle(arr) {
@@ -1083,37 +860,33 @@ function startQuiz() {
     const mapped = item.opts.map((text, i) => ({ text, isCorrect: i === item.a }));
     return { q: item.q, opts: shuffle(mapped), exp: item.exp };
   });
-  idx = 0;
-  score = 0;
+  qIdx = 0; score = 0;
   renderQuestion();
 }
 
 function renderQuestion() {
   clearInterval(timer);
   timeLeft = 20;
-  const qObj = questions[idx];
-  const app = document.getElementById("quizApp");
-  app.innerHTML = `
-    <div class="quiz-header">
-      <span class="q-badge">Câu ${idx + 1} / ${questions.length}</span>
-      <span class="q-score">Điểm: ${score}</span>
-      <span class="q-timer" id="timer">${timeLeft}s</span>
+  const qObj = questions[qIdx];
+  document.getElementById("quizApp").innerHTML = `
+    <div class="q-header">
+      <span class="badge">Câu ${qIdx + 1} / ${questions.length}</span>
+      <span class="score">Điểm: ${score}</span>
+      <span class="timer" id="timer">${timeLeft}s</span>
     </div>
     <div class="question-text">${qObj.q}</div>
     <div class="options-grid">
       ${qObj.opts.map((o, i) => `
-        <button class="opt-btn c${i}" id="btn-${i}" type="button" onclick="selectAns(${i})">
-          <span>${shapes[i]}</span>
-          <span>${o.text}</span>
+        <button class="opt-btn c${i}" id="btn-${i}" onclick="selectAns(${i})">
+          <span>${shapes[i]}</span> <span>${o.text}</span>
         </button>
       `).join("")}
     </div>
-    <div class="quiz-feedback" id="fb"></div>
-    <button class="quiz-btn" id="next-btn" type="button" style="display:none" onclick="nextQ()">
-      ${idx < questions.length - 1 ? "Câu tiếp theo ➔" : "Xem kết quả 🏆"}
+    <div class="feedback" id="fb"></div>
+    <button class="next-btn" id="next-btn" style="display:none" onclick="nextQ()">
+      ${qIdx < questions.length - 1 ? "Câu tiếp theo ➔" : "Xem kết quả 🏆"}
     </button>
   `;
-
   timer = setInterval(() => {
     timeLeft--;
     const tEl = document.getElementById("timer");
@@ -1127,7 +900,7 @@ function renderQuestion() {
 
 function selectAns(choice) {
   clearInterval(timer);
-  const qObj = questions[idx];
+  const qObj = questions[qIdx];
   const fb = document.getElementById("fb");
   let isRight = false;
 
@@ -1144,22 +917,22 @@ function selectAns(choice) {
 
   if (isRight) {
     score += 100;
-    fb.className = "quiz-feedback ok";
-    fb.innerHTML = `<strong>✅ Chính xác!</strong> ${qObj.exp}`;
+    fb.className = "feedback ok";
+    fb.innerHTML = `<b>✅ Chính xác!</b> ${qObj.exp}`;
   } else if (choice === -1) {
-    fb.className = "quiz-feedback no";
-    fb.innerHTML = `<strong>⏰ Hết giờ rồi!</strong> ${qObj.exp}`;
+    fb.className = "feedback no";
+    fb.innerHTML = `<b>⏰ Hết giờ rồi!</b> ${qObj.exp}`;
   } else {
-    fb.className = "quiz-feedback no";
-    fb.innerHTML = `<strong>❌ Chưa đúng!</strong> ${qObj.exp}`;
+    fb.className = "feedback no";
+    fb.innerHTML = `<b>❌ Chưa đúng!</b> ${qObj.exp}`;
   }
   fb.style.display = "block";
   document.getElementById("next-btn").style.display = "block";
 }
 
 function nextQ() {
-  idx++;
-  if (idx < questions.length) renderQuestion();
+  qIdx++;
+  if (qIdx < questions.length) renderQuestion();
   else showResult();
 }
 
@@ -1168,15 +941,17 @@ function showResult() {
   const pct = Math.round((score / total) * 100);
   document.getElementById("quizApp").innerHTML = `
     <div class="center-screen">
-      <h3>🎉 Hoàn thành bài luyện tập!</h3>
-      <p style="font-size:21px; font-weight:700; color:#137333;">Điểm của bạn: ${score} / ${total} (${pct}%)</p>
+      <h2>🎉 Hoàn thành bài luyện tập!</h2>
+      <p style="font-size:21px; font-weight:700; color:#26890c;">Điểm của bạn: ${score} / ${total} (${pct}%)</p>
       <p>${pct >= 80 ? "Quá đỉnh! Bạn đã thuộc làu từ vựng Hobbies & Sports rồi đó!" : "Cố gắng ôn lại các câu sai và thử lại lần nữa nhé!"}</p>
-      <button class="quiz-btn" type="button" onclick="startQuiz()">🔄 Chơi lại (Đảo câu hỏi mới)</button>
+      <button class="start-btn" onclick="startQuiz()">🔄 Chơi lại (Đảo câu hỏi mới)</button>
     </div>
   `;
 }
 
-renderVocab();
+// Khởi chạy toàn bộ trang
+renderAccordions();
+loadTrack(0);
 </script>
 </body>
 </html>
