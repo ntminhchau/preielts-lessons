@@ -4,20 +4,21 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Self-Study Guide – Pre-IELTS Corner</title>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet">
-
 <style>
   :root {
     --primary: #1a73e8;
     --primary-dark: #1557b0;
+    --primary-soft: #eef4ff;
+    --primary-border: #d2e3fc;
     --amber: #b06000;
     --amber-bg: #fef7e0;
     --amber-border: #f3d27a;
     --green: #137333;
     --green-bg: #e6f4ea;
+    --green-border: #b7e1cd;
     --purple: #6a1b9a;
     --purple-bg: #f3e5f5;
     --red: #a61c00;
@@ -29,7 +30,7 @@
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    font-family: "Be Vietnam Pro", "Noto Sans", Arial, Helvetica, sans-serif;
+    font-family: "Be Vietnam Pro", "Noto Sans", Arial, sans-serif;
     background: #ffffff;
     color: var(--text);
     line-height: 1.6;
@@ -41,7 +42,7 @@
   /* Hero */
   .hero {
     background: linear-gradient(135deg, #eef4ff 0%, #fef7e0 100%);
-    border: 1.5px solid #d2e3fc;
+    border: 1.5px solid var(--primary-border);
     border-left: 6px solid var(--primary);
     border-radius: 16px;
     padding: 20px 24px;
@@ -50,7 +51,7 @@
   .hero h1 {
     margin: 0 0 6px;
     font-size: 24px;
-    font-weight: 800;
+    font-weight: 700;
     color: #1f2937;
   }
   .hero p { margin: 0; color: #374151; font-size: 15px; }
@@ -100,7 +101,7 @@
     display: inline-block;
     width: fit-content;
     font-size: 11.5px;
-    font-weight: 800;
+    font-weight: 700;
     text-transform: uppercase;
     background: var(--amber);
     color: #ffffff;
@@ -111,7 +112,7 @@
   .must-card h3 {
     margin: 0 0 6px;
     font-size: 16px;
-    font-weight: 800;
+    font-weight: 700;
     color: #7c4200;
   }
   .must-card p {
@@ -144,7 +145,7 @@
     border-radius: 9px;
     font-family: inherit;
     font-size: 15px;
-    font-weight: 700; /* đổi từ 800 xuống 700 cho dấu tiếng Việt đỡ bị đè */
+    font-weight: 700;
     color: #4b5563;
     cursor: pointer;
     transition: all 0.15s ease;
@@ -156,6 +157,45 @@
   }
   .tab-panel { display: none; }
   .tab-panel.active { display: block; }
+
+  /* Combo Box inside each level */
+  .combo-box {
+    background: var(--primary-soft);
+    border: 1.5px solid var(--primary-border);
+    border-left: 5px solid var(--primary);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+  }
+  .combo-box h3 {
+    margin: 0 0 8px;
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--primary-dark);
+  }
+  .combo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px;
+  }
+  .combo-item {
+    background: #ffffff;
+    border: 1px solid var(--primary-border);
+    border-radius: 9px;
+    padding: 10px 12px;
+    font-size: 13.8px;
+    color: #374151;
+  }
+  .combo-day {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    background: #dbeafe;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-bottom: 5px;
+  }
 
   /* Skill Rows */
   .skill-row {
@@ -173,7 +213,7 @@
     margin-bottom: 8px;
   }
   .skill-pill {
-    font-size: 12.5px;
+    font-size: 13px;
     font-weight: 600;
     padding: 3px 10px;
     border-radius: 999px;
@@ -212,7 +252,7 @@
   }
   .res-btn:hover { opacity: 0.88; }
   .btn-drive { background: #e8f0fe; color: var(--primary-dark); border: 1px solid #bfd7fe; }
-  .btn-flip { background: var(--green-bg); color: var(--green); border: 1px solid #b7e1cd; }
+  .btn-flip { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
   .btn-audio { background: var(--purple-bg); color: var(--purple); border: 1px solid #e1bee7; }
 
   /* Tips Grid */
@@ -230,7 +270,7 @@
   .tip-card h3 {
     margin: 0 0 8px;
     font-size: 16px;
-    font-weight: 800;
+    font-weight: 700;
     color: #1f2937;
   }
   .tip-card ul, .tip-card ol {
@@ -246,7 +286,7 @@
   /* Footer Note */
   .callout {
     background: var(--green-bg);
-    border: 1px solid #b7e1cd;
+    border: 1px solid var(--green-border);
     border-left: 5px solid var(--green);
     border-radius: 10px;
     padding: 12px 16px;
@@ -262,7 +302,7 @@
   <!-- HERO -->
   <div class="hero">
     <h1>📚 Lộ trình &amp; Tài liệu Tự học (Self-Study Guide)</h1>
-    <p>Tổng hợp toàn bộ tài liệu học trên lớp, kho sách tự học theo trình độ A1–A2 và phương pháp luyện tập hiệu quả.</p>
+    <p>Tổng hợp toàn bộ tài liệu học trên lớp, kho sách tự học vừa sức cho A1–A2 và gợi ý lịch luyện 20–25 phút mỗi ngày.</p>
   </div>
 
   <!-- KHỐI 1: TÀI LIỆU BẮT BUỘC -->
@@ -290,8 +330,8 @@
       <a class="must-card" href="https://sites.google.com/view/hwfeedback/" target="_top">
         <div>
           <span class="must-badge">Bắt buộc 3</span>
-          <h3>Trang giải thích Homework, transcripts &amp; Từ vựng</h3>
-          <p>Đáp án chi tiết bài tập về nhà, danh sách từ vựng, transcript bài nghe và bài luyện thêm.</p>
+          <h3>Trang giải thích Homework &amp; Từ vựng</h3>
+          <p>Đáp án chi tiết bài tập về nhà, danh sách từ vựng, transcript bài nghe và quiz ôn tập.</p>
         </div>
         <span class="must-link">Về trang chủ Pre-IELTS Corner ➔</span>
       </a>
@@ -308,6 +348,24 @@
 
     <!-- TAB A1 -->
     <div id="tab-a1" class="tab-panel active">
+      <div class="combo-box">
+        <h3>⏱️ Combo gợi ý tự học Level A1 (20 phút/ngày)</h3>
+        <div class="combo-grid">
+          <div class="combo-item">
+            <span class="combo-day">Thứ 2 – 4 – 6 (Từ vựng &amp; Nghe)</span>
+            <div>• <b>10p:</b> Học 1 Unit <i>EVU Elementary</i> + nói to mục <i>Over to you</i>.<br>• <b>10p:</b> Nghe 1 bài <i>Tactics Basic</i> (nghe ➔ dò script ➔ nghe lại).</div>
+          </div>
+          <div class="combo-item">
+            <span class="combo-day">Thứ 3 – 5 – 7 (Ngữ pháp &amp; Đọc/Viết)</span>
+            <div>• <b>10p:</b> Làm 1 Unit <i>Essential Grammar</i> (bản Flipbook).<br>• <b>10p:</b> Làm 1 phần <i>Mindset Foundation</i> + đặt 3–5 câu từ từ vựng mới.</div>
+          </div>
+          <div class="combo-item">
+            <span class="combo-day">Chủ Nhật (Nhẹ nhàng)</span>
+            <div>• Xem 1–2 video trong bộ <b>35 Video Writing</b> + luyện đọc theo <i>Pronunciation in Use</i>.</div>
+          </div>
+        </div>
+      </div>
+
       <div class="skill-row">
         <div class="skill-header"><span class="skill-pill sp-gram">Grammar</span></div>
         <div class="book-list">
@@ -376,6 +434,24 @@
 
     <!-- TAB A2 -->
     <div id="tab-a2" class="tab-panel">
+      <div class="combo-box">
+        <h3>⏱️ Combo gợi ý tự học Level A2 (25 phút/ngày)</h3>
+        <div class="combo-grid">
+          <div class="combo-item">
+            <span class="combo-day">Thứ 2 – 4 – 6 (Từ vựng &amp; Nghe)</span>
+            <div>• <b>10p:</b> Học 1 Unit <i>EVU Pre-Int &amp; Int</i> + làm nhanh 1 mục <i>Test Your Vocab 2</i>.<br>• <b>15p:</b> Nghe 1 bài <i>Tactics Developing</i> hoặc <i>Get Ready Listening</i>.</div>
+          </div>
+          <div class="combo-item">
+            <span class="combo-day">Thứ 3 – 5 – 7 (Ngữ pháp &amp; Đọc)</span>
+            <div>• <b>10p:</b> Ôn 1 Unit <i>Essential Grammar</i> (hoặc <i>Collins Grammar</i>).<br>• <b>15p:</b> Làm 1 bài <i>Get Ready for IELTS Reading</i> hoặc <i>Mindset Level 1</i>.</div>
+          </div>
+          <div class="combo-item">
+            <span class="combo-day">Chủ Nhật (Viết &amp; Phản xạ)</span>
+            <div>• Xem 1–2 video **Writing** + viết 1 đoạn ngắn theo đề cuối Unit <i>Mindset</i>.</div>
+          </div>
+        </div>
+      </div>
+
       <div class="skill-row">
         <div class="skill-header"><span class="skill-pill sp-gram">Grammar</span></div>
         <div class="book-list">
@@ -390,14 +466,10 @@
             </div>
           </div>
           <div class="book-item">
-            <div><span class="book-name">Cambridge Grammar for IELTS</span></div>
-            <div class="btn-group">
-              <a class="res-btn btn-drive" href="https://drive.google.com/file/d/1fk3mWIlosnPT1ELt4hZaPAzkpLFz5ZQ4/view?usp=sharing" target="_blank" rel="noopener noreferrer">📄 PDF Sách</a>
-              <a class="res-btn btn-audio" href="https://drive.google.com/file/d/1oXFZp7gbe_Jb5v9Y0H3FcgRLCUfcX5fT/view?usp=sharing" target="_blank" rel="noopener noreferrer">🎧 Link Audio</a>
+            <div>
+              <span class="book-name">Collins Grammar for IELTS</span>
+              <span class="book-note">Làm quen dần các cấu trúc ngữ pháp hay gặp trong đề IELTS.</span>
             </div>
-          </div>
-          <div class="book-item">
-            <div><span class="book-name">Collins Grammar for IELTS</span></div>
             <div class="btn-group">
               <a class="res-btn btn-drive" href="https://drive.google.com/file/d/1A6PCJVQg5EZdltqCxZEjPMFAWa1MMhnx/view?usp=sharing" target="_blank" rel="noopener noreferrer">📄 PDF Sách</a>
               <a class="res-btn btn-audio" href="https://drive.google.com/file/d/16AKk6elQaOn1NTtl9xpuUDcprQZwvg11/view?usp=sharing" target="_blank" rel="noopener noreferrer">🎧 Link Audio</a>
@@ -419,25 +491,6 @@
             <div><span class="book-name">Test Your Vocabulary 2 – Pre-Intermediate</span></div>
             <div class="btn-group">
               <a class="res-btn btn-drive" href="https://drive.google.com/file/d/1JfgVMk4XxkwmUcGDrqHXMWSInL9p_Igl/view?usp=sharing" target="_blank" rel="noopener noreferrer">📄 PDF Bài test</a>
-            </div>
-          </div>
-          <div class="book-item">
-            <div>
-              <span class="book-name">Destination B1 (Cả Grammar &amp; Vocabulary)</span>
-              <span class="book-note">Bộ luyện từ vựng &amp; ngữ pháp kinh điển, có kèm bản Flipbook.</span>
-            </div>
-            <div class="btn-group">
-              <a class="res-btn btn-drive" href="https://drive.google.com/drive/folders/1VrLWYjJ5JlEeRKiwrY3uzkpxXFHG22DU?usp=drive_link" target="_blank" rel="noopener noreferrer">📁 Folder Drive</a>
-              <a class="res-btn btn-flip" href="https://online.flipbuilder.com/sdtta/tksp/" target="_blank" rel="noopener noreferrer">📖 Flipbook</a>
-            </div>
-          </div>
-          <div class="book-item">
-            <div>
-              <span class="book-name">Cambridge Vocabulary for IELTS</span>
-              <span class="book-note">Mức độ nâng cao hơn dành cho bạn muốn bứt tốc từ vựng học thuật.</span>
-            </div>
-            <div class="btn-group">
-              <a class="res-btn btn-drive" href="https://drive.google.com/drive/folders/1oeGcJjRfpFUc7RMQ0T5yKRkiFom9AylW" target="_blank" rel="noopener noreferrer">📁 Folder Drive</a>
             </div>
           </div>
         </div>
@@ -516,8 +569,9 @@
       <div class="tip-card">
         <h3>✍️ Writing</h3>
         <ol>
-          <li>Tập viết câu hằng ngày (viết nhật ký ngắn), hoặc viết theo đề ở cuối mỗi file Unit trong <a href="https://drive.google.com/drive/folders/1NsGdexbNO0wmQfjAFFylEb5LbEl083jf?usp=drive_link" target="_blank" rel="noopener noreferrer">bộ bài tập Reading &amp; Writing Mindset</a>.</li>
-          <li>Xem và làm bài tập theo bộ <strong>35 video hướng dẫn Writing</strong> theo dạng đề IELTS (ở Mục 1 đầu trang).</li>
+          <li><strong>Nhóm A1:</strong> Mỗi ngày đặt 3–5 câu đơn/ghép dùng từ vựng vừa học trong <em>English Vocabulary in Use</em> và cấu trúc ngữ pháp trên lớp.</li>
+          <li><strong>Nhóm A2:</strong> Viết nhật ký ngắn hoặc viết theo đề cuối mỗi Unit trong <a href="https://drive.google.com/drive/folders/1NsGdexbNO0wmQfjAFFylEb5LbEl083jf?usp=drive_link" target="_blank" rel="noopener noreferrer">bộ bài tập Reading &amp; Writing Mindset</a>.</li>
+          <li>Xem và làm bài tập theo bộ <strong>35 video hướng dẫn Writing</strong> ở Mục 1 đầu trang.</li>
         </ol>
       </div>
 
