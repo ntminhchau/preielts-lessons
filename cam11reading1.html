@@ -1,0 +1,1869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reading Test 1 | Pre-IELTS Corner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Be Vietnam Pro', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #222;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #fff;
+  }
+
+  /* ===== LOGIN POPUP OVERLAY ===== */
+  .login-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(13, 31, 61, 0.72);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    padding: 16px;
+  }
+  .login-box {
+    background: #fff;
+    width: 100%;
+    max-width: 410px;
+    border-radius: 12px;
+    padding: 28px 26px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.28);
+    text-align: center;
+    animation: popIn 0.25s ease-out;
+  }
+  @keyframes popIn {
+    from { transform: scale(0.92); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+  }
+  .login-badge {
+    display: inline-block;
+    background: #e3f2fd;
+    color: #0d47a1;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+  }
+  .login-box h2 { margin: 0 0 8px 0; color: #111; font-size: 21px; }
+  .login-box p { margin: 0 0 18px 0; color: #555; font-size: 14.2px; line-height: 1.55; }
+  .login-box input {
+    width: 100%;
+    padding: 11px 14px;
+    font-size: 15.5px;
+    font-family: inherit;
+    border: 2px solid #90caf9;
+    border-radius: 8px;
+    outline: none;
+    margin-bottom: 14px;
+    transition: border-color 0.2s;
+  }
+  .login-box input:focus { border-color: #1565c0; }
+  .login-btn {
+    width: 100%;
+    padding: 11px;
+    background: #1565c0;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 15.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .login-btn:hover { background: #0d47a1; }
+  .login-err {
+    color: #c62828;
+    font-size: 13.5px;
+    font-weight: 600;
+    margin-top: 8px;
+    min-height: 18px;
+  }
+
+  /* ===== TOP BAR ===== */
+  .top-bar {
+    min-height: 48px;
+    background: #fff;
+    border-bottom: 1px solid #ddd;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 18px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .student-badge {
+    font-size: 14px;
+    font-weight: 600;
+    color: #0d47a1;
+    background: #e3f2fd;
+    padding: 4px 12px;
+    border-radius: 16px;
+    border: 1px solid #90caf9;
+  }
+  .timer {
+    font-weight: 700;
+    font-size: 15.5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #f5f5f5;
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+  .hl-tip {
+    font-size: 12.8px;
+    color: #555;
+    background: #fff9c4;
+    padding: 4px 10px;
+    border-radius: 12px;
+    border: 1px solid #fbc02d;
+  }
+
+  /* Sub Header */
+  .part-banner {
+    background: #f8f9fa;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    margin: 8px 14px;
+    padding: 8px 14px;
+    font-size: 14.5px;
+    flex-shrink: 0;
+  }
+
+  /* Split Container */
+  .split-container {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+    padding: 0 14px;
+    position: relative;
+  }
+  .pane {
+    overflow-y: auto;
+    padding: 14px 18px 60px 10px;
+    line-height: 1.8;
+    font-size: 16.5px;
+  }
+  #leftPane { width: 49%; scroll-behavior: smooth; }
+  #rightPane { flex: 1; padding-left: 20px; scroll-behavior: smooth; }
+
+  .sec-content { display: none; }
+  .sec-content.active { display: block; }
+
+  /* Resizer */
+  .resizer {
+    width: 10px;
+    cursor: col-resize;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    user-select: none;
+    flex-shrink: 0;
+  }
+  .resizer::before {
+    content: "";
+    width: 2px;
+    height: 100%;
+    background: #ccc;
+  }
+  .resizer-handle {
+    position: absolute;
+    background: #fff;
+    border: 1px solid #999;
+    border-radius: 4px;
+    padding: 2px 4px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #333;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+  }
+  .resizer:hover::before { background: #1976d2; width: 3px; }
+
+  /* ===== BAND SCORE RESULT CARD ===== */
+  .band-card {
+    display: none;
+    background: #ffffff;
+    border: 1.5px solid #90caf9;
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 14px rgba(13, 71, 161, 0.08);
+  }
+  .band-card.show { display: block; }
+  .band-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .band-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .band-title-wrap h3 {
+    margin: 0;
+    color: #0d47a1;
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .band-result-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #1565c0;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 5px 13px;
+    border-radius: 999px;
+  }
+  .band-result-pill.below {
+    background: #c62828;
+  }
+  .band-toggle-btn {
+    border: 1px solid #bbdefb;
+    background: #f5f9ff;
+    color: #0d47a1;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .band-toggle-btn:hover { background: #e3f2fd; }
+  .band-scale-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 8px;
+    background: #f8fbff;
+    border: 1px solid #e3eefc;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    justify-content: space-between;
+  }
+  .band-chip {
+    flex: 1;
+    min-width: 44px;
+    text-align: center;
+    padding: 6px 4px;
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    color: #455a64;
+    cursor: pointer;
+    border-radius: 8px;
+    position: relative;
+    transition: all 0.15s;
+  }
+  .band-chip:hover { background: #e3f2fd; color: #0d47a1; }
+  .band-chip.achieved {
+    background: #e8f5e9;
+    color: #1b5e20;
+    box-shadow: inset 0 0 0 1.5px #81c784;
+  }
+  .band-chip.selected::after {
+    content: "";
+    position: absolute;
+    left: 16%;
+    right: 16%;
+    bottom: 0;
+    height: 3px;
+    background: #0d47a1;
+    border-radius: 2px;
+  }
+  .band-detail-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.8px;
+    line-height: 1.55;
+  }
+  .band-detail-table tr {
+    border-top: 1px solid #eef2f6;
+  }
+  .band-detail-table th {
+    width: 155px;
+    text-align: left;
+    color: #546e7a;
+    font-weight: 600;
+    padding: 8px 10px 8px 2px;
+    vertical-align: top;
+  }
+  .band-detail-table td {
+    padding: 8px 2px;
+    color: #1f2937;
+    vertical-align: top;
+  }
+  .band-desc-vi {
+    display: block;
+    margin-top: 4px;
+    color: #374151;
+    font-size: 13.3px;
+    background: #f8fbff;
+    padding: 5px 9px;
+    border-left: 3px solid #64b5f6;
+    border-radius: 4px;
+  }
+  .band-note-small {
+    margin-top: 8px;
+    font-size: 12.4px;
+    color: #607d8b;
+    line-height: 1.45;
+  }
+
+  /* User Highlight */
+  mark.user-hl {
+    background-color: #fff176;
+    color: inherit;
+    padding: 1px 0;
+    border-radius: 2px;
+    cursor: pointer;
+  }
+  #hlPopup {
+    position: fixed;
+    display: none;
+    background: #222;
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    z-index: 9999;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+  }
+  #hlPopup:hover { background: #000; }
+
+  /* Evidence Highlight */
+  .ev-span {
+    transition: background-color 0.3s, box-shadow 0.3s;
+    border-radius: 4px;
+    padding: 1px 2px;
+  }
+  .ev-span.active-evidence {
+    background-color: #ffd54f;
+    box-shadow: 0 0 0 3px #ffb300;
+    color: #000;
+    font-weight: 600;
+    animation: pulseEv 1.2s ease-in-out 2;
+  }
+  @keyframes pulseEv {
+    0%   { background-color: #ff8f00; color: #fff; }
+    50%  { background-color: #ffe082; color: #000; }
+    100% { background-color: #ffd54f; color: #000; }
+  }
+  .ev-badge-inline {
+    display: none;
+    background: #e65100;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 10px;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+  .ev-span.active-evidence .ev-badge-inline { display: inline-block; }
+
+  /* Explanation Box (with Vietnamese sentence & Pre-IELTS vocab) */
+  .exp-box {
+    display: none;
+    margin-top: 9px;
+    padding: 11px 13px;
+    background: #f1f8e9;
+    border-left: 4px solid #2e7d32;
+    border-radius: 6px;
+    font-size: 13.8px;
+    line-height: 1.55;
+    color: #222;
+  }
+  .exp-box.wrong-exp {
+    background: #fff8e1;
+    border-left-color: #f57c00;
+  }
+  .ev-meaning {
+    margin-top: 8px;
+    padding: 7px 10px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid #dcedc8;
+    border-left: 3px solid #1565c0;
+    border-radius: 5px;
+    font-size: 13.4px;
+    color: #1f2937;
+  }
+  .exp-box.wrong-exp .ev-meaning {
+    border-color: #ffe0b2;
+    border-left-color: #1565c0;
+  }
+  .ev-vocab {
+    margin-top: 8px;
+    padding: 8px 10px;
+    background: #ffffff;
+    border: 1px solid #d9e7f7;
+    border-radius: 6px;
+    font-size: 13.1px;
+  }
+  .ev-vocab-title {
+    font-weight: 700;
+    color: #0d47a1;
+    margin-bottom: 4px;
+    font-size: 12.8px;
+  }
+  .ev-vocab ul {
+    margin: 0;
+    padding-left: 17px;
+  }
+  .ev-vocab li {
+    margin-bottom: 3px;
+    color: #334155;
+    line-height: 1.48;
+  }
+  .ev-vocab li:last-child { margin-bottom: 0; }
+  .ev-vocab b { color: #0d47a1; }
+
+  .btn-evidence {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 9px;
+    padding: 5px 11px;
+    background: #1565c0;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 12.8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .btn-evidence:hover { background: #0d47a1; }
+
+  /* Passage Styling */
+  .passage-divider {
+    border: 0;
+    border-top: 2px dashed #bbb;
+    margin: 28px 0;
+  }
+  .apt-item { margin-bottom: 14px; }
+  .apt-letter {
+    display: inline-block;
+    font-weight: 700;
+    background: #e3f2fd;
+    color: #0d47a1;
+    padding: 1px 8px;
+    border-radius: 4px;
+    margin-right: 6px;
+  }
+
+  /* Questions Styling */
+  .q-block {
+    background: #fafafa;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin-bottom: 20px;
+  }
+  .q-row {
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #eee;
+  }
+  .q-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .q-badge {
+    display: inline-block;
+    min-width: 26px;
+    text-align: center;
+    font-weight: 700;
+    border: 1.5px solid #333;
+    border-radius: 4px;
+    padding: 0 5px;
+    margin-right: 6px;
+    background: #fff;
+    font-size: 14.5px;
+  }
+  select.q-select {
+    padding: 4px 8px;
+    font-family: inherit;
+    font-size: 15px;
+    border: 1.5px solid #999;
+    border-radius: 5px;
+    background: #fff;
+    margin-left: 6px;
+    cursor: pointer;
+  }
+  select.correct { border-color: #2e7d32; background: #e8f5e9; color: #1b5e20; font-weight: 700; }
+  select.wrong { border-color: #c62828; background: #ffebee; color: #b71c1c; }
+
+  input[type="text"].q-input {
+    border: 1.5px solid #999;
+    border-radius: 5px;
+    padding: 4px 8px;
+    font-family: inherit;
+    font-size: 15.5px;
+    width: 195px;
+    outline: none;
+    background: #fff;
+    margin: 2px 4px;
+    transition: all 0.2s;
+  }
+  input[type="text"].q-input:focus {
+    border-color: #1976d2;
+    background: #e3f2fd;
+  }
+  input.correct { border-color: #2e7d32 !important; background: #e8f5e9 !important; color: #1b5e20 !important; font-weight: 700; }
+  input.wrong { border-color: #c62828 !important; background: #ffebee !important; color: #b71c1c !important; }
+
+  /* Flowchart Boxes */
+  .flow-stage {
+    background: #fff;
+    border: 1.5px solid #90caf9;
+    border-radius: 8px;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+  }
+  .flow-stage-title {
+    font-weight: 700;
+    color: #0d47a1;
+    margin-bottom: 6px;
+    font-size: 15.5px;
+  }
+  .flow-arrow {
+    text-align: center;
+    font-size: 18px;
+    font-weight: 700;
+    color: #1976d2;
+    margin: -4px 0 6px 0;
+  }
+
+  .ans-tag {
+    font-size: 13.8px;
+    font-weight: 700;
+    color: #2e7d32;
+    margin-left: 6px;
+  }
+
+  /* Bottom Navigation Bar */
+  .bottom-bar {
+    background: #fff;
+    border-top: 1px solid #ddd;
+    padding: 8px 14px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .bottom-top-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .arrow-group { display: flex; gap: 6px; }
+  .arrow-btn {
+    width: 34px;
+    height: 30px;
+    border: none;
+    border-radius: 4px;
+    background: #222;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .arrow-btn:disabled { background: #bbb; cursor: not-allowed; }
+
+  .part-tabs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+  }
+  .part-tab {
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 5px 12px;
+    background: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13.8px;
+    white-space: nowrap;
+    transition: all 0.15s;
+  }
+  .part-tab.active {
+    border-color: #ef9a9a;
+    background: #fffafa;
+  }
+  .part-tab-title { font-weight: 700; }
+  .part-summary { color: #555; font-style: italic; }
+  .part-tab.active .part-summary { display: none; }
+  .part-pills { display: none; align-items: center; gap: 4px; }
+  .part-tab.active .part-pills { display: flex; }
+
+  .pill {
+    min-width: 24px;
+    height: 24px;
+    border: 1px solid #888;
+    border-radius: 3px;
+    background: #fff;
+    font-size: 12.2px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .pill.answered { background: #e3f2fd; border-color: #1976d2; color: #0d47a1; }
+  .pill.correct { background: #2e7d32; border-color: #1b5e20; color: #fff; }
+  .pill.wrong { background: #c62828; border-color: #b71c1c; color: #fff; }
+
+  .btn-submit {
+    background: #1b8a3d;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 7px 18px;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-submit:hover { background: #146c2e; }
+  .btn-submit:disabled { background: #9e9e9e; cursor: not-allowed; }
+
+  .btn-pdf {
+    display: none;
+    background: #d32f2f;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 7px 14px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-pdf:hover { background: #b71c1c; }
+
+  @media (max-width: 760px) {
+    .band-detail-table th { width: 120px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- POP-UP LOGIN TRƯỚC KHI LÀM BÀI -->
+<div class="login-overlay" id="loginOverlay">
+  <div class="login-box">
+    <div class="login-badge">PRE-IELTS Reading Practice Test 1</div>
+    <h2>Nhập họ tên để bắt đầu</h2>
+    <p>Hệ thống sẽ tự động tính giờ, quy đổi Band Score, lưu điểm và cho phép xuất PDF giải thích kèm từ vựng sau khi nộp bài.</p>
+    <input type="text" id="loginNameInput" placeholder="Ví dụ: Nguyễn Văn An" autocomplete="off" onkeydown="if(event.key==='Enter') startTest()">
+    <button class="login-btn" onclick="startTest()">Bắt đầu làm bài ➤</button>
+    <div class="login-err" id="loginErr"></div>
+  </div>
+</div>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+    <span style="font-weight:700; color:#0d47a1; font-size:15.5px;">Reading Test 1</span>
+    <span class="student-badge" id="displayStudentName">👤 Chưa đăng nhập</span>
+  </div>
+
+  <div style="display:flex; align-items:center; gap:10px;">
+    <div class="timer">🕒 <span id="clock">00:00:00</span></div>
+    <div class="hl-tip">💡 Bôi đen để Highlight</div>
+  </div>
+</div>
+
+<!-- SUB BANNER -->
+<div class="part-banner" id="partBanner">
+  <b>Section 1</b> &nbsp;|&nbsp; Read the texts below and answer Questions 1–14.
+</div>
+
+<!-- SPLIT SCREEN -->
+<div class="split-container" id="splitContainer">
+
+  <!-- LEFT PANE: PASSAGES -->
+  <div class="pane" id="leftPane">
+
+    <!-- LEFT SECTION 1 -->
+    <div class="sec-content active" id="left-1">
+      <h3>Is Your Child at School Today?</h3>
+      <p><i>School Attendance Information for Parents/Carers</i></p>
+
+      <p><b>Introduction</b><br>
+      Receiving a good full-time education will give your child the best possible start in life. Attending school regularly and punctually is essential if children are to make the most of the opportunities available to them. <span class="ev-span" id="ev-1"><span class="ev-badge-inline">Câu 1</span>The law says that parents must ensure that their child regularly attends the school where he/she is registered.</span></p>
+
+      <p><b>What you can do to help</b><br>
+      Make sure your child arrives at school on time. This encourages habits of good timekeeping and lessens any possible classroom disruption. <span class="ev-span" id="ev-2"><span class="ev-badge-inline">Câu 2</span>If your child arrives after the register has closed without a good reason, this will be recorded as an 'unauthorised' absence for that session.</span></p>
+
+      <p><span class="ev-span" id="ev-3"><span class="ev-badge-inline">Câu 3</span>If your child has to miss school it is vital that you let the school know why, preferably on the first morning of absence. (Your child's school will have an attendance policy explaining how this should be done.)</span></p>
+
+      <p><span class="ev-span" id="ev-4"><span class="ev-badge-inline">Câu 4</span>If you know or think that your child is having difficulties attending school you should contact the school. It is better to do this sooner rather than later, as most problems can be dealt with very quickly.</span></p>
+
+      <p><b>Authorised and Unauthorised Absence</b><br>
+      <span class="ev-span" id="ev-5"><span class="ev-badge-inline">Câu 5</span>If your child is absent and the school either does not receive an explanation from you, or considers the explanation unsatisfactory, it will record your child's absence as 'unauthorised', that is, as truancy.</span></p>
+
+      <p>Most absences for acceptable reasons will be authorised by your child's school:
+      <ul>
+        <li>Sickness</li>
+        <li>Unavoidable medical or dental appointments (if possible, arrange these for after school or during school holidays)</li>
+        <li>An interview with a prospective employer or college</li>
+        <li>Exceptional family circumstances, such as bereavement</li>
+        <li>Days of religious observance.</li>
+      </ul></p>
+
+      <p>Your child's school will not authorise absence for the following reasons:
+      <ul>
+        <li>Shopping during school hours</li>
+        <li>Day trips</li>
+        <li>Holidays which have not been agreed</li>
+        <li>Birthdays</li>
+        <li>Looking after brothers or sisters or ill relatives.</li>
+      </ul></p>
+
+      <hr class="passage-divider">
+
+      <h3>HOLIDAY APARTMENTS TO LET</h3>
+      <div class="apt-item"><span class="apt-letter">A</span> Sleeps 2–3. <span class="ev-span" id="ev-9"><span class="ev-badge-inline">Câu 9</span>One-bedroom apartment with uninterrupted sea views.</span> This is a small first floor apartment in a <span class="ev-span" id="ev-12"><span class="ev-badge-inline">Câu 12</span>well-established apartment complex containing a range of leisure facilities and a supermarket for residents.</span> On the edge of the town but close to cafés and restaurants. On-street parking is generally available.</div>
+
+      <div class="apt-item"><span class="apt-letter">B</span> Sleeps 2–4. <span class="ev-span" id="ev-11"><span class="ev-badge-inline">Câu 11</span>Spacious one-bedroom apartment in a complex that has only just opened</span>, five minutes' walk from the sea. <span class="ev-span" id="ev-7"><span class="ev-badge-inline">Câu 7</span>Private parking in front of building.</span> It is located in a quiet, unspoilt village with a local market, banks, cafés and restaurants. There are some fabulous championship golf courses within easy walking distance.</div>
+
+      <div class="apt-item"><span class="apt-letter">C</span> Sleeps 2+child. <span class="ev-span" id="ev-13"><span class="ev-badge-inline">Câu 13</span>One-bedroom cottage (child's bed can also be provided), large terrace with uninterrupted views of the river and mountains.</span> A truly peaceful location in a picturesque village, but less than ten minutes' drive from the coast and all the amenities of a town. Owners live nearby and are happy to help in any way they can.</div>
+
+      <div class="apt-item"><span class="apt-letter">D</span> Sleeps 2–5. <span class="ev-span" id="ev-10"><span class="ev-badge-inline">Câu 10</span>Two-bedroom apartment in a complex with its own pool</span> and beautiful views of the national park. A peaceful location just 3 km from the town centre, where there are plenty of shops and excellent sports facilities. Superb local golf courses within easy reach.</div>
+
+      <div class="apt-item"><span class="apt-letter">E</span> Sleeps 2–4. Modern one-bedroom first floor apartment in house, owners resident on ground floor. This great location offers easy access to all that this fantastic town has to offer, a few minutes' drive from its supermarket, bank, cafés, restaurants. The ferry to the island beach leaves from 100 m away. Ten minutes' walk from the new shopping centre, which has many shops, food hall, cinema and multi-storey car park.</div>
+
+      <div class="apt-item"><span class="apt-letter">F</span> Sleeps 2. One-bedroom first floor apartment. Beautifully furnished, offering a high standard of comfort. <span class="ev-span" id="ev-6"><span class="ev-badge-inline">Câu 6</span>Situated in a peaceful location on the edge of an inland village, with attractive views of the golf course.</span> Many restaurants, bars, shops etc. are within easy walking distance. <span class="ev-span" id="ev-14"><span class="ev-badge-inline">Câu 14</span>Garage available by arrangement with the owners.</span></div>
+
+      <div class="apt-item"><span class="apt-letter">G</span> Sleeps 2–4. <span class="ev-span" id="ev-8"><span class="ev-badge-inline">Câu 8</span>Two-bedroom apartment in central location in busy street with shops, restaurants etc.</span> not far from the beach. The town has ideal facilities for holidays all year round, including swimming pool, tennis courts and golf course.</div>
+    </div>
+
+    <!-- LEFT SECTION 2 -->
+    <div class="sec-content" id="left-2">
+      <h3>GZJ Travel – Recruitment Info</h3>
+      <p>We're looking for keen and effective people who are passionate about travel to work as Travel Sales Consultants in our rapidly-growing team. Our recruitment process has five stages. Here's how it works:</p>
+
+      <p>The first stage is to use our online application form to apply for a current vacancy. This is your chance to tell us about yourself, and the qualities and experience you have that make you the ideal person for the job. <span class="ev-span" id="ev-15"><span class="ev-badge-inline">Câu 15</span>For the Travel Sales Consultant role, you'll need to provide us with evidence that you have extensive experience in a marketing environment, as well as a solid academic background.</span> <span class="ev-span" id="ev-16"><span class="ev-badge-inline">Câu 16</span>If you're interested in a career as a Corporate Travel Consultant, you'll need at least one year's experience as a Travel Consultant.</span></p>
+
+      <p><span class="ev-span" id="ev-17"><span class="ev-badge-inline">Câu 17</span>If you reach Stage Two, we'll arrange a telephone discussion, where you can find out more about us, including the rewards on offer.</span> <span class="ev-span" id="ev-18"><span class="ev-badge-inline">Câu 18</span>For instance, once a year we like to acknowledge outstanding efforts and celebrate successes with our co-workers, and we have prize-giving ceremonies designed to do just this.</span></p>
+
+      <p>In Stage Three we'll be able to give you more information about GZJ Travel, and find out more about you, at an interview which you'll attend with a small group of other applicants. <span class="ev-span" id="ev-19"><span class="ev-badge-inline">Câu 19</span>We'll be asking you about your ambitions and of course your sales ability, the most vital quality for our business.</span> <span class="ev-span" id="ev-20"><span class="ev-badge-inline">Câu 20</span>You'll also be required to complete a psychometric test so we can find out more about your working style and characteristics.</span> We'll also tell you about some of the perks – for example, as a Flight Center employee you can take advantage of the free consultations conducted by our in-house health and wellbeing team, Healthwise.</p>
+
+      <p><span class="ev-span" id="ev-21"><span class="ev-badge-inline">Câu 21</span>Next, in Stage Four, you'll be introduced to the Area Leader and you'll also visit one of our shops, where you'll meet the team and find out more about the sort of work that's involved.</span> If you successfully pass Stage Four, you've reached the final stage of the process and we'll be in touch with a job offer! And if you accept, we'll book you into our Learning Center to get your training under way as soon as possible. Careerwise, the department responsible for the training, will then organise individual coaching to assist in setting goals for your career path.</p>
+
+      <hr class="passage-divider">
+
+      <h3>Hilton Laboratory</h3>
+      <h4>Health and safety in the workplace</h4>
+
+      <p><b>Personal safety</b><br>
+      You must be familiar with the emergency procedures in your building so that you know what to do in the event of fire, spillages or other accidents. <span class="ev-span" id="ev-22"><span class="ev-badge-inline">Câu 22</span>Do not enter restricted areas without authorisation, and at all times observe the warnings given.</span> <span class="ev-span" id="ev-23"><span class="ev-badge-inline">Câu 23</span>Do not wedge open fire doors or tamper with door closures, and do not block doorways, corridors or stairs, as obstructions may affect access in the event of a fire.</span> Avoid leaving drawers and doors open unnecessarily and do not trail cables or flexes across the floor.</p>
+
+      <p><b>How to dispose of rubbish safely</b><br>
+      We aim to protect the environment by saving and recycling glass, waste paper, and an increasing range of other materials. It is important to check materials carefully for contamination before placing them in recycling containers. <span class="ev-span" id="ev-24"><span class="ev-badge-inline">Câu 24</span>Never put sharp objects such as razor blades or broken glass into waste bins without having wrapped the items carefully to protect those emptying the bins.</span> <span class="ev-span" id="ev-25"><span class="ev-badge-inline">Câu 25</span>Other waste procedures may vary – contact your Building Manager or Divisional Safety Officer for advice with regard to your particular department.</span></p>
+
+      <p><b>How to handle heavy objects</b><br>
+      Make sure that shelves are not overloaded and that glass and heavy objects are stored at working height where they will be easier to reach. Use steps or ladders to reach items at height; never climb on benches, tables or chairs. Never move anything that is beyond your capability. <span class="ev-span" id="ev-26"><span class="ev-badge-inline">Câu 26</span>Wherever possible you should use the trolleys provided in the workplace to do the job for you.</span> If repetitive manual operations are routine in your work, your department will ensure you receive appropriate instruction on safe working practices and posture.</p>
+
+      <p><b>Staying alert</b><br>
+      If you become mentally or physically tired during the working day, and find that you're feeling drowsy or not concentrating properly, you could be at risk of causing an accident or making a mistake that could harm you or your colleagues. <span class="ev-span" id="ev-27"><span class="ev-badge-inline">Câu 27</span>To prevent this, make sure that you take regular breaks when necessary.</span></p>
+    </div>
+
+  </div>
+
+  <!-- RESIZER -->
+  <div class="resizer" id="resizer" title="Kéo để chỉnh độ rộng 2 bên">
+    <div class="resizer-handle">↔</div>
+  </div>
+
+  <!-- RIGHT PANE: BAND SCORE CARD + QUESTIONS -->
+  <div class="pane" id="rightPane">
+
+    <!-- BAND SCORE RESULT CARD (hiện sau khi nộp bài) -->
+    <div class="band-card" id="bandResultCard">
+      <div class="band-card-head">
+        <div class="band-title-wrap">
+          <span style="font-size:20px;">🏅</span>
+          <h3>Band Score:</h3>
+          <span class="band-result-pill" id="bandAchievedBadge">Band —</span>
+        </div>
+        <button type="button" class="band-toggle-btn" id="bandToggleBtn" onclick="toggleBandCardBody()">Thu gọn ▴</button>
+      </div>
+      <div id="bandCardBody">
+        <div class="band-scale-bar" id="bandScaleBar"></div>
+        <table class="band-detail-table" id="bandDetailTable"></table>
+        <div class="band-note-small">💡 Bấm vào từng mốc điểm (<b>3 – 5.5</b>) để xem khung quy đổi số câu đúng tương ứng.</div>
+      </div>
+    </div>
+
+    <!-- RIGHT SECTION 1 -->
+    <div class="sec-content active" id="right-1">
+      <div class="q-block">
+        <h4 style="margin-top:0;">Questions 1–5</h4>
+        <p style="font-size:14.5px; color:#444;">Do the following statements agree with the information given in the text <i>Is Your Child at School Today?</i> Choose <b>TRUE</b>, <b>FALSE</b> or <b>NOT GIVEN</b>.</p>
+        <div id="tfngContainer"></div>
+      </div>
+
+      <div class="q-block">
+        <h4 style="margin-top:0;">Questions 6–14</h4>
+        <p style="font-size:14.5px; color:#444;">The text <i>Holiday Apartments to Let</i> has seven sections, <b>A–G</b>. For which apartment are the following statements true? <i>(NB: You may use any letter more than once.)</i></p>
+        <div id="matchContainer"></div>
+      </div>
+    </div>
+
+    <!-- RIGHT SECTION 2 -->
+    <div class="sec-content" id="right-2">
+      <div class="q-block">
+        <h4 style="margin-top:0;">Questions 15–21</h4>
+        <p style="font-size:14.5px; color:#444;">Complete the flow-chart below. Choose <b>NO MORE THAN THREE WORDS</b> from the text for each answer.</p>
+
+        <h4 style="text-align:center; color:#1565c0; margin-bottom:12px;">GZJ Travel – Recruitment Process</h4>
+
+        <div class="flow-stage">
+          <div class="flow-stage-title">Stage One – Application form</div>
+          <div>• Go online and apply for jobs advertised</div>
+          <div id="qrow-15" style="margin-top:6px;">• Give proof of achievements so far both in education and in a <span class="q-badge">15</span> <input type="text" class="q-input" id="ans-15" oninput="markAnswered(15)"> <span class="ans-tag" id="tag-15"></span><div class="exp-box" id="exp-15"></div></div>
+          <div id="qrow-16" style="font-size:15px; color:#444; margin-top:8px;"><i>(Note: additional requirements for applicants interested in the role of <span class="q-badge">16</span> <input type="text" class="q-input" id="ans-16" oninput="markAnswered(16)">)</i> <span class="ans-tag" id="tag-16"></span><div class="exp-box" id="exp-16"></div></div>
+        </div>
+        <div class="flow-arrow">↓</div>
+
+        <div class="flow-stage">
+          <div class="flow-stage-title">Stage Two – Telephone discussion</div>
+          <div id="qrow-17">• More information given about company and the <span class="q-badge">17</span> <input type="text" class="q-input" id="ans-17" oninput="markAnswered(17)"> you could receive <span class="ans-tag" id="tag-17"></span><div class="exp-box" id="exp-17"></div></div>
+          <div id="qrow-18" style="margin-top:8px;">• Information about annual event, where prizes are given to those who have made <span class="q-badge">18</span> <input type="text" class="q-input" id="ans-18" oninput="markAnswered(18)"> <span class="ans-tag" id="tag-18"></span><div class="exp-box" id="exp-18"></div></div>
+        </div>
+        <div class="flow-arrow">↓</div>
+
+        <div class="flow-stage">
+          <div class="flow-stage-title">Stage Three – Group interview</div>
+          <div id="qrow-19">• Chance to tell us about how good you are at selling, and also about the <span class="q-badge">19</span> <input type="text" class="q-input" id="ans-19" oninput="markAnswered(19)"> you have <span class="ans-tag" id="tag-19"></span><div class="exp-box" id="exp-19"></div></div>
+          <div id="qrow-20" style="margin-top:8px;">• Take part in a <span class="q-badge">20</span> <input type="text" class="q-input" id="ans-20" oninput="markAnswered(20)"> (used to learn about your way of working) <span class="ans-tag" id="tag-20"></span><div class="exp-box" id="exp-20"></div></div>
+          <div style="margin-top:6px;">• Information given on benefits (e.g. health consultations)</div>
+        </div>
+        <div class="flow-arrow">↓</div>
+
+        <div class="flow-stage">
+          <div class="flow-stage-title">Stage Four – Individual interview</div>
+          <div id="qrow-21">• Meet a manager, and the <span class="q-badge">21</span> <input type="text" class="q-input" id="ans-21" oninput="markAnswered(21)"> working in a particular store <span class="ans-tag" id="tag-21"></span><div class="exp-box" id="exp-21"></div></div>
+        </div>
+        <div class="flow-arrow">↓</div>
+
+        <div class="flow-stage">
+          <div class="flow-stage-title">Stage Five – Job offer</div>
+          <div>• Job offer sent out to successful applicants</div>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <h4 style="margin-top:0;">Questions 22–27</h4>
+        <p style="font-size:14.5px; color:#444;">Complete the sentences below. Choose <b>NO MORE THAN TWO WORDS</b> from the text for each answer.</p>
+
+        <div class="q-row" id="qrow-22">
+          <span class="q-badge">22</span> There are certain places in the building that staff should avoid unless they have <input type="text" class="q-input" id="ans-22" oninput="markAnswered(22)">. <span class="ans-tag" id="tag-22"></span>
+          <div class="exp-box" id="exp-22"></div>
+        </div>
+        <div class="q-row" id="qrow-23">
+          <span class="q-badge">23</span> To ensure people can get out easily, it is important that there are no <input type="text" class="q-input" id="ans-23" oninput="markAnswered(23)"> to exits. <span class="ans-tag" id="tag-23"></span>
+          <div class="exp-box" id="exp-23"></div>
+        </div>
+        <div class="q-row" id="qrow-24">
+          <span class="q-badge">24</span> Items which could cause injury must be <input type="text" class="q-input" id="ans-24" oninput="markAnswered(24)"> before they are disposed of. <span class="ans-tag" id="tag-24"></span>
+          <div class="exp-box" id="exp-24"></div>
+        </div>
+        <div class="q-row" id="qrow-25">
+          <span class="q-badge">25</span> Not all departments have the same system for dealing with <input type="text" class="q-input" id="ans-25" oninput="markAnswered(25)"> so you need to check before throwing things away. <span class="ans-tag" id="tag-25"></span>
+          <div class="exp-box" id="exp-25"></div>
+        </div>
+        <div class="q-row" id="qrow-26">
+          <span class="q-badge">26</span> <input type="text" class="q-input" id="ans-26" oninput="markAnswered(26)"> are available to make tasks which require moving objects easier. <span class="ans-tag" id="tag-26"></span>
+          <div class="exp-box" id="exp-26"></div>
+        </div>
+        <div class="q-row" id="qrow-27">
+          <span class="q-badge">27</span> You should have <input type="text" class="q-input" id="ans-27" oninput="markAnswered(27)"> while you are working. <span class="ans-tag" id="tag-27"></span>
+          <div class="exp-box" id="exp-27"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- BOTTOM NAVIGATION BAR -->
+<div class="bottom-bar">
+  <div class="bottom-top-controls">
+    <div class="arrow-group">
+      <button class="arrow-btn" id="prevBtn" onclick="switchSection(currentSection - 1)" title="Section trước">←</button>
+      <button class="arrow-btn" id="nextBtn" onclick="switchSection(currentSection + 1)" title="Section tiếp theo">→</button>
+    </div>
+    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+      <span id="saveStatus" style="font-size:13px; color:#1565c0; font-weight:600;"></span>
+      <span id="scoreDisplay" style="font-weight:700; color:#1b5e20; font-size:15.5px;"></span>
+      <button class="btn-pdf" id="pdfBtn" onclick="exportPDF()">🖨️ Xuất PDF bài làm</button>
+      <button class="btn-submit" id="submitBtn" onclick="submitTest()">Submit &amp; Lưu điểm ➤</button>
+    </div>
+  </div>
+
+  <div class="part-tabs">
+    <div class="part-tab active" id="tab-1" onclick="switchSection(1)">
+      <span class="part-tab-title">Section 1:</span>
+      <span class="part-summary">14 questions</span>
+      <div class="part-pills" id="pills-1"></div>
+    </div>
+
+    <div class="part-tab" id="tab-2" onclick="switchSection(2)">
+      <span class="part-tab-title">Section 2:</span>
+      <span class="part-summary">13 questions</span>
+      <div class="part-pills" id="pills-2"></div>
+    </div>
+  </div>
+</div>
+
+<div id="hlPopup" onclick="applyHighlight()">🖍️ Highlight</div>
+
+<script>
+/* ===== CẤU HÌNH GOOGLE APPS SCRIPT ===== */
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxLor1tzqTsVSG9TuISE7tFYDsoKF11w0vH1n87DllN2lY5KObUbS3tmvFupexE-wXM/exec";
+const TEST_NAME  = "Reading Test 1";
+
+let studentName = "";
+let finalScore = 0;
+let finalBandInfo = null;
+let finalDuration = "00:00:00";
+let currentSection = 1;
+const totalSections = 2;
+let isSubmitted = false;
+let seconds = 0;
+let timerInterval = null;
+let achievedBandKey = null;
+let selectedBandKey = null;
+
+/* ===== BẢNG QUY ĐỔI BAND SCORE (THEO THANG ĐIỂM ĐÍNH KÈM) ===== */
+const bandTable = [
+  {
+    band: "5.5",
+    min: 27,
+    max: 29,
+    range: "27–29",
+    level: "Modest user",
+    levelVi: "Người sử dụng ở mức trung bình / khiêm tốn",
+    descEn: "You have a partial command of the language, and cope with overall meaning in most situations, although you are likely to make many mistakes. You should be able to handle basic communication in your own field.",
+    descVi: "Bạn nắm được một phần ngôn ngữ và có thể hiểu ý chính trong phần lớn tình huống, dù vẫn dễ mắc nhiều lỗi. Bạn có thể xử lý giao tiếp cơ bản trong lĩnh vực quen thuộc của mình."
+  },
+  {
+    band: "5",
+    min: 23,
+    max: 26,
+    range: "23–26",
+    level: "Modest user",
+    levelVi: "Người sử dụng ở mức trung bình / khiêm tốn",
+    descEn: "You have a partial command of the language, and cope with overall meaning in most situations, although you are likely to make many mistakes. You should be able to handle basic communication in your own field.",
+    descVi: "Bạn nắm được một phần ngôn ngữ và có thể hiểu ý chính trong phần lớn tình huống, dù vẫn dễ mắc nhiều lỗi. Bạn có thể xử lý giao tiếp cơ bản trong lĩnh vực quen thuộc của mình."
+  },
+  {
+    band: "4.5",
+    min: 19,
+    max: 22,
+    range: "19–22",
+    level: "Limited user",
+    levelVi: "Người sử dụng hạn chế",
+    descEn: "Your basic competence is limited to familiar situations. You frequently show problems in understanding and expression. You are not able to use complex language.",
+    descVi: "Năng lực cơ bản của bạn còn giới hạn trong các tình huống quen thuộc. Bạn thường gặp khó khăn trong việc đọc hiểu và diễn đạt, chưa thể sử dụng ngôn ngữ phức tạp."
+  },
+  {
+    band: "4",
+    min: 15,
+    max: 18,
+    range: "15–18",
+    level: "Limited user",
+    levelVi: "Người sử dụng hạn chế",
+    descEn: "Your basic competence is limited to familiar situations. You frequently show problems in understanding and expression. You are not able to use complex language.",
+    descVi: "Năng lực cơ bản của bạn còn giới hạn trong các tình huống quen thuộc. Bạn thường gặp khó khăn trong việc đọc hiểu và diễn đạt, chưa thể sử dụng ngôn ngữ phức tạp."
+  },
+  {
+    band: "3.5",
+    min: 12,
+    max: 14,
+    range: "12–14",
+    level: "Extremely limited user",
+    levelVi: "Người sử dụng cực kỳ hạn chế",
+    descEn: "You convey and understand only the general meaning in very familiar situations. There are frequent breakdowns in communication.",
+    descVi: "Bạn chỉ truyền đạt và hiểu được ý chung nhất trong các tình huống rất quen thuộc. Giao tiếp thường xuyên bị gián đoạn."
+  },
+  {
+    band: "3",
+    min: 9,
+    max: 11,
+    range: "9–11",
+    level: "Extremely limited user",
+    levelVi: "Người sử dụng cực kỳ hạn chế",
+    descEn: "You convey and understand only the general meaning in very familiar situations. There are frequent breakdowns in communication.",
+    descVi: "Bạn chỉ truyền đạt và hiểu được ý chung nhất trong các tình huống rất quen thuộc. Giao tiếp thường xuyên bị gián đoạn."
+  }
+];
+
+function getBandInfo(score) {
+  const found = bandTable.find(item => score >= item.min && score <= item.max);
+  if (found) return { ...found, isBelow: false };
+  return {
+    band: "< 3.0",
+    min: 0,
+    max: 8,
+    range: "0–8",
+    level: "Below Band 3",
+    levelVi: "Dưới mức Band 3.0",
+    descEn: "Your score is below the Band 3 threshold (9–11 correct answers). Focus on core vocabulary and reading basics first.",
+    descVi: "Số câu đúng của bạn đang dưới ngưỡng quy đổi Band 3 (9–11 câu). Bạn hãy xem kỹ phần nghĩa tiếng Việt và từ vựng bên dưới để củng cố nền tảng trước nhé!",
+    isBelow: true
+  };
+}
+
+function renderBandCard(viewBandKey) {
+  const badge = document.getElementById("bandAchievedBadge");
+  if (finalBandInfo.isBelow) {
+    badge.textContent = `Dưới Band 3.0 (${finalScore}/27)`;
+    badge.classList.add("below");
+  } else {
+    badge.textContent = `Band ${finalBandInfo.band} (${finalScore}/27)`;
+    badge.classList.remove("below");
+  }
+
+  // Render scale 5.5 → 3 (giống thứ tự trong ảnh quy đổi)
+  document.getElementById("bandScaleBar").innerHTML = bandTable.map(item => {
+    const cls = ["band-chip"];
+    if (!finalBandInfo.isBelow && item.band === achievedBandKey) cls.push("achieved");
+    if (item.band === viewBandKey) cls.push("selected");
+    return `<button type="button" class="${cls.join(" ")}" onclick="selectBandPreview('${item.band}')">${item.band}</button>`;
+  }).join("");
+
+  const activeInfo = viewBandKey
+    ? (bandTable.find(b => b.band === viewBandKey) || finalBandInfo)
+    : finalBandInfo;
+
+  document.getElementById("bandDetailTable").innerHTML = `
+    <tr>
+      <th>Correct Answers:</th>
+      <td><b>${activeInfo.range}</b> câu đúng ${!finalBandInfo.isBelow && activeInfo.band === achievedBandKey ? '<span style="color:#1b5e20; font-weight:700; margin-left:6px;">(Điểm của em: ' + finalScore + '/27)</span>' : (finalBandInfo.isBelow && activeInfo.isBelow ? '<span style="color:#c62828; font-weight:700; margin-left:6px;">(Điểm của em: ' + finalScore + '/27)</span>' : '')}</td>
+    </tr>
+    <tr>
+      <th>Skill Level:</th>
+      <td><b>${activeInfo.level}</b> <span style="color:#546e7a;">(${activeInfo.levelVi})</span></td>
+    </tr>
+    <tr>
+      <th>Description:</th>
+      <td>
+        <div><b>${activeInfo.descEn}</b></div>
+        <span class="band-desc-vi">🇻🇳 ${activeInfo.descVi}</span>
+      </td>
+    </tr>
+  `;
+}
+
+function selectBandPreview(bandKey) {
+  selectedBandKey = bandKey;
+  renderBandCard(bandKey);
+}
+
+function toggleBandCardBody() {
+  const body = document.getElementById("bandCardBody");
+  const btn = document.getElementById("bandToggleBtn");
+  const hidden = body.style.display === "none";
+  body.style.display = hidden ? "block" : "none";
+  btn.textContent = hidden ? "Thu gọn ▴" : "Mở bảng điểm ▾";
+}
+
+/* ===== LOGIN POPUP LOGIC ===== */
+window.addEventListener("DOMContentLoaded", () => {
+  document.getElementById("loginNameInput").focus();
+});
+
+function startTest() {
+  const inputVal = document.getElementById("loginNameInput").value.trim();
+  const errEl = document.getElementById("loginErr");
+  if (!inputVal) {
+    errEl.textContent = "⚠️ Vui lòng nhập Họ và tên để vào làm bài!";
+    document.getElementById("loginNameInput").focus();
+    return;
+  }
+  studentName = inputVal;
+  document.getElementById("displayStudentName").textContent = `👤 ${studentName}`;
+  document.getElementById("loginOverlay").style.display = "none";
+
+  timerInterval = setInterval(() => {
+    seconds++;
+    const hrs = String(Math.floor(seconds / 3600)).padStart(2, '0');
+    const mins = String(Math.floor((seconds % 3600) / 60)).padStart(2, '0');
+    const secs = String(seconds % 60).padStart(2, '0');
+    document.getElementById("clock").textContent = `${hrs}:${mins}:${secs}`;
+  }, 1000);
+}
+
+/* ===== RESIZER DRAG ===== */
+const resizer = document.getElementById("resizer");
+const leftPane = document.getElementById("leftPane");
+const container = document.getElementById("splitContainer");
+let isResizing = false;
+
+resizer.addEventListener("mousedown", () => { isResizing = true; document.body.style.cursor = "col-resize"; });
+document.addEventListener("mousemove", (e) => {
+  if (!isResizing) return;
+  const rect = container.getBoundingClientRect();
+  let newWidth = ((e.clientX - rect.left) / rect.width) * 100;
+  if (newWidth < 25) newWidth = 25;
+  if (newWidth > 75) newWidth = 75;
+  leftPane.style.width = newWidth + "%";
+});
+document.addEventListener("mouseup", () => { isResizing = false; document.body.style.cursor = "default"; });
+
+/* ===== HIGHLIGHT FEATURE ===== */
+const hlPopup = document.getElementById("hlPopup");
+let savedRange = null;
+
+document.addEventListener("mouseup", (e) => {
+  if (e.target === hlPopup) return;
+  const sel = window.getSelection();
+  if (sel && sel.toString().trim().length > 0) {
+    savedRange = sel.getRangeAt(0);
+    const rect = savedRange.getBoundingClientRect();
+    hlPopup.style.left = (rect.left + rect.width / 2 - 40) + "px";
+    hlPopup.style.top = (rect.top - 36) + "px";
+    hlPopup.style.display = "block";
+  } else {
+    hlPopup.style.display = "none";
+  }
+});
+
+function applyHighlight() {
+  if (!savedRange) return;
+  try {
+    const mark = document.createElement("mark");
+    mark.className = "user-hl";
+    mark.title = "Bấm để xóa highlight";
+    mark.onclick = function() {
+      const parent = this.parentNode;
+      while (this.firstChild) parent.insertBefore(this.firstChild, this);
+      parent.removeChild(this);
+    };
+    savedRange.surroundContents(mark);
+  } catch (err) {
+    alert("Vui lòng bôi đen trong cùng 1 đoạn văn để highlight nhé!");
+  }
+  window.getSelection().removeAllRanges();
+  hlPopup.style.display = "none";
+}
+
+/* ===== SECTION 1 QUESTIONS RENDER ===== */
+const sec1Questions = [
+  { id: 1, type: "tfng", text: "Children must go to the school where they are registered." },
+  { id: 2, type: "tfng", text: "All arrivals after the register has closed are recorded as 'unauthorised' absences." },
+  { id: 3, type: "tfng", text: "If your child is absent from school, you must send the school a letter to explain why." },
+  { id: 4, type: "tfng", text: "Staff who think a child is having difficulties at school will contact the parents." },
+  { id: 5, type: "tfng", text: "Schools will contact other authorities about children who take frequent unauthorised absences." },
+  { id: 6, type: "match", text: "It overlooks a golf course." },
+  { id: 7, type: "match", text: "It has its own parking space." },
+  { id: 8, type: "match", text: "It is in the centre of a town." },
+  { id: 9, type: "match", text: "The sea can be seen from it." },
+  { id: 10, type: "match", text: "There is a swimming pool for residents of the apartment complex." },
+  { id: 11, type: "match", text: "It is in a new apartment complex." },
+  { id: 12, type: "match", text: "It is part of an apartment complex with its own supermarket." },
+  { id: 13, type: "match", text: "It has a private outdoor area where you can sit." },
+  { id: 14, type: "match", text: "The owners will organise parking on request." }
+];
+
+const tfngBox = document.getElementById("tfngContainer");
+const matchBox = document.getElementById("matchContainer");
+
+sec1Questions.forEach(q => {
+  const row = document.createElement("div");
+  row.className = "q-row";
+  row.id = `qrow-${q.id}`;
+  const opts = q.type === "tfng"
+    ? `<option value="">-- Chọn --</option><option value="TRUE">TRUE</option><option value="FALSE">FALSE</option><option value="NOT GIVEN">NOT GIVEN</option>`
+    : `<option value="">-- A–G --</option>${["A","B","C","D","E","F","G"].map(l => `<option value="${l}">${l}</option>`).join("")}`;
+
+  row.innerHTML = `
+    <span class="q-badge">${q.id}</span> ${q.text}
+    <select class="q-select" id="ans-${q.id}" onchange="markAnswered(${q.id})">${opts}</select>
+    <span class="ans-tag" id="tag-${q.id}"></span>
+    <div class="exp-box" id="exp-${q.id}"></div>
+  `;
+  if (q.type === "tfng") tfngBox.appendChild(row);
+  else matchBox.appendChild(row);
+});
+
+/* ===== COMPLETE ANSWER KEY, TEXTS, EXPLANATIONS, MEANINGS & PRE-IELTS VOCAB (1-27) ===== */
+const fullQuestionText = {
+  1: "Children must go to the school where they are registered.",
+  2: "All arrivals after the register has closed are recorded as 'unauthorised' absences.",
+  3: "If your child is absent from school, you must send the school a letter to explain why.",
+  4: "Staff who think a child is having difficulties at school will contact the parents.",
+  5: "Schools will contact other authorities about children who take frequent unauthorised absences.",
+  6: "It overlooks a golf course.",
+  7: "It has its own parking space.",
+  8: "It is in the centre of a town.",
+  9: "The sea can be seen from it.",
+  10: "There is a swimming pool for residents of the apartment complex.",
+  11: "It is in a new apartment complex.",
+  12: "It is part of an apartment complex with its own supermarket.",
+  13: "It has a private outdoor area where you can sit.",
+  14: "The owners will organise parking on request.",
+  15: "Give proof of achievements so far both in education and in a [___]",
+  16: "Additional requirements for applicants interested in the role of [___]",
+  17: "More information given about company and the [___] you could receive",
+  18: "Information about annual event, where prizes are given to those who have made [___]",
+  19: "Chance to tell us about how good you are at selling, and also about the [___] you have",
+  20: "Take part in a [___] (used to learn about your way of working)",
+  21: "Meet a manager, and the [___] working in a particular store",
+  22: "There are certain places in the building that staff should avoid unless they have [___].",
+  23: "To ensure people can get out easily, it is important that there are no [___] to exits.",
+  24: "Items which could cause injury must be [___] before they are disposed of.",
+  25: "Not all departments have the same system for dealing with [___] so you need to check before throwing things away.",
+  26: "[___] are available to make tasks which require moving objects easier.",
+  27: "You should have [___] while you are working."
+};
+
+const answerKey = {
+  1: ["true"], 2: ["false"], 3: ["not given"], 4: ["not given"], 5: ["not given"],
+  6: ["f"], 7: ["b"], 8: ["g"], 9: ["a"], 10: ["d"], 11: ["b"], 12: ["a"], 13: ["c"], 14: ["f"],
+  15: ["marketing environment"],
+  16: ["corporate travel consultant"],
+  17: ["rewards"],
+  18: ["outstanding efforts"],
+  19: ["ambitions"],
+  20: ["psychometric test"],
+  21: ["team"],
+  22: ["authorisation", "authorization"],
+  23: ["obstructions"],
+  24: ["wrapped", "wrapped carefully", "carefully wrapped"],
+  25: ["waste", "rubbish"],
+  26: ["trolleys"],
+  27: ["breaks", "regular breaks"]
+};
+
+const displayAnswer = {
+  1: "TRUE", 2: "FALSE", 3: "NOT GIVEN", 4: "NOT GIVEN", 5: "NOT GIVEN",
+  6: "F", 7: "B", 8: "G", 9: "A", 10: "D", 11: "B", 12: "A", 13: "C", 14: "F",
+  15: "marketing environment", 16: "Corporate Travel Consultant", 17: "rewards",
+  18: "outstanding efforts", 19: "ambitions", 20: "psychometric test", 21: "team",
+  22: "authorisation", 23: "obstructions", 24: "wrapped (carefully)",
+  25: "waste / rubbish", 26: "Trolleys", 27: "(regular) breaks"
+};
+
+const explanations = {
+  1: {
+    sec: 1,
+    text: "<b>Giải thích:</b> Luật quy định phụ huynh phải đảm bảo con mình đi học đều đặn tại đúng ngôi trường đã đăng ký (<i>must ensure that their child regularly attends the school where he/she is registered</i>).",
+    meaning: "Luật pháp quy định rằng phụ huynh phải đảm bảo con mình đi học đều đặn tại ngôi trường nơi trẻ đã đăng ký.",
+    vocab: [
+      ["ensure (v)", "đảm bảo (= make sure)"],
+      ["regularly (adv)", "đều đặn, thường xuyên"],
+      ["attend (v)", "đi học, tham dự (= go to trong đề)"],
+      ["be registered (adj/V3)", "được đăng ký nhập học"]
+    ]
+  },
+  2: {
+    sec: 1,
+    text: "<b>Giải thích:</b> Sai ở chữ <i>All (tất cả)</i>. Bài đọc nêu chỉ những trường hợp đến muộn <b>mà không có lý do chính đáng</b> (<i>without a good reason</i>) mới bị tính là vắng mặt không phép.",
+    meaning: "Nếu con bạn đến sau khi sổ điểm danh đã đóng mà không có lý do chính đáng, việc này sẽ được ghi nhận là vắng mặt 'không phép' cho buổi học đó.",
+    vocab: [
+      ["register (n)", "sổ điểm danh"],
+      ["without a good reason", "không có lý do chính đáng (bẫy khiến từ All trong đề bị sai)"],
+      ["record (v)", "ghi nhận, lưu hồ sơ"],
+      ["unauthorised (adj)", "không phép, chưa được cho phép"],
+      ["absence (n)", "sự vắng mặt (≠ presence)"],
+      ["session (n)", "buổi học (buổi sáng/chiều)"]
+    ]
+  },
+  3: {
+    sec: 1,
+    text: "<b>Giải thích:</b> Bài đọc chỉ nói phụ huynh cần báo cho trường biết lý do vắng mặt (<i>let the school know why</i>) theo quy định của trường, không hề nhắc tới việc <b>bắt buộc phải gửi thư (send a letter)</b>.",
+    meaning: "Nếu con bạn phải nghỉ học, điều rất quan trọng là bạn phải báo cho nhà trường biết lý do, tốt nhất là vào buổi sáng đầu tiên trẻ vắng mặt. (Trường của con bạn sẽ có chính sách chuyên cần giải thích cách thực hiện việc này.)",
+    vocab: [
+      ["miss school (v)", "nghỉ học (= be absent from school)"],
+      ["vital (adj)", "cực kỳ quan trọng, thiết yếu (= very important / essential)"],
+      ["preferably (adv)", "tốt nhất là, ưu tiên là"],
+      ["attendance policy (n)", "chính sách / quy định chuyên cần"]
+    ]
+  },
+  4: {
+    sec: 1,
+    text: "<b>Giải thích:</b> Ngược lại với câu hỏi, bài viết khuyên <b>phụ huynh</b> nên chủ động liên hệ với nhà trường nếu thấy con gặp khó khăn, không đề cập việc nhân viên nhà trường sẽ tự liên hệ phụ huynh.",
+    meaning: "Nếu bạn biết hoặc nghĩ rằng con mình đang gặp khó khăn khi đi học, bạn nên liên hệ với nhà trường. Tốt hơn hết là làm việc này càng sớm càng tốt, vì hầu hết các vấn đề đều có thể được giải quyết rất nhanh chóng.",
+    vocab: [
+      ["have difficulties (doing sth)", "gặp khó khăn khi làm gì"],
+      ["contact (v)", "liên hệ với"],
+      ["sooner rather than later", "càng sớm càng tốt"],
+      ["deal with (phr.v)", "giải quyết, xử lý (= solve / handle)"]
+    ]
+  },
+  5: {
+    sec: 1,
+    text: "<b>Giải thích:</b> Đoạn này chỉ nói trường sẽ ghi nhận là trốn học/vắng không phép (<i>truancy</i>), hoàn toàn không nhắc tới việc báo cho cơ quan chức năng khác (<i>other authorities</i>).",
+    meaning: "Nếu con bạn vắng mặt và nhà trường không nhận được lời giải thích từ bạn, hoặc cho rằng lời giải thích không thỏa đáng, trường sẽ ghi nhận buổi vắng đó là 'không phép', tức là trốn học.",
+    vocab: [
+      ["explanation (n)", "lời giải thích"],
+      ["consider (v)", "xem xét, cho rằng"],
+      ["unsatisfactory (adj)", "không thỏa đáng, không đạt yêu cầu (≠ satisfactory)"],
+      ["truancy (n)", "việc trốn học, nghỉ học không phép"]
+    ]
+  },
+  6: {
+    sec: 1,
+    text: "<b>Giải thích:</b> Đoạn F ghi căn hộ có tầm nhìn đẹp hướng ra sân golf (<i>attractive views of the golf course</i> = overlooks a golf course).",
+    meaning: "Tọa lạc tại một vị trí yên bình ở rìa một ngôi làng nằm sâu trong đất liền, với tầm nhìn đẹp hướng ra sân golf.",
+    vocab: [
+      ["situated (adj)", "nằm ở, tọa lạc (= located)"],
+      ["peaceful (adj)", "yên bình (= quiet / calm)"],
+      ["on the edge of", "ở rìa / vùng ven của"],
+      ["inland (adj)", "nằm sâu trong đất liền (≠ coastal)"],
+      ["attractive views of", "tầm nhìn đẹp hướng ra (= overlooks trong đề)"]
+    ]
+  },
+  7: {
+    sec: 1,
+    text: "<b>Giải thích:</b> Đoạn B nêu rõ có chỗ đỗ xe riêng ngay trước tòa nhà (<i>Private parking in front of building</i> = has its own parking space).",
+    meaning: "Có bãi đỗ xe riêng ngay phía trước tòa nhà.",
+    vocab: [
+      ["private (adj)", "riêng tư, riêng biệt (= its own trong đề)"],
+      ["parking (n)", "chỗ đỗ xe (= parking space)"],
+      ["in front of", "ở phía trước (≠ behind)"]
+    ]
+  },
+  8: {
+    sec: 1,
+    text: "<b>Giải thích:</b> Đoạn G ghi căn hộ nằm ở vị trí trung tâm trên con phố sầm uất (<i>in central location in busy street</i> = in the centre of a town).",
+    meaning: "Căn hộ hai phòng ngủ ở vị trí trung tâm, nằm trên con phố sầm uất có cửa hàng, nhà hàng, v.v.",
+    vocab: [
+      ["apartment (n)", "căn hộ (= flat)"],
+      ["central location", "vị trí trung tâm (= in the centre of a town)"],
+      ["busy street", "con phố sầm uất, nhộn nhịp"]
+    ]
+  },
+  9: {
+    sec: 1,
+    text: "<b>Giải thích:</b> Đoạn A nêu căn hộ có tầm nhìn hướng biển không bị che chắn (<i>uninterrupted sea views</i> = the sea can be seen from it).",
+    meaning: "Căn hộ một phòng ngủ với tầm nhìn hướng biển không bị che chắn.",
+    vocab: [
+      ["uninterrupted (adj)", "không bị che chắn, xuyên suốt"],
+      ["sea view (n)", "tầm nhìn hướng ra biển (= the sea can be seen from it)"]
+    ]
+  },
+  10: {
+    sec: 1,
+    text: "<b>Giải thích:</b> Đoạn D ghi căn hộ nằm trong khu phức hợp có hồ bơi riêng (<i>in a complex with its own pool</i>).",
+    meaning: "Căn hộ hai phòng ngủ nằm trong một khu phức hợp có hồ bơi riêng.",
+    vocab: [
+      ["complex (n)", "khu phức hợp (nhiều tòa căn hộ / tiện ích)"],
+      ["its own", "của riêng nó"],
+      ["pool (n)", "hồ bơi (= swimming pool)"]
+    ]
+  },
+  11: {
+    sec: 1,
+    text: "<b>Giải thích:</b> Đoạn B nói khu căn hộ mới chỉ vừa khai trương (<i>in a complex that has only just opened</i> = new apartment complex).",
+    meaning: "Căn hộ một phòng ngủ rộng rãi trong một khu phức hợp vừa mới khai trương.",
+    vocab: [
+      ["spacious (adj)", "rộng rãi, thoáng đãng"],
+      ["only just opened", "vừa mới khai trương / đi vào hoạt động (= new trong đề)"]
+    ]
+  },
+  12: {
+    sec: 1,
+    text: "<b>Giải thích:</b> Đoạn A ghi khu phức hợp có siêu thị dành cho cư dân (<i>containing... a supermarket for residents</i>).",
+    meaning: "Khu phức hợp căn hộ đã hoạt động lâu năm, bao gồm nhiều tiện ích giải trí và một siêu thị dành cho cư dân.",
+    vocab: [
+      ["well-established (adj)", "đã hoạt động lâu năm, ổn định"],
+      ["contain (v)", "chứa đựng, bao gồm (= include)"],
+      ["a range of", "đa dạng, nhiều loại"],
+      ["leisure facilities (n)", "các tiện ích giải trí"],
+      ["resident (n)", "cư dân sinh sống tại đó"]
+    ]
+  },
+  13: {
+    sec: 1,
+    text: "<b>Giải thích:</b> Đoạn C ghi căn nhà có sân hiên rộng (<i>large terrace</i> = private outdoor area) nhìn ra sông và núi.",
+    meaning: "Nhà nghỉ nhỏ một phòng ngủ (có thể kê thêm giường cho trẻ em), sân hiên rộng với tầm nhìn thoáng đãng ra sông và núi.",
+    vocab: [
+      ["cottage (n)", "ngôi nhà nhỏ ở vùng quê / nghỉ dưỡng"],
+      ["provide (v)", "cung cấp, trang bị"],
+      ["terrace (n)", "sân hiên ngoài trời (= outdoor area where you can sit)"]
+    ]
+  },
+  14: {
+    sec: 1,
+    text: "<b>Giải thích:</b> Đoạn F nêu chủ nhà sẽ thu xếp chỗ để xe nếu khách yêu cầu trước (<i>Garage available by arrangement with the owners</i>).",
+    meaning: "Có sẵn nhà để xe (ga-ra) nếu thỏa thuận trước với chủ nhà.",
+    vocab: [
+      ["garage (n)", "nhà để xe / ga-ra (= parking trong đề)"],
+      ["available (adj)", "có sẵn, sẵn sàng sử dụng"],
+      ["by arrangement", "theo sắp xếp / thỏa thuận trước (= organise ... on request)"],
+      ["owner (n)", "chủ nhà, chủ sở hữu"]
+    ]
+  },
+  15: {
+    sec: 2,
+    text: "<b>Giải thích:</b> Cần cung cấp bằng chứng về học vấn và kinh nghiệm làm việc trong một <b>marketing environment</b> (<i>evidence that you have extensive experience in a marketing environment, as well as a solid academic background</i>).",
+    meaning: "Đối với vị trí Chuyên viên Tư vấn Bán hàng Du lịch, bạn sẽ cần cung cấp bằng chứng rằng bạn có kinh nghiệm dày dặn trong môi trường tiếp thị, cũng như nền tảng học vấn vững chắc.",
+    vocab: [
+      ["provide (v)", "cung cấp (= give trong đề)"],
+      ["evidence (n)", "bằng chứng (= proof trong đề)"],
+      ["extensive experience", "kinh nghiệm dày dặn, sâu rộng"],
+      ["as well as", "cũng như (= and)"],
+      ["solid academic background", "nền tảng học vấn vững chắc (= achievements in education)"]
+    ]
+  },
+  16: {
+    sec: 2,
+    text: "<b>Giải thích:</b> Yêu cầu bổ sung (ít nhất 1 năm kinh nghiệm) áp dụng cho ứng viên ứng tuyển vị trí <b>Corporate Travel Consultant</b>.",
+    meaning: "Nếu bạn quan tâm đến sự nghiệp là Chuyên viên Tư vấn Du lịch Doanh nghiệp, bạn sẽ cần ít nhất một năm kinh nghiệm làm Chuyên viên Tư vấn Du lịch.",
+    vocab: [
+      ["career (n)", "sự nghiệp, nghề nghiệp lâu dài"],
+      ["corporate (adj)", "thuộc về doanh nghiệp, công ty"],
+      ["at least", "ít nhất, tối thiểu (≠ at most)"],
+      ["requirement (n)", "yêu cầu bắt buộc (trong đề)"]
+    ]
+  },
+  17: {
+    sec: 2,
+    text: "<b>Giải thích:</b> Ở Giai đoạn 2, ứng viên được tìm hiểu thêm về công ty và những phần thưởng/quyền lợi (<b>rewards</b>) có thể nhận được (<i>including the rewards on offer</i>).",
+    meaning: "Nếu bạn vào tới Giai đoạn Hai, chúng tôi sẽ sắp xếp một buổi trao đổi qua điện thoại, nơi bạn có thể tìm hiểu thêm về chúng tôi, bao gồm các phần thưởng/đãi ngộ hiện có.",
+    vocab: [
+      ["reach (v)", "đạt tới, bước vào (giai đoạn)"],
+      ["arrange (v)", "sắp xếp, thu xếp"],
+      ["find out (phr.v)", "tìm hiểu thông tin"],
+      ["reward (n)", "phần thưởng, chế độ đãi ngộ"],
+      ["on offer", "đang được đưa ra / có sẵn (= you could receive)"]
+    ]
+  },
+  18: {
+    sec: 2,
+    text: "<b>Giải thích:</b> Sự kiện thường niên trao giải nhằm ghi nhận những nỗ lực xuất sắc (<b>outstanding efforts</b>).",
+    meaning: "Ví dụ, mỗi năm một lần chúng tôi muốn ghi nhận những nỗ lực xuất sắc và ăn mừng thành công cùng các đồng nghiệp, và chúng tôi có các buổi lễ trao giải được thiết kế chính cho mục đích này.",
+    vocab: [
+      ["for instance", "ví dụ như (= for example)"],
+      ["once a year", "mỗi năm một lần (= annual trong đề)"],
+      ["acknowledge (v)", "ghi nhận, công nhận"],
+      ["outstanding (adj)", "xuất sắc, nổi bật (= excellent)"],
+      ["effort (n)", "nỗ lực, sự cố gắng"],
+      ["co-worker (n)", "đồng nghiệp (= colleague)"],
+      ["prize-giving ceremony", "buổi lễ trao giải"]
+    ]
+  },
+  19: {
+    sec: 2,
+    text: "<b>Giải thích:</b> Phỏng vấn nhóm là dịp để ứng viên chia sẻ về khả năng bán hàng (<i>sales ability</i> = <i>how good you are at selling</i>) và những hoài bão/mục tiêu (<b>ambitions</b>) của bản thân.",
+    meaning: "Chúng tôi sẽ hỏi bạn về những hoài bão/mục tiêu phấn đấu và tất nhiên cả khả năng bán hàng của bạn — phẩm chất quan trọng nhất đối với công ty chúng tôi.",
+    vocab: [
+      ["ambition (n)", "hoài bão, khát vọng, mục tiêu lớn (đáp án: ambitions)"],
+      ["ability (n)", "khả năng, năng lực (sales ability = khả năng bán hàng = how good you are at selling)"],
+      ["vital (adj)", "cực kỳ quan trọng, thiết yếu (= essential / crucial)"],
+      ["quality (n)", "phẩm chất, tố chất con người (khác với nghĩa 'chất lượng' hàng hóa)"],
+      ["business (n)", "công ty, hoạt động kinh doanh"]
+    ]
+  },
+  20: {
+    sec: 2,
+    text: "<b>Giải thích:</b> Ứng viên phải làm một bài kiểm tra tâm lý/tính cách (<b>psychometric test</b>) để công ty hiểu rõ phong cách làm việc.",
+    meaning: "Bạn cũng sẽ được yêu cầu hoàn thành một bài kiểm tra trắc nghiệm tâm lý để chúng tôi có thể hiểu thêm về phong cách làm việc và tính cách của bạn.",
+    vocab: [
+      ["be required to + V", "được yêu cầu / bắt buộc phải làm gì"],
+      ["complete (v)", "hoàn thành"],
+      ["psychometric test (n)", "bài kiểm tra trắc nghiệm tâm lý / năng lực"],
+      ["working style (n)", "phong cách làm việc (= way of working trong đề)"],
+      ["characteristic (n)", "đặc điểm tính cách"]
+    ]
+  },
+  21: {
+    sec: 2,
+    text: "<b>Giải thích:</b> Ở Giai đoạn 4, ứng viên đến cửa hàng để gặp quản lý khu vực và đội ngũ nhân viên (<b>team</b>) đang làm việc tại đó.",
+    meaning: "Tiếp theo, ở Giai đoạn Bốn, bạn sẽ được giới thiệu với Quản lý Khu vực và cũng sẽ ghé thăm một trong các cửa hàng của chúng tôi, nơi bạn gặp gỡ đội ngũ nhân viên và tìm hiểu thêm về loại công việc liên quan.",
+    vocab: [
+      ["be introduced to", "được giới thiệu làm quen với"],
+      ["Area Leader (n)", "Quản lý khu vực (= manager trong đề)"],
+      ["team (n)", "đội ngũ nhân viên làm việc cùng nhau"],
+      ["be involved (adj)", "có liên quan, bao gồm trong công việc"]
+    ]
+  },
+  22: {
+    sec: 2,
+    text: "<b>Giải thích:</b> Nhân viên không được vào khu vực hạn chế trừ khi được cấp phép (<b>authorisation</b>).",
+    meaning: "Không được đi vào các khu vực hạn chế khi chưa được cho phép, và luôn luôn tuân thủ các cảnh báo đã đưa ra.",
+    vocab: [
+      ["restricted area (n)", "khu vực hạn chế / cấm vào (= certain places staff should avoid)"],
+      ["authorisation (n)", "sự cho phép, cấp phép chính thức (UK: authorisation / US: authorization)"],
+      ["at all times", "luôn luôn, mọi lúc (= always)"],
+      ["observe (v)", "tuân thủ, chấp hành (cảnh báo / quy định — ngoài nghĩa 'quan sát')"]
+    ]
+  },
+  23: {
+    sec: 2,
+    text: "<b>Giải thích:</b> Không được chắn lối đi vì các vật cản (<b>obstructions</b>) có thể ảnh hưởng việc thoát hiểm khi cháy.",
+    meaning: "Không được chèn mở cửa chống cháy hay can thiệp vào bộ phận đóng cửa, và không được chắn lối ra vào, hành lang hay cầu thang, vì các vật cản có thể ảnh hưởng đến lối di chuyển khi xảy ra hỏa hoạn.",
+    vocab: [
+      ["wedge open (v)", "chèn (vật gì) để cửa mở"],
+      ["tamper with (phr.v)", "tự ý táy máy, can thiệp làm hỏng"],
+      ["block (v)", "chắn, làm tắc nghẽn"],
+      ["obstruction (n)", "vật cản, chướng ngại vật"],
+      ["access (n)", "lối tiếp cận / đường ra vào"],
+      ["in the event of", "trong trường hợp xảy ra (= if there is)"]
+    ]
+  },
+  24: {
+    sec: 2,
+    text: "<b>Giải thích:</b> Các vật sắc nhọn dễ gây thương tích phải được bọc cẩn thận (<b>wrapped carefully</b>) trước khi bỏ vào thùng rác.",
+    meaning: "Tuyệt đối không bỏ các vật sắc nhọn như lưỡi dao cạo hay mảnh thủy tinh vỡ vào thùng rác mà chưa bọc kỹ chúng để bảo vệ những người đi đổ rác.",
+    vocab: [
+      ["sharp object (n)", "vật sắc nhọn (= items which could cause injury)"],
+      ["razor blade (n)", "lưỡi dao cạo"],
+      ["wrap (v)", "bọc, gói lại (bị động: be wrapped)"],
+      ["protect (v)", "bảo vệ"],
+      ["empty (v)", "đổ sạch (thùng rác)"],
+      ["dispose of (phr.v)", "vứt bỏ, xử lý (trong đề)"]
+    ]
+  },
+  25: {
+    sec: 2,
+    text: "<b>Giải thích:</b> Quy trình xử lý rác thải (<b>waste / rubbish</b>) có thể khác nhau tùy từng bộ phận nên cần hỏi quản lý trước.",
+    meaning: "Các quy trình xử lý rác thải khác có thể khác nhau – hãy liên hệ với Quản lý Tòa nhà hoặc Phụ trách An toàn Bộ phận để được tư vấn đối với phòng ban cụ thể của bạn.",
+    vocab: [
+      ["waste (n)", "rác thải, chất thải (= rubbish)"],
+      ["procedure (n)", "quy trình làm việc (= system trong đề)"],
+      ["vary (v)", "khác nhau, thay đổi (= not all ... have the same)"],
+      ["with regard to", "liên quan đến, đối với (= about)"],
+      ["particular (adj)", "cụ thể, riêng biệt"]
+    ]
+  },
+  26: {
+    sec: 2,
+    text: "<b>Giải thích:</b> Xe đẩy hàng (<b>Trolleys</b>) được trang bị sẵn để giúp việc di chuyển vật nặng dễ dàng hơn.",
+    meaning: "Bất cứ khi nào có thể, bạn nên sử dụng xe đẩy hàng được trang bị sẵn tại nơi làm việc để hỗ trợ bạn thực hiện công việc đó.",
+    vocab: [
+      ["wherever possible", "bất cứ khi nào có thể"],
+      ["trolley (n)", "xe đẩy hàng (số nhiều: trolleys)"],
+      ["provided (adj/V3)", "được trang bị / cung cấp sẵn (= available trong đề)"],
+      ["workplace (n)", "nơi làm việc"]
+    ]
+  },
+  27: {
+    sec: 2,
+    text: "<b>Giải thích:</b> Để tránh mệt mỏi gây tai nạn, nhân viên nên nghỉ giải lao đều đặn (<b>regular breaks</b>) khi cần.",
+    meaning: "Để ngăn ngừa điều này, hãy đảm bảo bạn nghỉ giải lao đều đặn khi cần thiết.",
+    vocab: [
+      ["prevent (v)", "ngăn ngừa, phòng tránh"],
+      ["make sure (that)", "đảm bảo rằng (= ensure)"],
+      ["take regular breaks", "nghỉ giải lao đều đặn (= have regular breaks)"],
+      ["when necessary", "khi cần thiết"]
+    ]
+  }
+};
+
+/* ===== JUMP TO & HIGHLIGHT EVIDENCE IN PASSAGE ===== */
+function jumpToEvidence(qId) {
+  const info = explanations[qId];
+  if (!info) return;
+
+  if (currentSection !== info.sec) {
+    switchSection(info.sec);
+  }
+
+  document.querySelectorAll(".ev-span").forEach(el => el.classList.remove("active-evidence"));
+  const evEl = document.getElementById(`ev-${qId}`);
+  if (evEl) {
+    evEl.classList.add("active-evidence");
+    setTimeout(() => {
+      evEl.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 60);
+  }
+}
+
+/* ===== PILLS & SECTION SWITCHING ===== */
+for (let i = 1; i <= 14; i++) createPill(1, i);
+for (let i = 15; i <= 27; i++) createPill(2, i);
+
+function createPill(sec, qNum) {
+  const pill = document.createElement("button");
+  pill.className = "pill";
+  pill.id = `pill-${qNum}`;
+  pill.textContent = qNum;
+  pill.onclick = (e) => {
+    e.stopPropagation();
+    if (currentSection !== sec) switchSection(sec);
+    setTimeout(() => {
+      document.getElementById(`qrow-${qNum}`).scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 50);
+  };
+  document.getElementById(`pills-${sec}`).appendChild(pill);
+}
+
+const bannerTexts = {
+  1: "<b>Section 1</b> &nbsp;|&nbsp; Read the texts below and answer Questions 1–14.",
+  2: "<b>Section 2</b> &nbsp;|&nbsp; Read the texts below and answer Questions 15–27."
+};
+
+function switchSection(sec) {
+  if (sec < 1 || sec > totalSections) return;
+  currentSection = sec;
+
+  document.querySelectorAll(".sec-content").forEach(el => el.classList.remove("active"));
+  document.getElementById(`left-${sec}`).classList.add("active");
+  document.getElementById(`right-${sec}`).classList.add("active");
+
+  document.getElementById("leftPane").scrollTop = 0;
+  document.getElementById("rightPane").scrollTop = 0;
+  document.getElementById("partBanner").innerHTML = bannerTexts[sec];
+
+  document.querySelectorAll(".part-tab").forEach(t => t.classList.remove("active"));
+  document.getElementById(`tab-${sec}`).classList.add("active");
+
+  document.getElementById("prevBtn").disabled = (sec === 1);
+  document.getElementById("nextBtn").disabled = (sec === totalSections);
+}
+
+function markAnswered(id) {
+  const val = document.getElementById(`ans-${id}`).value.trim();
+  const pill = document.getElementById(`pill-${id}`);
+  if (val) pill.classList.add("answered");
+  else pill.classList.remove("answered");
+}
+
+/* ===== HELPER: BUILD VOCAB LIST HTML ===== */
+function buildVocabHTML(vocabArr) {
+  if (!vocabArr || !vocabArr.length) return "";
+  return `
+    <div class="ev-vocab">
+      <div class="ev-vocab-title">📚 Lưu ý từ vựng (Pre-IELTS)</div>
+      <ul>
+        ${vocabArr.map(([term, mean]) => `<li><b>${term}:</b> ${mean}</li>`).join("")}
+      </ul>
+    </div>
+  `;
+}
+
+/* ===== SUBMIT, SHOW BAND SCORE + EXPLANATIONS & SEND TO GOOGLE SHEETS ===== */
+function submitTest() {
+  if (timerInterval) clearInterval(timerInterval);
+  finalDuration = document.getElementById("clock").textContent;
+  let score = 0;
+  let details = [];
+
+  for (let i = 1; i <= 27; i++) {
+    const el = document.getElementById(`ans-${i}`);
+    const tag = document.getElementById(`tag-${i}`);
+    const pill = document.getElementById(`pill-${i}`);
+    const expBox = document.getElementById(`exp-${i}`);
+    const rawAns = el.value.trim();
+    const userVal = rawAns.toLowerCase().replace(/\s+/g, " ");
+
+    el.classList.remove("correct", "wrong");
+    pill.classList.remove("answered", "correct", "wrong");
+    expBox.classList.remove("wrong-exp");
+
+    const isCorrect = answerKey[i].includes(userVal);
+    if (isCorrect) {
+      el.classList.add("correct");
+      pill.classList.add("correct");
+      tag.textContent = "✓";
+      score++;
+    } else {
+      el.classList.add("wrong");
+      pill.classList.add("wrong");
+      tag.textContent = `→ ${displayAnswer[i]}`;
+      expBox.classList.add("wrong-exp");
+    }
+
+    details.push({
+      q: i,
+      ok: isCorrect,
+      text: `${displayAnswer[i]} : ${rawAns || "(Trống)"} ${isCorrect ? "✓" : "✗"}`
+    });
+
+    const info = explanations[i];
+    expBox.innerHTML = `
+      <div>${info.text}</div>
+      <div class="ev-meaning"><b>🇻🇳 Nghĩa câu dẫn chứng:</b> ${info.meaning}</div>
+      ${buildVocabHTML(info.vocab)}
+      <button type="button" class="btn-evidence" onclick="jumpToEvidence(${i})">🔍 Xem dẫn chứng trên bài</button>
+    `;
+    expBox.style.display = "block";
+  }
+
+  finalScore = score;
+  finalBandInfo = getBandInfo(score);
+  achievedBandKey = finalBandInfo.isBelow ? null : finalBandInfo.band;
+  selectedBandKey = achievedBandKey;
+
+  // Hiện thẻ Band Score ở đầu cột phải và cuộn lên để học sinh thấy ngay
+  const bandCard = document.getElementById("bandResultCard");
+  bandCard.classList.add("show");
+  document.getElementById("bandCardBody").style.display = "block";
+  document.getElementById("bandToggleBtn").textContent = "Thu gọn ▴";
+  renderBandCard(selectedBandKey);
+  document.getElementById("rightPane").scrollTop = 0;
+
+  // Thanh kết quả bên dưới ưu tiên hiện Band Score kèm số câu đúng
+  document.getElementById("scoreDisplay").textContent = finalBandInfo.isBelow
+    ? `Dưới Band 3.0 (${score} / 27)`
+    : `Band ${finalBandInfo.band} (${score} / 27)`;
+  document.getElementById("pdfBtn").style.display = "inline-block";
+
+  if (!isSubmitted && SCRIPT_URL && SCRIPT_URL !== "URL_APPS_SCRIPT_CUA_BAN") {
+    isSubmitted = true;
+    const btn = document.getElementById("submitBtn");
+    const status = document.getElementById("saveStatus");
+    btn.disabled = true;
+    btn.textContent = "Đã nộp bài ✓";
+    status.textContent = "Đang lưu điểm...";
+
+    fetch(SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: studentName,
+        testName: TEST_NAME,
+        score: `${score} / 27`,
+        band: finalBandInfo.band,
+        duration: finalDuration,
+        details: details
+      })
+    })
+    .then(() => {
+      status.textContent = "✓ Đã lưu điểm & chi tiết từng câu!";
+      status.style.color = "#2e7d32";
+    })
+    .catch(() => {
+      status.textContent = "⚠️ Lỗi gửi điểm, bạn xuất PDF gửi giáo viên nhé!";
+      status.style.color = "#c62828";
+    });
+  }
+}
+
+/* ===== XUẤT PDF QUA TAB MỚI (KÈM BAND SCORE + NGHĨA CÂU + TỪ VỰNG) ===== */
+function exportPDF() {
+  const bInfo = finalBandInfo || getBandInfo(finalScore);
+  const bandLabel = bInfo.isBelow ? "Dưới Band 3.0" : `Band ${bInfo.band}`;
+
+  let rowsHTML = "";
+  for (let i = 1; i <= 27; i++) {
+    const rawAns = document.getElementById(`ans-${i}`).value.trim();
+    const normAns = rawAns.toLowerCase().replace(/\s+/g, " ");
+    const isOk = answerKey[i].includes(normAns);
+    const info = explanations[i];
+    const statusBadge = isOk
+      ? `<span style="color:#1b5e20; font-weight:bold;">✓ Đúng</span>`
+      : `<span style="color:#b71c1c; font-weight:bold;">✗ Sai (Đáp án: ${displayAnswer[i]})</span>`;
+
+    const vocabList = (info.vocab || [])
+      .map(([term, mean]) => `<li style="margin-bottom:2px;"><b style="color:#0d47a1;">${term}:</b> ${mean}</li>`)
+      .join("");
+
+    if (i === 1) rowsHTML += `<h3 style="color:#0d47a1; border-bottom:1px solid #90caf9; padding-bottom:4px; margin-top:18px;">SECTION 1 (Questions 1–14)</h3>`;
+    if (i === 15) rowsHTML += `<h3 style="color:#0d47a1; border-bottom:1px solid #90caf9; padding-bottom:4px; margin-top:22px; page-break-before:auto;">SECTION 2 (Questions 15–27)</h3>`;
+
+    rowsHTML += `
+      <div style="border:1px solid #ddd; border-radius:6px; padding:10px 12px; margin-bottom:10px; page-break-inside:avoid; background:${isOk ? '#f9fbe7' : '#fff8e1'};">
+        <div style="font-size:14.2px; margin-bottom:4px;">
+          <b>Câu ${i}:</b> ${fullQuestionText[i]}
+        </div>
+        <div style="font-size:13.8px; margin-bottom:6px;">
+          • Bài làm của em: <b>${rawAns || "(Bỏ trống)"}</b> &nbsp;|&nbsp; ${statusBadge}
+        </div>
+        <div style="font-size:13.3px; color:#222; background:#fff; padding:8px 10px; border-left:3px solid ${isOk ? '#2e7d32' : '#f57c00'}; border-radius:4px;">
+          <div>${info.text}</div>
+          <div style="margin-top:6px; padding-top:5px; border-top:1px dashed #cfd8dc;"><b>🇻🇳 Nghĩa câu dẫn chứng:</b> ${info.meaning}</div>
+          <div style="margin-top:6px; font-size:12.8px;">
+            <b style="color:#0d47a1;">📚 Lưu ý từ vựng (Pre-IELTS):</b>
+            <ul style="margin:3px 0 0; padding-left:18px;">${vocabList}</ul>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  const printWin = window.open("", "_blank");
+  if (!printWin) {
+    alert("⚠️ Trình duyệt đang chặn cửa sổ bật lên (Pop-up). Bạn hãy bấm cho phép Pop-up ở góc thanh địa chỉ rồi bấm lại nút Xuất PDF nhé!");
+    return;
+  }
+
+  printWin.document.write(`
+    <!DOCTYPE html>
+    <html lang="vi">
+    <head>
+      <meta charset="UTF-8">
+      <title>Kết quả Reading - ${studentName}</title>
+      <style>
+        body { font-family: 'Be Vietnam Pro', 'Segoe UI', Tahoma, sans-serif; color: #222; line-height: 1.55; padding: 20px; max-width: 820px; margin: auto; }
+        .header { border-bottom: 2px solid #1565c0; padding-bottom: 12px; margin-bottom: 16px; }
+        .header h2 { margin: 0 0 8px 0; color: #0d47a1; font-size: 20px; }
+        .meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 14px; font-weight: bold; }
+        .band-summary { margin-top: 10px; background: #f3f8ff; border: 1.5px solid #90caf9; border-radius: 8px; padding: 10px 14px; font-size: 13.5px; }
+        .print-bar { background: #e3f2fd; padding: 10px 14px; border-radius: 6px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; }
+        .print-bar button { background: #1565c0; color: #fff; border: none; padding: 7px 16px; border-radius: 5px; font-weight: bold; cursor: pointer; }
+        @media print {
+          .print-bar { display: none !important; }
+          body { padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        }
+      </style>
+    </head>
+    <body>
+      <div class="print-bar">
+        <span>💡 Chọn <b>Save as PDF (Lưu dưới dạng PDF)</b> ở mục Máy in (Destination) để tải file về máy.</span>
+        <button onclick="window.print()">🖨️ In / Lưu PDF</button>
+      </div>
+      <div class="header">
+        <h2>KẾT QUẢ BÀI LÀM &amp; GIẢI THÍCH – READING TEST 1</h2>
+        <div class="meta">
+          <span>👤 Học sinh: ${studentName}</span>
+          <span>🏅 Quy đổi: ${bandLabel} (${finalScore} / 27)</span>
+          <span>🕒 Thời gian: ${finalDuration}</span>
+          <span>📅 Ngày: ${new Date().toLocaleDateString("vi-VN")}</span>
+        </div>
+        <div class="band-summary">
+          <div><b>Band Score:</b> ${bandLabel} &nbsp;|&nbsp; <b>Khung quy đổi:</b> ${bInfo.range} câu đúng &nbsp;|&nbsp; <b>Skill Level:</b> ${bInfo.level} (${bInfo.levelVi})</div>
+          <div style="margin-top:4px; color:#374151;"><b>Mô tả:</b> ${bInfo.descEn} — <i>${bInfo.descVi}</i></div>
+        </div>
+      </div>
+      ${rowsHTML}
+      <script>
+        window.onload = function() {
+          setTimeout(function() { window.print(); }, 400);
+        };
+      <\/script>
+    </body>
+    </html>
+  `);
+  printWin.document.close();
+}
+
+switchSection(1);
+</script>
+</body>
+</html>
