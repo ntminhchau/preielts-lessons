@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7 - Parallel Structure | Pre-IELTS Corner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #a61c00;
+      --primary-dark: #7d1500;
+      --primary-light: #c83316;
+      --primary-soft: #fdf0ed;
+      --primary-border: #f0c9c0;
+      --primary-border-strong: #dfa093;
+      --bg: #fbf8f7;
+      --card: #ffffff;
+      --tint: #fff9f8;
+      --text: #202124;
+      --muted: #5f6368;
+      --border: #dadce0;
+      --border-soft: #eee4e2;
+      --green: #137333;
+      --green-bg: #e6f4ea;
+      --red: #c5221f;
+      --red-bg: #fce8e6;
+      --amber: #b06000;
+      --amber-bg: #fef7e0;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(166, 28, 0, 0.07);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header cho Full Page Embed (Tông đỏ Grammar) */
+    .page-header {
+      background: linear-gradient(135deg, #7d1500 0%, #a61c00 60%, #c83316 100%);
+      color: #ffffff;
+      padding: 26px 20px 24px;
+      text-align: center;
+      box-shadow: 0 3px 14px rgba(166, 28, 0, 0.16);
+    }
+    .page-header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    .lesson-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .page-header h1 {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.3;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Sticky Top Navigation (4 buttons gọn nhẹ) */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 10px 14px;
+      box-shadow: 0 2px 8px rgba(166, 28, 0, 0.05);
+    }
+    .nav-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+    .nav-btn {
+      text-decoration: none;
+      font-size: 13.8px;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 18px 14px 32px;
+    }
+
+    /* Section Card */
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 66px;
+    }
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .sec-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sec-sub {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Summary Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--primary-border);
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+    table.grammar-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 700px;
+      font-size: 13.8px;
+    }
+    table.grammar-table thead th {
+      background: var(--primary);
+      color: #fff;
+      text-align: left;
+      padding: 11px 12px;
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+    table.grammar-table tbody td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: top;
+    }
+    table.grammar-table tbody tr:nth-child(even) { background: var(--tint); }
+    table.grammar-table tbody tr:last-child td { border-bottom: none; }
+    .t-name {
+      font-weight: 700;
+      color: var(--primary-dark);
+      display: block;
+      margin-bottom: 2px;
+    }
+    .formula-pill {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      line-height: 1.45;
+      margin: 2px 2px 2px 0;
+    }
+
+    /* Quick Comparison Tips Grid */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .tip-card {
+      background: var(--tint);
+      border: 1px solid var(--primary-border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13.8px;
+    }
+    .tip-card b.tip-title {
+      display: block;
+      color: var(--primary-dark);
+      margin-bottom: 5px;
+      font-size: 14px;
+    }
+
+    /* Accordion Answer Keys */
+    details.acc {
+      border: 1px solid var(--border-soft);
+      border-radius: 11px;
+      margin-bottom: 10px;
+      background: #fff;
+      overflow: hidden;
+      transition: border-color 0.15s;
+    }
+    details.acc[open] {
+      border-color: var(--primary-border-strong);
+      box-shadow: 0 3px 12px rgba(166, 28, 0, 0.07);
+    }
+    details.acc summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 13px 16px;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #fffcfb;
+    }
+    details.acc summary::-webkit-details-marker { display: none; }
+    details.acc summary::after {
+      content: "▾";
+      font-size: 16px;
+      color: var(--primary);
+      transition: transform 0.2s;
+      flex-shrink: 0;
+    }
+    details.acc[open] summary::after { transform: rotate(180deg); }
+    details.acc summary:hover { background: var(--primary-soft); }
+
+    .acc-body {
+      padding: 14px 16px 16px;
+      border-top: 1px solid var(--border-soft);
+      font-size: 14.3px;
+    }
+    .ans-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .ans-item {
+      padding: 10px 13px;
+      background: var(--tint);
+      border: 1px solid #f6ded9;
+      border-radius: 9px;
+    }
+    .ans-line { margin-bottom: 3px; }
+    .ans-key {
+      display: inline-block;
+      background: var(--green-bg);
+      color: var(--green);
+      font-weight: 700;
+      padding: 1px 8px;
+      border-radius: 6px;
+    }
+    .ans-key.ok-tag {
+      background: #e8f0fe;
+      color: #1557b0;
+    }
+    .ans-key.fix-tag {
+      background: var(--red-bg);
+      color: var(--red);
+      text-decoration: line-through;
+      font-weight: 600;
+    }
+    .ans-exp {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .alt-opts {
+      margin: 5px 0 6px;
+      padding-left: 19px;
+      font-size: 14px;
+    }
+    .alt-opts li {
+      margin-bottom: 4px;
+      line-height: 1.5;
+    }
+    .inline-warn {
+      margin-top: 6px;
+      background: var(--amber-bg);
+      border: 1px solid #f6d57a;
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 13.2px;
+      color: #5f4200;
+    }
+    .para-tag {
+      display: inline-block;
+      background: #fef3f1;
+      border: 1px solid var(--primary-border);
+      color: var(--primary-dark);
+      font-size: 12.8px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-top: 4px;
+    }
+    .distractor-box {
+      margin-top: 12px;
+      background: #f8f9fa;
+      border: 1px dashed #cbd5e1;
+      border-radius: 9px;
+      padding: 10px 13px;
+      font-size: 13.4px;
+      color: #374151;
+    }
+    .distractor-box ul {
+      margin: 5px 0 0;
+      padding-left: 18px;
+    }
+    .distractor-box li { margin-bottom: 3px; }
+
+    /* Common Mistakes Cards */
+    .mistake-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .mistake-card {
+      border: 1px solid var(--primary-border);
+      border-left: 4px solid var(--primary);
+      border-radius: 11px;
+      padding: 13px 15px;
+      background: var(--tint);
+    }
+    .mistake-title {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+    .mistake-desc {
+      font-size: 14px;
+      color: #3c4043;
+      margin-bottom: 8px;
+    }
+    .compare-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13.4px;
+    }
+    .badge-err {
+      background: var(--red-bg);
+      color: var(--red);
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-weight: 600;
+    }
+    .badge-ok {
+      background: var(--green-bg);
+      color: var(--green);
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-weight: 600;
+    }
+
+    /* Buttons */
+    .mini-btn {
+      border: 1px solid var(--primary-border);
+      background: #fff;
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 12.8px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .mini-btn:hover { background: var(--primary-soft); }
+
+    @media (max-width: 740px) {
+      .tips-grid { grid-template-columns: 1fr; }
+      .section-card { padding: 16px; }
+      .page-header h1 { font-size: 22px; }
+    }
+
+    /* Quiz Section */
+    .quiz-box {
+      max-width: 680px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid var(--primary-border);
+      border-radius: 14px;
+      padding: 22px 20px;
+      text-align: center;
+    }
+    .start-btn {
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 13px 20px;
+      font-family: inherit;
+      font-size: 15.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .start-btn:hover { background: var(--primary-dark); }
+
+    .quiz-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .progress-bar {
+      height: 7px;
+      background: #f1e6e4;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.25s;
+    }
+    .quiz-q {
+      font-size: 16.3px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 14px;
+      text-align: left;
+    }
+    .quiz-opts {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      text-align: left;
+    }
+    .q-opt {
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s;
+    }
+    .q-opt:hover:not(:disabled) { border-color: var(--primary); background: var(--tint); }
+    .q-opt.correct { border-color: var(--green); background: var(--green-bg); color: var(--green); font-weight: 700; }
+    .q-opt.wrong { border-color: var(--red); background: var(--red-bg); color: var(--red); }
+    .quiz-fb {
+      margin-top: 12px;
+      padding: 10px 13px;
+      border-radius: 9px;
+      font-size: 13.8px;
+      text-align: left;
+      display: none;
+    }
+    .quiz-fb.show { display: block; }
+    .quiz-fb.ok { background: var(--green-bg); color: #0d5324; border-left: 4px solid var(--green); }
+    .quiz-fb.err { background: var(--red-bg); color: #8c1d18; border-left: 4px solid var(--red); }
+
+    /* Footer */
+    footer {
+      margin-top: 28px;
+      border-top: 1px solid var(--border-soft);
+      background: var(--tint);
+      padding: 20px 16px;
+      text-align: center;
+      border-radius: var(--radius);
+    }
+    .footer-pill {
+      display: inline-block;
+      background: #ffffff;
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 18px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 6px rgba(166, 28, 0, 0.06);
+    }
+    .footer-sign { font-size: 13.5px; color: #5f6368; font-weight: 500; }
+    .footer-sign strong { color: var(--primary); font-weight: 700; }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER TRANG (CHO FULL PAGE EMBED) -->
+  <header class="page-header">
+    <div class="page-header-inner">
+      <div class="lesson-pill">Grammar · Pre-IELTS</div>
+      <h1>7 - Parallel Structure</h1>
+    </div>
+  </header>
+
+  <!-- STICKY NAVIGATION -->
+  <nav class="sticky-nav">
+    <div class="nav-inner">
+      <div class="nav-links">
+        <a class="nav-btn" href="#sec-summary" onclick="openSummary()">📊 Bảng tóm tắt</a>
+        <a class="nav-btn" href="#sec-answers">✅ Giải thích đáp án</a>
+        <a class="nav-btn" href="#sec-traps">⚠️ 6 Lỗi sai cần tránh</a>
+        <a class="nav-btn" href="#sec-quiz">🎯 Grammar Quiz</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- SECTION 1: SUMMARY TABLE -->
+    <section class="section-card" id="sec-summary">
+      <div class="sec-head">
+        <h2 class="sec-title">📊 1. Tóm tắt lý thuyết Parallel Structure &amp; Cặp liên từ</h2>
+        <button type="button" class="mini-btn" id="btnToggleSummary" onclick="toggleSummary()">Mở bảng ▾</button>
+      </div>
+      <p class="sec-sub">Nguyên tắc cốt lõi: <b>các thành phần được nối hoặc đem ra so sánh phải đồng nhất về dạng ngữ pháp</b> (vuốt ngang bảng nếu đang xem trên điện thoại).</p>
+
+      <details class="acc" id="summaryAcc">
+        <summary>📋 Xem bảng các dạng song song, từ nối thường gặp &amp; quy tắc chia động từ</summary>
+        <div class="acc-body">
+          <div class="table-wrap">
+            <table class="grammar-table">
+              <thead>
+                <tr>
+                  <th style="width:24%;">Dạng song song</th>
+                  <th style="width:46%;">Ví dụ chuẩn</th>
+                  <th style="width:30%;">Lưu ý nhanh</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="t-name">V-ing</span></td>
+                  <td><i>Mary likes <b>hiking</b>, <b>swimming</b>, and <b>bicycling</b>.</i></td>
+                  <td>Sau <i>like/enjoy</i> hoặc giới từ (<i>by, in...</i>) thì đồng loạt V-ing.</td>
+                </tr>
+                <tr>
+                  <td><span class="t-name">Infinitive (to V)</span></td>
+                  <td><i>Mary likes <b>to hike</b>, <b>to swim</b>, and <b>to ride</b> a bicycle.</i><br/><i>(= to hike, swim, and ride a bicycle.)</i></td>
+                  <td>Lặp <b>to</b> cho tất cả, hoặc đặt <b>to</b> đúng 1 lần ở động từ đầu tiên.</td>
+                </tr>
+                <tr>
+                  <td><span class="t-name">Verb (cùng thì)</span></td>
+                  <td><i>He <b>waits</b> ..., <b>does</b> ..., and <b>lacks</b> motivation.</i></td>
+                  <td>Cùng chủ ngữ, cùng mốc thời gian ➔ chia giống hệt thì &amp; số ít/nhiều.</td>
+                </tr>
+                <tr>
+                  <td><span class="t-name">Adverb (trạng từ)</span></td>
+                  <td><i>He writes his reports <b>quickly</b>, <b>accurately</b>, and <b>carefully</b>.</i></td>
+                  <td>Đừng trộn trạng từ đuôi <i>-ly</i> với tính từ hoặc cụm giới từ.</td>
+                </tr>
+                <tr>
+                  <td><span class="t-name">Adjective (tính từ)</span></td>
+                  <td><i>These poems are <b>romantic</b>, <b>soothing</b>, and <b>enjoyable</b>.</i></td>
+                  <td>Dùng sau <i>be</i> hoặc động từ nối (<i>feel, become, look...</i>).</td>
+                </tr>
+                <tr>
+                  <td><span class="t-name">Noun / Noun phrase</span></td>
+                  <td><i>They may visit <b>the market</b>, <b>the mall</b>, or <b>the park</b>.</i></td>
+                  <td>Không trộn danh từ với động từ chia thì (vd: <i>a singer and dances</i> ❌).</td>
+                </tr>
+                <tr>
+                  <td><span class="t-name">Clause (mệnh đề)</span></td>
+                  <td><i>The coach told the players <b>that they should get...</b>, <b>that they should not eat...</b>, and <b>that they should do...</b></i></td>
+                  <td>Cân đối cấu trúc mệnh đề nối tiếp nhau.</td>
+                </tr>
+                <tr>
+                  <td><span class="t-name">Comparison (so sánh)</span></td>
+                  <td>
+                    • <i>My skin is as white as <b>yours</b></i> (= <i>your skin</i>).<br/>
+                    • <i>The weather in Da Lat is cooler than <b>Hanoi's</b></i> (= <i>Hanoi's weather / that of Hanoi</i>).
+                  </td>
+                  <td>So sánh <b>vật với vật</b>, không so sánh "da" với "bạn" hay "thời tiết" với "Hà Nội".</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-wrap">
+            <table class="grammar-table">
+              <thead>
+                <tr>
+                  <th style="width:26%;">Từ nối / Cặp liên từ</th>
+                  <th style="width:32%;">Ý nghĩa &amp; Công thức</th>
+                  <th style="width:42%;">Quy tắc chia động từ (hay bị bẫy!)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="t-name">Coordinating</span><span class="formula-pill">and</span><span class="formula-pill">but</span><span class="formula-pill">yet</span><span class="formula-pill">or</span></td>
+                  <td><i>và / nhưng / tuy nhiên / hoặc</i><br/>• A <b>and / but / yet / or</b> B</td>
+                  <td>A và B phải cùng từ loại/cụm từ (vd: <i>inexpensive <b>yet</b> effective</i>).</td>
+                </tr>
+                <tr>
+                  <td><span class="t-name">Both A and B</span></td>
+                  <td><i>cả A lẫn B</i></td>
+                  <td><b>Thường chia động từ SỐ NHIỀU</b> khi làm chủ ngữ.<br/><i>Both Mary and Jane <b>are</b> students.</i></td>
+                </tr>
+                <tr>
+                  <td><span class="t-name">Not only A but also B</span></td>
+                  <td><i>không chỉ A mà còn B</i></td>
+                  <td>Chia động từ theo <b>chủ ngữ B</b> (gần động từ nhất). A và B phải đứng ngay sau <i>not only</i> và <i>but also</i>.</td>
+                </tr>
+                <tr>
+                  <td><span class="t-name">Either A or B</span></td>
+                  <td><i>hoặc A hoặc B</i></td>
+                  <td>Chia động từ theo <b>chủ ngữ B</b>.<br/><i>Either his parents or <b>he is</b> invited.</i></td>
+                </tr>
+                <tr>
+                  <td><span class="t-name">Neither A nor B</span></td>
+                  <td><i>không A cũng không B</i></td>
+                  <td><b>Không dùng thêm "not"</b> (tránh phủ định kép!). Chia động từ theo <b>B</b>.<br/><i>Neither he nor <b>I am</b> wrong.</i></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="tips-grid">
+            <div class="tip-card">
+              <b class="tip-title">🎯 Mẹo kiểm tra trong 3 giây</b>
+              Che vế trước đi, chỉ đọc động từ chính + vế sau (vd: <i>advised him + taking</i> ❌; <i>advised him + to take</i> ✅) — sai cấu trúc sẽ lộ ra ngay!
+            </div>
+            <div class="tip-card">
+              <b class="tip-title">⚖️ Chia động từ theo chủ ngữ gần nhất</b>
+              Nhớ mẹo: chỉ có <b>Both...and</b> chia số nhiều; 3 cặp còn lại (<b>Either...or / Neither...nor / Not only...but also</b>) nhìn danh từ sát bên động từ để chia.
+            </div>
+            <div class="tip-card">
+              <b class="tip-title">📍 Vị trí đặt "either / not only"</b>
+              Tách phần <b>dùng chung</b> ra ngoài trước (vd: <i>You must <b>either</b> prove... <b>or</b> accept...</i> — tránh để <i>Either you must prove... or accept...</i>).
+            </div>
+            <div class="tip-card">
+              <b class="tip-title">🔁 Nguyên tắc "hoặc hết, hoặc 1 lần"</b>
+              Với <b>to</b> hoặc giới từ (<i>in, on, by, with</i>): đặt 1 lần ở đầu (<i>in spring, summer, or winter</i>), hoặc lặp lại cho <b>tất cả</b> (<i>in spring, in summer, or in winter</i>).
+            </div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- SECTION 2: DETAILED ANSWER KEYS (CHỈ CÁC BÀI EXERCISE + SỐ) -->
+    <section class="section-card" id="sec-answers">
+      <div class="sec-head">
+        <h2 class="sec-title">✅ 2. Giải thích đáp án bài tập</h2>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="mini-btn" onclick="toggleAllAcc(true)">Mở tất cả</button>
+          <button class="mini-btn" onclick="toggleAllAcc(false)">Thu gọn tất cả</button>
+        </div>
+      </div>
+      <p class="sec-sub">Bấm vào từng bài tập bên dưới để xem đáp án chuẩn, lý do sửa và các lưu ý bẫy thường gặp.</p>
+
+      <details class="acc" open>
+        <summary>Exercise 1 — Choose the best answer (Trắc nghiệm Q1–Q6)</summary>
+        <div class="acc-body">
+          <ul class="ans-list">
+            <li class="ans-item"><div class="ans-line"><b>1.</b> Chọn <span class="ans-key">C. accurately, carefully and immediately</span></div><div class="ans-exp">➔ Các từ nối với nhau bằng <i>and</i> phải cùng từ loại. <i>Accurately</i> và <i>carefully</i> đều là trạng từ (adv), do đó từ cuối cũng phải là trạng từ <b>immediately</b> (loại A vì <i>immediate</i> là tính từ; B &amp; D vì chèn cụm giới từ).</div></li>
+            <li class="ans-item"><div class="ans-line"><b>2.</b> Chọn <span class="ans-key">A. weak, vulnerable and stupid</span></div><div class="ans-exp">➔ Liệt kê các đặc điểm tính cách/thể chất: cả 3 đều là tính từ (<i>weak, vulnerable, stupid</i>). Các đáp án khác trộn cụm giới từ hoặc cụm động từ (riêng câu D còn sai từ loại: <i>lacked intelligent</i> ➔ đúng phải là <i>intelligence</i>).</div></li>
+            <li class="ans-item"><div class="ans-line"><b>3.</b> Chọn <span class="ans-key">D. to stay at home, to take proper medication and to avoid junk food</span></div><div class="ans-exp">➔ Cấu trúc <b>advise + O + to V</b> (khuyên ai làm gì). Cả 3 hành động đều phải ở dạng <b>to V</b> (<i>to stay, to take, to avoid</i>).</div></li>
+            <li class="ans-item"><div class="ans-line"><b>4.</b> Chọn <span class="ans-key">C. an artist, a singer and a dancer</span></div><div class="ans-exp">➔ Liệt kê nghề nghiệp: <i>an artist</i> là danh từ chỉ người, do đó các thành phần tiếp theo cũng phải là danh từ (<i>a singer, a dancer</i>), không trộn với động từ (<i>sings, dances</i>).</div></li>
+            <li class="ans-item"><div class="ans-line"><b>5.</b> Chọn <span class="ans-key">C. happiness, peace and a perfect family</span></div><div class="ans-exp">➔ Sau <i>buy</i> cần các danh từ / cụm danh từ làm tân ngữ: <i>happiness</i> (hạnh phúc), <i>peace</i> (sự bình yên), <i>a perfect family</i> (một gia đình hoàn hảo).</div></li>
+            <li class="ans-item"><div class="ans-line"><b>6.</b> Chọn <span class="ans-key">D. to be responsible, to spend more time with her and to be more caring</span></div><div class="ans-exp">➔ Cấu trúc <b>tell sb + to V</b> (bảo ai làm gì). Nối bằng <i>and</i> nên cả 3 đều phải giữ dạng <b>to V</b> (<i>to be, to spend, to be</i>).</div></li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>Exercise 2 — Dịch phần còn lại của câu sang tiếng Anh (Q1–Q8)</summary>
+        <div class="acc-body">
+          <ul class="ans-list">
+            <li class="ans-item">
+              <div class="ans-line"><b>1.</b> Hình thức tập thể dục yêu thích của tôi là chạy bộ và bơi lội. — <i>My favourite types of exercise are ...</i></div>
+              <ul class="alt-opts">
+                <li><span class="ans-key">running and swimming.</span> <i>(chuẩn, tự nhiên nhất)</i></li>
+                <li><span class="ans-key">jogging and swimming.</span> <i>(jogging = chạy bộ chậm để tập thể dục)</i></li>
+                <li><span class="ans-key">to run and to swim.</span> <i>(hoặc <b>to run and swim</b> — đúng ngữ pháp nhưng ít tự nhiên hơn V-ing)</i></li>
+              </ul>
+              <div class="ans-exp">➔ Nối 2 hoạt động bằng <i>and</i> nên cả hai phải đồng nhất dạng (<b>V-ing</b> với <b>V-ing</b>, hoặc <b>to V</b> với <b>to V</b>).</div>
+            </li>
+
+            <li class="ans-item">
+              <div class="ans-line"><b>2.</b> Việc tham gia lớp học ngoại ngữ không phải là bắt buộc mà là khuyến khích. — <i>Taking a foreign language class is ...</i></div>
+              <ul class="alt-opts">
+                <li><span class="ans-key">not mandatory but recommended.</span> <i>(sát từ gợi ý nhất)</i></li>
+                <li><span class="ans-key">not compulsory but recommended.</span> <i>(compulsory = bắt buộc)</i></li>
+                <li><span class="ans-key">not required but encouraged.</span> <i>(required = bắt buộc; encouraged = được khuyến khích)</i></li>
+                <li><span class="ans-key">recommended rather than mandatory.</span> <i>(đổi sang cấu trúc rather than nối 2 tính từ)</i></li>
+              </ul>
+              <div class="ans-exp">➔ Áp dụng cấu trúc song song nối 2 tính từ / V3-ed bằng <b>not A but B</b> (hoặc <b>B rather than A</b>).</div>
+            </li>
+
+            <li class="ans-item">
+              <div class="ans-line"><b>3.</b> Cả học tập và giảng dạy đều là những quá trình bổ ích. — <i>... are rewarding processes.</i></div>
+              <ul class="alt-opts">
+                <li><span class="ans-key">Both learning and teaching</span></li>
+                <li><span class="ans-key">Both studying and teaching</span></li>
+                <li><span class="ans-key">Both learning and instructing</span> <i>(instruct = giảng dạy/hướng dẫn — sắc thái trang trọng hơn)</i></li>
+              </ul>
+              <div class="ans-exp">➔ Dùng <b>Both A and B</b> nối 2 chủ ngữ dạng <b>V-ing</b> và khớp với động từ số nhiều <i>are</i> phía sau. (Không thay bằng <i>Not only... but also...</i> vì lúc đó phải chia theo <i>teaching</i> số ít là <i>is</i>!)</div>
+            </li>
+
+            <li class="ans-item">
+              <div class="ans-line"><b>4.</b> Cô ấy không chỉ thông minh mà còn rất tốt bụng. — <i>She is ...</i></div>
+              <ul class="alt-opts">
+                <li><span class="ans-key">not only intelligent but also very kind.</span></li>
+                <li><span class="ans-key">not only smart but also very kind.</span></li>
+                <li><span class="ans-key">not only clever but also very kind-hearted.</span> <i>(hoặc <b>very caring / very generous</b>)</i></li>
+                <li><span class="ans-key">both intelligent and very kind.</span> <i>(đúng ngữ pháp song song, sắc thái "vừa... vừa..." nhẹ hơn "không chỉ... mà còn...")</i></li>
+              </ul>
+              <div class="ans-exp">➔ <b>Not only A but also B</b> nối 2 tính từ chỉ tính cách.</div>
+            </li>
+
+            <li class="ans-item">
+              <div class="ans-line"><b>5.</b> Xe đạp của anh ấy đắt tiền hơn xe của tôi. — <i>His bike is ...</i></div>
+              <ul class="alt-opts">
+                <li><span class="ans-key">more expensive than mine.</span> <i>(gọn và tự nhiên nhất — mine = my bike)</i></li>
+                <li><span class="ans-key">more expensive than my bike.</span> <i>(lặp lại danh từ, vẫn chuẩn song song)</i></li>
+                <li><span class="ans-key">more expensive than the one I have.</span> <i>(thay bike bằng đại từ <b>the one</b>)</i></li>
+                <li><span class="ans-key">pricier than mine.</span> <i>(hoặc <b>costlier than mine</b> — từ đồng nghĩa với more expensive)</i></li>
+              </ul>
+              <div class="inline-warn">⚠️ <b>Lỗi cực hay sai:</b> Không viết <i>more expensive than me</i> (so sánh "xe đạp" với "tôi" là sai đối tượng!).</div>
+            </li>
+
+            <li class="ans-item">
+              <div class="ans-line"><b>6.</b> Tuần làm việc 4 ngày sẽ có lợi cho cả chủ doanh nghiệp lẫn nhân viên. — <i>A four-day workweek ...</i></div>
+              <ul class="alt-opts">
+                <li><span class="ans-key">will benefit both employers and employees.</span> <i>(sát gợi ý nhất)</i></li>
+                <li><span class="ans-key">will benefit both business owners and staff.</span> <i>(hoặc <b>and workers</b>)</i></li>
+                <li><span class="ans-key">will benefit both bosses and employees.</span> <i>(cách nói gần gũi hơn)</i></li>
+                <li><span class="ans-key">will be beneficial to both employers and employees.</span> <i>(đổi sang tính từ <b>beneficial to</b>)</i></li>
+              </ul>
+              <div class="inline-warn">⚠️ <b>Lưu ý giới từ:</b> Động từ <i>benefit</i> đi thẳng với tân ngữ (<b>benefit sb</b>), không thêm <i>for</i> theo kiểu dịch "có lợi cho"!</div>
+            </li>
+
+            <li class="ans-item">
+              <div class="ans-line"><b>7.</b> Dạo này những người lao động trẻ tuổi không có cả thời gian hay năng lượng để tập thể dục. — <i>Nowadays young workers ...</i></div>
+              <ul class="alt-opts">
+                <li><span class="ans-key">have neither time nor energy to exercise.</span> <i>(chuẩn, gọn)</i></li>
+                <li><span class="ans-key">have neither the time nor the energy to exercise.</span> <i>(đồng nhất dùng <b>the</b> ở cả 2 vế)</i></li>
+                <li><span class="ans-key">have neither time nor energy to work out.</span> <i>(work out = tập thể dục/tập gym)</i></li>
+                <li><span class="ans-key">have neither time nor energy for exercise.</span> <i>(hoặc <b>for exercising</b>)</i></li>
+              </ul>
+              <div class="inline-warn">⚠️ <b>Tránh phủ định kép &amp; lệch mạo từ:</b> Không viết <i>don't have neither time nor energy</i> và không trộn <i>neither the time nor energy</i>!</div>
+            </li>
+
+            <li class="ans-item">
+              <div class="ans-line"><b>8.</b> Kỹ năng giao tiếp thành thục quan trọng không chỉ trong công việc mà còn trong cả đời tư. — <i>Strong communication skills ...</i></div>
+              <ul class="alt-opts">
+                <li><span class="ans-key">are important not only in business but also in personal matters.</span> <i>(sát gợi ý nhất)</i></li>
+                <li><span class="ans-key">are important not only at work but also in personal life.</span> <i>(tự nhiên trong giao tiếp)</i></li>
+                <li><span class="ans-key">are important not only in the workplace but also in private life.</span> <i>(hợp văn phong IELTS Writing)</i></li>
+                <li><span class="ans-key">are crucial not only in business but also in personal matters.</span> <i>(crucial / essential = rất quan trọng)</i></li>
+              </ul>
+              <div class="ans-exp">➔ <b>Not only A but also B</b> nối 2 cụm giới từ chỉ hoàn cảnh tương ứng (<i>in ... / at ...</i>).</div>
+            </li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>Exercise 3 — Parallel or Not Parallel &amp; Fix (Q1–Q9)</summary>
+        <div class="acc-body">
+          <ul class="ans-list">
+            <li class="ans-item"><div class="ans-line"><b>1.</b> ...to leave her job and <span class="ans-key fix-tag">travelling</span> ➔ <span class="ans-key">travel</span></div><div class="ans-exp">➔ <i>decided + to V</i> (<i>to leave</i>). Động từ nối sau <i>and</i> phải đồng dạng nguyên mẫu không <i>to</i> (<b>travel</b>).</div></li>
+            <li class="ans-item">
+              <div class="ans-line"><b>2.</b> He started the engine, released the handbrake, and checked the mirror. ➔ <span class="ans-key ok-tag">OK</span></div>
+              <div class="ans-exp">➔ 3 động từ cùng chia Quá khứ đơn (<i>started, released, checked</i>). <i>(Lưu ý chính tả nhỏ: trong đề gõ "hand break" — từ chuẩn là <b>handbrake</b> = phanh tay.)</i></div>
+            </li>
+            <li class="ans-item"><div class="ans-line"><b>3.</b> ...being successful is the same thing as <span class="ans-key fix-tag">to have</span> money ➔ <span class="ans-key">having money</span> <span class="ans-exp">(hoặc đổi đầu thành <i>to be successful ... to have money</i>)</span></div><div class="ans-exp">➔ So sánh hai sự việc: <b>V-ing</b> đi với <b>V-ing</b> (<i>being... as having...</i>), hoặc <b>to V</b> đi với <b>to V</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>4.</b> She was disappointed by not only his clothes but also his manners. ➔ <span class="ans-key ok-tag">OK</span></div><div class="ans-exp">➔ Sau <i>not only</i> và <i>but also</i> đều là cụm danh từ (<i>his clothes / his manners</i>).</div></li>
+            <li class="ans-item"><div class="ans-line"><b>5.</b> She wants neither the red one nor the yellow one. ➔ <span class="ans-key ok-tag">OK</span></div><div class="ans-exp">➔ Sau <i>neither</i> và <i>nor</i> đều là cụm danh từ (<i>the red one / the yellow one</i>).</div></li>
+            <li class="ans-item"><div class="ans-line"><b>6.</b> ...either walking the dog or <span class="ans-key fix-tag">to go</span> for a jog ➔ <span class="ans-key">going</span> <span class="ans-exp">(hoặc: <i>to walk ... or to go ...</i>)</span></div><div class="ans-exp">➔ Sau <i>either...or...</i> phải cùng dạng cấu trúc (V-ing với V-ing, hoặc to V với to V).</div></li>
+            <li class="ans-item"><div class="ans-line"><b>7.</b> I would describe her as intelligent, caring, and thoughtful. ➔ <span class="ans-key ok-tag">OK</span></div><div class="ans-exp">➔ Liệt kê 3 tính từ đồng nhất (<i>intelligent, caring, thoughtful</i>).</div></li>
+            <li class="ans-item"><div class="ans-line"><b>8.</b> He suggested that we go for a meal and then <span class="ans-key fix-tag">we should see</span> a film. ➔ <span class="ans-key">see a film</span></div><div class="ans-exp">➔ Sau cấu trúc <b>suggest that S + (should) + V1</b>, các động từ phải đồng dạng nguyên mẫu. Đã có <i>go</i> thì vế sau chỉ cần <b>see</b> (hoặc viết cân xứng cả 2 mệnh đề: <i>that we should go ... and that we should see ...</i>).</div></li>
+            <li class="ans-item"><div class="ans-line"><b>9.</b> Spain is a place where you can eat cheap food and soak up the sun. ➔ <span class="ans-key ok-tag">OK</span></div><div class="ans-exp">➔ Sau <i>can</i> nối 2 động từ nguyên mẫu (<i>eat ... and soak up ...</i>).</div></li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>Exercise 4 — Viết lại câu bảo đảm cấu trúc song song (Q1–Q7)</summary>
+        <div class="acc-body">
+          <ul class="ans-list">
+            <li class="ans-item"><div class="ans-line"><b>1.</b> <span class="ans-key">Jack washed his shirts, shorts, and pants.</span></div><div class="ans-exp">➔ Bỏ động từ <i>washed</i> lặp thừa ở cuối; chỉ cần 1 động từ <i>washed</i> cho cả 3 tân ngữ.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>2.</b> <span class="ans-key">I want to find a gym that is not only close to my apartment but also cheap.</span></div><div class="ans-exp">➔ Rút gọn cụm thừa <i>I want to find a ... one</i>. Sau <i>not only</i> là tính từ (<i>close</i>) thì sau <i>but also</i> cũng chỉ cần tính từ (<i>cheap</i>).</div></li>
+            <li class="ans-item">
+              <div class="ans-line"><b>3.</b> <span class="ans-key">You must either prove your point or accept ours.</span></div>
+              <div class="ans-exp">➔ Đẩy <i>either</i> ra sau <i>must</i> để tạo cặp song song chuẩn: <b>either + V1</b> (<i>prove</i>) <b>or + V1</b> (<i>accept</i>).</div>
+              <div class="inline-warn">⚠️ Câu gốc đặt <i>Either</i> trước <i>you must prove</i> nên vế đầu là mệnh đề, trong khi sau <i>or</i> chỉ có động từ <i>accept</i>.</div>
+            </li>
+            <li class="ans-item"><div class="ans-line"><b>4.</b> <span class="ans-key">John likes traveling, listening to music, reading novels, and playing tennis.</span></div><div class="ans-exp">➔ Các sở thích trước đều là <b>V-ing</b>, nên <i>to play</i> phải đổi thành <b>playing</b>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>5.</b> <span class="ans-key">The fruit is available in spring, summer, or winter.</span> <span class="ans-exp">(Hoặc: <i>in spring, in summer, or in winter.</i>)</span></div><div class="ans-exp">➔ Hoặc đặt giới từ <i>in</i> 1 lần ở đầu, hoặc lặp lại cho cả 3 mùa — không trộn lẫn.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>6.</b> <span class="ans-key">Let's start by going through your essay and looking for any grammatical errors.</span></div><div class="ans-exp">➔ Sau giới từ <i>by</i> phải dùng <b>V-ing</b>: <i>going ... and <b>looking</b> ...</i>.</div></li>
+            <li class="ans-item">
+              <div class="ans-line"><b>7.</b> Lỗi đề bài: 2 động từ đầu có <i>to</i> (<i>to become, to know</i>), 2 động từ sau lại bỏ <i>to</i> (<i>understand, understand</i>). Có 2 cách sửa chuẩn:</div>
+              <ul class="alt-opts">
+                <li><b>Lặp <i>to</i> cho tất cả:</b> <span class="ans-key">We should teach every kid to become independent, to know their rights, to understand their responsibilities, and to understand humanity.</span></li>
+                <li><b>Chỉ đặt <i>to</i> ở động từ đầu:</b> <span class="ans-key">We should teach every kid to become independent, know their rights, understand their responsibilities, and understand humanity.</span></li>
+              </ul>
+              <div class="ans-exp">➔ Quan trọng là đồng nhất toàn bộ: hoặc dùng <b>to</b> cho cả 4 động từ, hoặc bỏ <b>to</b> ở 3 động từ phía sau.</div>
+            </li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>Exercise 5a — Dịch câu có cấu trúc song song (Ballet for children &amp; teenagers)</summary>
+        <div class="acc-body">
+          <ul class="ans-list">
+            <li class="ans-item">
+              <div class="ans-line"><b>1.</b> <i>"This is because it is usually more difficult to change old habits than to learn new ones."</i></div>
+              <div class="ans-exp"><b>Dịch:</b> Điều này là do việc thay đổi những thói quen cũ thường khó khăn hơn so với việc học những thói quen mới.</div>
+              <span class="para-tag">🔗 Song song: <u>to change old habits</u> than <u>to learn new ones</u></span>
+            </li>
+            <li class="ans-item">
+              <div class="ans-line"><b>2.</b> <i>"The first thing that young children who are interested in learning to dance often do is attend creative movement classes, where they can practise basic skills like jumping and turning, and just have fun."</i></div>
+              <div class="ans-exp"><b>Dịch:</b> Điều đầu tiên mà những trẻ em có hứng thú với việc học múa thường làm là tham gia các lớp học chuyển động sáng tạo, nơi các em có thể thực hành các kỹ năng cơ bản như bật nhảy và xoay người, và chỉ đơn giản là vui chơi.</div>
+              <span class="para-tag">🔗 Song song 1: <u>jumping</u> and <u>turning</u> (V-ing)</span> &nbsp;<span class="para-tag">🔗 Song song 2: can <u>practise ...</u> and just <u>have fun</u> (V1)</span>
+            </li>
+            <li class="ans-item">
+              <div class="ans-line"><b>3.</b> <i>"In addition, some people recommend that they should learn either to sing or to play an instrument."</i></div>
+              <div class="ans-exp"><b>Dịch:</b> Ngoài ra, một số người khuyên rằng các em nên học hát hoặc là học chơi một loại nhạc cụ.</div>
+              <span class="para-tag">🔗 Song song: either <u>to sing</u> or <u>to play an instrument</u> (to V)</span>
+            </li>
+            <li class="ans-item">
+              <div class="ans-line"><b>4.</b> <i>"Here, students not only study normal school subjects but also do daily dance training."</i></div>
+              <div class="ans-exp"><b>Dịch:</b> Tại đây, học sinh không chỉ học các môn văn hóa thông thường mà còn tập luyện múa hàng ngày.</div>
+              <span class="para-tag">🔗 Song song: not only <u>study normal school subjects</u> but also <u>do daily dance training</u> (V1)</span>
+            </li>
+            <li class="ans-item">
+              <div class="ans-line"><b>5.</b> <i>"It is important for young dancers to know how well they are doing, because the dance world is very competitive and the training is very hard; not everyone makes it to the top."</i></div>
+              <div class="ans-exp"><b>Dịch:</b> Việc các vũ công trẻ biết được mình đang thể hiện tốt đến đâu là rất quan trọng, bởi vì thế giới múa mang tính cạnh tranh rất cao và quá trình tập luyện vô cùng khắc nghiệt; không phải ai cũng vươn lên được đỉnh cao.</div>
+              <span class="para-tag">🔗 Song song: <u>the dance world is very competitive</u> and <u>the training is very hard</u> (2 mệnh đề S + be + adj)</span>
+            </li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>Exercise 5b — Reading: Điền câu A–H vào chỗ trống (1–5)</summary>
+        <div class="acc-body">
+          <ul class="ans-list">
+            <li class="ans-item"><div class="ans-line"><b>(1)</b> <span class="ans-key">E</span> — <i>If they develop poor technique, they may have problems later on.</i></div><div class="ans-exp">➔ Câu trước nhấn mạnh học động tác chuẩn <i>"right from the beginning"</i>. Câu E giải thích hậu quả nếu học sai kỹ thuật từ đầu, dẫn tự nhiên sang ý <i>"change old habits"</i> ở câu sau.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>(2)</b> <span class="ans-key">B</span> — <i>Listening to different styles of music also helps.</i></div><div class="ans-exp">➔ Câu trước nói về lớp học <i>creative movement</i>. Câu B bổ sung thêm hoạt động hỗ trợ (có chữ <i>also</i>), và câu sau nối tiếp bằng <i>"In addition..."</i>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>(3)</b> <span class="ans-key">H</span> — <i>That means they do not waste time travelling from home to dance classes.</i></div><div class="ans-exp">➔ Câu trước nói về mô hình <i>dance school</i> gộp chung học văn hóa + tập múa. Câu H rút ra lợi ích trực tiếp: không tốn thời gian đi lại giữa nhà và lớp múa.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>(4)</b> <span class="ans-key">D</span> — <i>Attending one of their public performances is a good way of finding out.</i></div><div class="ans-exp">➔ Trả lời cho câu hỏi <i>"how can ... tell which dance school is the most suitable?"</i>. Hơn nữa, đại từ <i>"it"</i> ở câu sau (<i>taking part in <b>it</b></i>) quy chiếu đúng về <i>one of their public performances</i>.</div></li>
+            <li class="ans-item"><div class="ans-line"><b>(5)</b> <span class="ans-key">G</span> — <i>This allows them to compare themselves with teenagers from other schools.</i></div><div class="ans-exp">➔ Câu trước nhắc đến <i>ballet competitions</i>. Câu G giải thích mục đích của việc đi thi (<i>compare themselves...</i>), liên kết thẳng với câu sau <i>"know how well they are doing"</i>.</div></li>
+          </ul>
+          <div class="distractor-box">
+            <b>🔍 Lý do loại 3 câu dư:</b>
+            <ul>
+              <li><b>A</b> (<i>For all these reasons, they enjoy meeting other dancers.</i>): Phía trước không có chuỗi lý do nào liên quan đến việc "thích gặp gỡ vũ công khác".</li>
+              <li><b>C</b> (<i>Travelling long distances to dance schools can be tiring, too.</i>): Lạc mạch tích cực ở đoạn 3 (đoạn đang khen lợi ích trường múa, không nói về sự mệt mỏi).</li>
+              <li><b>F</b> (<i>Few people know where to find them.</i>): Đại từ <i>them</i> không có danh từ phù hợp đứng trước bất kỳ chỗ trống nào.</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- SECTION 3: 6 COMMON MISTAKES -->
+    <section class="section-card" id="sec-traps">
+      <div class="sec-head">
+        <h2 class="sec-title">⚠️ 3. 6 Lỗi sai kinh điển cần tránh</h2>
+      </div>
+      <p class="sec-sub">Đọc lướt 6 bẫy học viên hay bị trừ điểm nhất trước khi làm bài Quiz ôn tập nhé!</p>
+
+      <div class="mistake-list">
+        <div class="mistake-card">
+          <div class="mistake-title">Lỗi 1: Trộn lẫn từ loại / dạng động từ khi liệt kê</div>
+          <div class="mistake-desc">Khi nối với <i>and, but, yet, or</i>, tất cả thành phần phải cùng dạng (cùng adj, cùng adv, cùng N, cùng V-ing hoặc cùng to V).</div>
+          <div class="compare-row">
+            <span class="badge-err">❌ accurately, carefully and immediate / to stay, taking and avoiding</span>
+            <span class="badge-ok">✅ accurately, carefully and immediately / to stay, to take and to avoid</span>
+          </div>
+        </div>
+
+        <div class="mistake-card">
+          <div class="mistake-title">Lỗi 2: So sánh khập khiễng (Faulty Comparison)</div>
+          <div class="mistake-desc">Do dịch sát tiếng Việt ("trắng như bạn", "đắt hơn tôi"), học viên hay bỏ quên đại từ sở hữu (<i>yours, mine, hers...</i>) hoặc sở hữu cách (<i>Hanoi's / that of Hanoi</i>).</div>
+          <div class="compare-row">
+            <span class="badge-err">❌ My skin is as white as you. / His bike is more expensive than me.</span>
+            <span class="badge-ok">✅ My skin is as white as yours. / His bike is more expensive than mine.</span>
+          </div>
+        </div>
+
+        <div class="mistake-card">
+          <div class="mistake-title">Lỗi 3: Phủ định kép với "Neither ... nor ..."</div>
+          <div class="mistake-desc">Bản thân <i>neither ... nor ...</i> đã mang nghĩa phủ định ("không... cũng không"), nên không giữ thêm <i>not / don't / doesn't / hasn't</i> ở phía trước.</div>
+          <div class="compare-row">
+            <span class="badge-err">❌ Young workers don't have neither time nor energy.</span>
+            <span class="badge-ok">✅ Young workers have neither time nor energy.</span>
+          </div>
+        </div>
+
+        <div class="mistake-card">
+          <div class="mistake-title">Lỗi 4: Chia sai động từ (Subject–Verb Agreement) với cặp liên từ</div>
+          <div class="mistake-desc"><b>Both A and B</b> thường chia số nhiều; còn <b>Either A or B / Neither A nor B / Not only A but also B</b> chia theo <b>chủ ngữ đứng gần động từ hơn (B)</b> — và đừng quên thêm <i>-s/-es</i> khi bỏ <i>doesn't</i>!</div>
+          <div class="compare-row">
+            <span class="badge-err">❌ Both Anna and Ben was absent. / Neither Tom nor Lisa have a bike.</span>
+            <span class="badge-ok">✅ Both Anna and Ben were absent. / Neither Tom nor Lisa has a bike.</span>
+          </div>
+        </div>
+
+        <div class="mistake-card">
+          <div class="mistake-title">Lỗi 5: Đặt sai vị trí "either / not only"</div>
+          <div class="mistake-desc">Cấu trúc đứng sau <i>either</i> phải giống với cấu trúc đứng sau <i>or</i> (tương tự với <i>not only ... but also ...</i>). Hãy đẩy chủ ngữ/trợ động từ dùng chung ra phía trước.</div>
+          <div class="compare-row">
+            <span class="badge-err">❌ Either you must prove your point or accept ours.</span>
+            <span class="badge-ok">✅ You must either prove your point or accept ours.</span>
+          </div>
+        </div>
+
+        <div class="mistake-card">
+          <div class="mistake-title">Lỗi 6: Nửa bỏ nửa lặp "to" / giới từ &amp; lặp động từ thừa</div>
+          <div class="mistake-desc">Quy tắc nhất quán: với <i>to</i> hoặc giới từ (<i>in, on, by, with</i>), chỉ dùng <b>1 lần ở đầu</b> HOẶC <b>lặp lại cho tất cả</b> — không trộn lẫn.</div>
+          <div class="compare-row">
+            <span class="badge-err">❌ in spring, summer, or in winter / washed shirts, shorts, and washed pants</span>
+            <span class="badge-ok">✅ in spring, summer, or winter / washed shirts, shorts, and pants</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: INTERACTIVE GRAMMAR QUIZ (20 CÂU MỚI) -->
+    <section class="section-card" id="sec-quiz">
+      <div class="sec-head">
+        <h2 class="sec-title">🎯 4. Grammar Review Quiz (20 câu)</h2>
+      </div>
+      <div class="quiz-box" id="quizBox">
+        <h3 style="margin:0 0 6px; color:var(--primary); font-size:19px;">🎯 Parallel Structure &amp; Paired Conjunctions Quiz</h3>
+        <p style="margin:0 0 18px; color:#5f6368; font-size:14.2px;">20 câu trắc nghiệm mới hoàn toàn giúp bạn kiểm tra độ nhạy với <b>cấu trúc song song</b>, <b>so sánh</b> và <b>4 cặp liên từ</b>. Sẵn sàng chưa nào?</p>
+        <button class="start-btn" onclick="startQuiz()">Bắt đầu làm bài (Start)</button>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-pill">👀 Kéo tới đây rồi thì nhớ làm nốt Grammar Quiz trước khi đóng tab nha!</div>
+      <div class="footer-sign">
+        <strong>Pre-IELTS Corner</strong> &bull; Made by Ms. Châu with 🧋 &amp; ❤️
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    function toggleSummary() {
+      const el = document.getElementById("summaryAcc");
+      el.open = !el.open;
+    }
+
+    function openSummary() {
+      const el = document.getElementById("summaryAcc");
+      if (el) el.open = true;
+    }
+
+    document.getElementById("summaryAcc").addEventListener("toggle", function () {
+      const btn = document.getElementById("btnToggleSummary");
+      if (btn) btn.textContent = this.open ? "Thu gọn ▴" : "Mở bảng ▾";
+    });
+
+    function toggleAllAcc(openState) {
+      document.querySelectorAll("#sec-answers details.acc").forEach(d => d.open = openState);
+    }
+
+    // =========================================================================
+    // INTERACTIVE GRAMMAR QUIZ (20 CÂU MỚI — KHÔNG TRÙNG CÂU TRONG HANDOUT)
+    // =========================================================================
+    const quizData = [
+      {
+        q: "The chef prepared the dish quickly, neatly, and ______.",
+        opts: ["confidently", "confident", "with confidence", "confidence"],
+        ans: 0,
+        exp: "<i>Quickly</i> và <i>neatly</i> đều là trạng từ (adv), nên từ cuối cùng nối bằng <i>and</i> cũng phải là trạng từ <b>confidently</b>."
+      },
+      {
+        q: "The new apartment is modern, spacious, and ______.",
+        opts: ["affording", "affordable", "affordability", "at a low cost"],
+        ans: 1,
+        exp: "<i>Modern</i> và <i>spacious</i> đều là tính từ (adj), do đó cần tính từ <b>affordable</b> (giá cả phải chăng)."
+      },
+      {
+        q: "Good leaders value honesty, loyalty, and ______.",
+        opts: ["being responsible", "responsibly", "responsibility", "to be responsible"],
+        ans: 2,
+        exp: "Sau <i>value</i> là danh sách các danh từ trừu tượng: <i>honesty, loyalty</i> ➔ chọn danh từ <b>responsibility</b>."
+      },
+      {
+        q: "My coach encouraged me to train harder, to eat healthier food, and ______.",
+        opts: ["getting enough sleep", "get enough sleep", "enough sleep", "to get enough sleep"],
+        ans: 3,
+        exp: "Hai cụm đầu đều lặp <b>to V</b> (<i>to train, to eat</i>), nên cụm thứ ba cần giữ nhất quán <b>to get enough sleep</b>."
+      },
+      {
+        q: "She improved her pronunciation by listening to podcasts and ______ every morning.",
+        opts: ["shadowing", "shadow", "to shadow", "shadowed"],
+        ans: 0,
+        exp: "Sau giới từ <i>by</i> là <b>V-ing</b>: <i>listening ... and <b>shadowing</b> ...</i>."
+      },
+      {
+        q: "Her essay was much longer than ______.",
+        opts: ["me", "mine", "my", "myself"],
+        ans: 1,
+        exp: "Cấu trúc song song trong so sánh: vế trước là <i>Her essay</i> (bài luận của cô ấy) ➔ vế sau phải là đại từ sở hữu <b>mine</b> (= <i>my essay</i>), không dùng <i>me</i>."
+      },
+      {
+        q: "The traffic in Ho Chi Minh City is generally heavier than ______.",
+        opts: ["Da Nang", "Da Nang's", "live in Da Nang", "to Da Nang"],
+        ans: 1,
+        exp: "So sánh \"giao thông ở TP.HCM\" với \"giao thông của Đà Nẵng\" ➔ dùng sở hữu cách <b>Da Nang's</b> (= <i>Da Nang's traffic</i>)."
+      },
+      {
+        q: "Both Minh and his younger brother ______ keen on robotics.",
+        opts: ["is", "was", "are", "has been"],
+        ans: 2,
+        exp: "Cấu trúc <b>Both A and B</b> làm chủ ngữ chia động từ số nhiều ➔ chọn <b>are</b>."
+      },
+      {
+        q: "Choose the sentence that correctly combines: 'Nam doesn't drink soda. He doesn't eat candy either.'",
+        opts: [
+          "Nam doesn't drink neither soda nor candy.",
+          "Nam neither drink soda nor eat candy.",
+          "Nam doesn't neither drink soda nor eat candy.",
+          "Nam neither drinks soda nor eats candy."
+        ],
+        ans: 3,
+        exp: "Dùng <b>neither ... nor ...</b> phải <b>bỏ doesn't</b> (tránh phủ định kép) và chia động từ số ít theo <i>Nam</i> ➔ <b>drinks</b> &amp; <b>eats</b>."
+      },
+      {
+        q: "Neither the manager nor the assistants ______ available right now.",
+        opts: ["are", "is", "was", "be"],
+        ans: 0,
+        exp: "Với <b>Neither A nor B</b>, động từ chia theo chủ ngữ <b>B</b> (gần động từ nhất): <i>the assistants</i> (số nhiều) ➔ <b>are</b>."
+      },
+      {
+        q: "Either my parents or my sister ______ going to pick me up at the station.",
+        opts: ["are", "is", "were", "be"],
+        ans: 1,
+        exp: "Với <b>Either A or B</b>, động từ chia theo chủ ngữ gần nhất: <i>my sister</i> (số ít) ➔ <b>is</b>."
+      },
+      {
+        q: "Choose the sentence with the BEST parallel structure:",
+        opts: [
+          "Either you can email the report or hand it in directly.",
+          "You can email either the report or hand it in directly.",
+          "You can either email the report or hand it in directly.",
+          "You either can email the report or handing it in directly."
+        ],
+        ans: 2,
+        exp: "Đẩy <i>You can</i> dùng chung ra trước để sau <b>either</b> và sau <b>or</b> đều là động từ nguyên mẫu (<i>email ... / hand ...</i>)."
+      },
+      {
+        q: "The new tablet is not only lightweight ______.",
+        opts: ["but also has a fast screen", "but it is also fast", "and also being fast", "but also fast"],
+        ans: 3,
+        exp: "Sau <i>not only</i> là tính từ <i>lightweight</i>, nên sau <i>but also</i> cũng chỉ cần tính từ <b>fast</b>."
+      },
+      {
+        q: "This course helps learners not only at school ______.",
+        opts: ["but also in daily life", "but also daily life", "but also living daily", "and in daily life too"],
+        ans: 0,
+        exp: "Sau <i>not only</i> là cụm giới từ <i>at school</i>, nên sau <i>but also</i> cần cụm giới từ tương đương <b>in daily life</b>."
+      },
+      {
+        q: "Success in IELTS depends not on luck ______.",
+        opts: ["but hard work", "but on hard work", "but working hard", "or hard work"],
+        ans: 1,
+        exp: "Cấu trúc <b>not A but B</b>: sau <i>not</i> là cụm giới từ <i>on luck</i> ➔ sau <i>but</i> phải là <b>on hard work</b>."
+      },
+      {
+        q: "Choose the sentence that is NOT parallel:",
+        opts: [
+          "The exhibition runs in May, June, and July.",
+          "The exhibition runs in May, in June, and in July.",
+          "The exhibition runs in May, June, and in July.",
+          "The exhibition runs from May to July."
+        ],
+        ans: 2,
+        exp: "Câu C bị trộn lẫn: bỏ <i>in</i> trước <i>June</i> nhưng lại lặp <i>in</i> trước <i>July</i>. Phải dùng 1 lần ở đầu (A) hoặc lặp lại cho cả 3 tháng (B)."
+      },
+      {
+        q: "For beginners, reading short stories is often easier than ______ long novels.",
+        opts: ["read", "to read", "having read", "reading"],
+        ans: 3,
+        exp: "So sánh hai hành động: vế trước là <b>reading</b> (V-ing) ➔ vế sau cũng phải là <b>reading</b>."
+      },
+      {
+        q: "Yesterday morning, Tom packed his backpack, locked the front door, and ______ to the bus stop.",
+        opts: ["hurried", "hurries", "hurrying", "to hurry"],
+        ans: 0,
+        exp: "Chuỗi 3 hành động nối tiếp trong quá khứ (<i>packed, locked</i>) ➔ động từ cuối cũng chia Quá khứ đơn <b>hurried</b>."
+      },
+      {
+        q: "The doctor suggested that Sarah rest for two days and ______ plenty of warm water.",
+        opts: ["drank", "drinking", "drink", "she should drinks"],
+        ans: 2,
+        exp: "Sau <i>suggested that Sarah...</i> dùng động từ nguyên mẫu không <i>to</i> (<i>rest</i>) ➔ động từ sau <i>and</i> cũng phải là <b>drink</b>."
+      },
+      {
+        q: "Which sentence below is grammatically parallel?",
+        opts: [
+          "She enjoys baking cakes, arranging flowers, and to paint portraits.",
+          "The speaker was clear, engaging, and spoke with humor.",
+          "My brother wants either to study medicine or law school.",
+          "Before leaving, please turn off the fan, close the windows, and lock the door."
+        ],
+        ans: 3,
+        exp: "Câu D song song chuẩn với 3 cụm động từ nguyên mẫu: <i>turn off the fan, close the windows, and lock the door</i>. (A trộn V-ing với to V; B trộn tính từ với cụm động từ; C trộn to V với danh từ.)"
+      }
+    ];
+
+    let qIdx = 0, score = 0;
+
+    function startQuiz() {
+      qIdx = 0;
+      score = 0;
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const item = quizData[qIdx];
+      const pct = Math.round((qIdx / quizData.length) * 100);
+      document.getElementById("quizBox").innerHTML = `
+        <div class="quiz-top">
+          <span>Câu ${qIdx + 1} / ${quizData.length}</span>
+          <span>Điểm: ${score}</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+        <div class="quiz-q">${item.q}</div>
+        <div class="quiz-opts">
+          ${item.opts.map((o, i) => `<button class="q-opt" id="opt-${i}" onclick="pickAnswer(${i})"><b>${String.fromCharCode(65+i)}.</b> ${o}</button>`).join("")}
+        </div>
+        <div class="quiz-fb" id="quizFb"></div>
+        <div style="margin-top:14px; text-align:right; display:none;" id="nextWrap">
+          <button class="start-btn" style="width:auto; padding:10px 22px;" onclick="nextQuestion()">${qIdx === quizData.length - 1 ? "Xem kết quả 🎉" : "Câu tiếp theo ➔"}</button>
+        </div>
+      `;
+    }
+
+    function pickAnswer(choice) {
+      const item = quizData[qIdx];
+      document.querySelectorAll(".q-opt").forEach(b => b.disabled = true);
+      const fb = document.getElementById("quizFb");
+
+      if (choice === item.ans) {
+        score++;
+        document.getElementById(`opt-${choice}`).classList.add("correct");
+        fb.className = "quiz-fb show ok";
+        fb.innerHTML = `✅ <b>Chính xác!</b> ${item.exp}`;
+      } else {
+        document.getElementById(`opt-${choice}`).classList.add("wrong");
+        document.getElementById(`opt-${item.ans}`).classList.add("correct");
+        fb.className = "quiz-fb show err";
+        fb.innerHTML = `❌ <b>Chưa đúng!</b> ${item.exp}`;
+      }
+      document.getElementById("nextWrap").style.display = "block";
+    }
+
+    function nextQuestion() {
+      qIdx++;
+      if (qIdx < quizData.length) {
+        renderQuizQuestion();
+      } else {
+        const pct = Math.round((score / quizData.length) * 100);
+        const msg = pct >= 85 ? "🌟 Quá đỉnh! Bạn nắm rất chắc quy tắc Parallel Structure và 4 cặp liên từ rồi đó!"
+                  : pct >= 60 ? "👍 Khá tốt rồi! Xem lại mục 6 Lỗi sai cần tránh cho mấy câu vừa nhầm nhé!"
+                  : "💪 Đừng lo, lướt lại bảng tóm tắt ở mục 1 rồi thử lại một lượt nữa nha!";
+        document.getElementById("quizBox").innerHTML = `
+          <h3 style="margin:0 0 8px; color:var(--primary); font-size:21px;">🎉 Hoàn thành Grammar Quiz!</h3>
+          <div style="font-size:34px; font-weight:700; color:var(--primary); margin:8px 0;">${score} / ${quizData.length} (${pct}%)</div>
+          <p style="margin:0 0 18px; color:#5f6368; font-size:14.5px;">${msg}</p>
+          <button class="start-btn" onclick="startQuiz()">🔄 Làm lại Quiz</button>
+        `;
+      }
+    }
+  </script>
+</body>
+</html>
